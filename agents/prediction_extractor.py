@@ -35,31 +35,42 @@ def _extract_signal_confidence(text: str, section_num: int) -> tuple[str | None,
 
 
 def _extract_overall_ihsg(text: str) -> tuple[str, int, str]:
+    section_weights = {1: 1.25, 2: 1.0, 3: 1.0, 4: 0.75}
     signals, confs, raw_signals = [], [], []
+    bullish_w = 0.0
+    bearish_w = 0.0
+    weighted_conf_sum = 0.0
+    total_w = 0.0
+
     for i in range(1, 5):
         s, c, raw_s = _extract_signal_confidence(text, i)
         if s is not None and c is not None:
             signals.append(s)
             confs.append(c)
             raw_signals.append(raw_s)
+            w = section_weights.get(i, 1.0) * max(0.1, float(c) / 100.0)
+            weighted_conf_sum += float(c) * w
+            total_w += w
+            if s == "Bullish":
+                bullish_w += w
+            elif s == "Bearish":
+                bearish_w += w
 
     if not signals:
         return "Neutral", 50, "Neutral"
 
-    bullish = signals.count("Bullish")
-    bearish = signals.count("Bearish")
-    avg_conf = int(round(sum(confs) / len(confs))) if confs else 50
+    avg_conf = int(round(weighted_conf_sum / total_w)) if total_w > 0 else int(round(sum(confs) / len(confs)))
     avg_conf = max(0, min(100, avg_conf))
 
-    if bullish > bearish:
+    if bullish_w > bearish_w + 1e-9:
         overall = "Bullish"
         raw_overall = "Bullish"
-    elif bearish > bullish:
+    elif bearish_w > bullish_w + 1e-9:
         overall = "Bearish"
         raw_overall = "Bearish"
     else:
         overall = "Neutral"
-        raw_overall = "Mixed" if ("Mixed" in raw_signals or (bullish == bearish and bullish > 0)) else "Neutral"
+        raw_overall = "Mixed" if ("Mixed" in raw_signals or (bullish_w > 0 and bearish_w > 0)) else "Neutral"
 
     return overall, avg_conf, raw_overall
 

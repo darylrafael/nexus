@@ -259,3 +259,141 @@ def test_compute_canonical_stats_scorable_denominators():
     # Deduplicated lessons
     assert len(stats["all_lessons"]) == 2
     assert stats["missed_factor_counts"]["Surprise rate hike"] == 6
+
+
+def test_evening_reviewer_flow_canonicalization_and_deterministic_sectors(monkeypatch):
+    import agents.evening_reviewer as er
+    from agents.prediction_extractor import MarketPrediction
+
+    pred = MarketPrediction(
+        date="2026-10-08",
+        ihsg_signal="Bullish",
+        ihsg_confidence=75,
+        foreign_flow_signal="Accumulation",
+        foreign_flow_net="+500B",
+        sector_bullish=["Energi"],
+        sector_bearish=["Teknologi"],
+        sector_neutral=[],
+        commodities_predicted={},
+        recommended_tickers=["BBCA"],
+        key_risk="Global rates",
+    )
+    actual = {
+        "ihsg_close": 7550.0,
+        "ihsg_change_pct": 0.65,
+        "ihsg_signal": "Bullish",
+        "ihsg": {"open": 7500.0, "high": 7560.0, "low": 7490.0, "close": 7550.0, "volume": 185000000},
+        "usdidr": {"status": "ok", "rate": 15680.0, "change_pct": -0.12, "signal": "Strengthened"},
+        "usdidr_rate": 15680.0,
+        "usdidr_change_pct": -0.12,
+        "rupiah_signal": "Strengthened",
+        "foreign_flow_signal": "Net Buy / Inflow",
+        "sector_performance": "Pada penutupan perdagangan hari ini sektor Energi menguat +1.45% sementara sektor Teknologi melemah -0.85%.",
+    }
+    norm = er._normalize_and_enrich_analysis({}, pred, actual, "8 Oktober 2026")
+    ev = norm["step4_evaluation"]
+    assert ev["ihsg_correct"] is True
+    # "Accumulation" vs "Net Buy / Inflow" must match via canonicalize_flow
+    assert ev["foreign_flow_correct"] is True
+    # Deterministic sector scoring from close text even when LLM analysis dict is empty
+    assert ev["sector_accuracy"] == {"Energi": True, "Teknologi": True}
+
+    # Verify run_llm_analysis prompt resolves numeric USD/IDR rate and nested OHLC instead of raw dict
+    captured_prompts = []
+
+    def fake_llm_chat(messages, **kwargs):
+        captured_prompts.append(messages[0]["content"])
+        return {"choices": [{"message": {"content": "{}"}}]}
+
+    monkeypatch.setattr(er, "llm_chat", fake_llm_chat)
+    er.run_llm_analysis(pred, actual, "news", "brief", "2026-10-08", "8 Oktober 2026")
+    assert len(captured_prompts) >= 1
+    assert "USD/IDR: 15680.0" in captured_prompts[0]
+    assert "{'status':" not in captured_prompts[0]
+    assert "IHSG Open/High/Low: 7500.0 / 7560.0 / 7490.0" in captured_prompts[0]
+
+
+def test_validator_grounding_citations_tickers_and_bias():
+    from agents.validator import (
+        check_bias_and_confidence,
+        check_source_citations,
+        check_ticker_grounding,
+        sanitize_hallucinated_citations_and_confidence,
+        validate_brief_grounding,
+    )
+
+    sample_brief = """### 1. Indonesian Economy
+- **Summary**: Inflasi terkendali [src_valid12345] dan rumor [src_fake999999].
+- **Market Impact**: Bullish | **Confidence**: 90%
+- **Affected Stocks**: BBCA (+1.2%), ZZZZ (+5.0%)
+### 2. Global Macro
+- **Market Impact**: Bullish | **Confidence**: 70%
+### 3. Commodity Prices
+- **Market Impact**: Bullish | **Confidence**: 70%
+"""
+    cite_flags = check_source_citations(sample_brief, valid_source_ids={"src_valid12345"})
+    assert len(cite_flags) == 1
+    assert cite_flags[0]["source_id"] == "src_fake999999"
+
+    ticker_flags = check_ticker_grounding(sample_brief, allowed_context="Saham aktif: BBCA, BBRI, TLKM")
+    assert len(ticker_flags) == 1
+    assert ticker_flags[0]["ticker"] == "ZZZZ"
+
+    bias_flags = check_bias_and_confidence(
+        sample_brief,
+        reference_data={"Crude Oil": 2.5, "Coal": -3.2},
+    )
+    flag_types = {f["type"] for f in bias_flags}
+    assert "overconfidence_bias" in flag_types
+    assert "directional_bias" in flag_types
+
+    all_flags = validate_brief_grounding(
+        sample_brief,
+        reference_data={"Crude Oil": 2.5, "Coal": -3.2},
+        valid_source_ids={"src_valid12345"},
+        allowed_context="Saham aktif: BBCA, BBRI, TLKM",
+    )
+    assert len(all_flags) >= 4
+
+    sanitized = sanitize_hallucinated_citations_and_confidence(
+        sample_brief,
+        valid_source_ids={"src_valid12345"},
+    )
+    assert "src_valid12345" in sanitized
+    assert "src_fake999999" not in sanitized
+    assert "Confidence**: 75%" in sanitized
+
+
+def test_validator_clause_scoping_and_prose_confidence_preservation():
+    from agents.validator import (
+        check_numeric_consistency,
+        check_source_citations,
+        sanitize_hallucinated_citations_and_confidence,
+    )
+
+    # Compound contrast sentence must NOT trigger false-positive sign contradiction
+    compound = (
+        "- **Summary**: IHSG ditutup merosot 1,69% ke level 6.277, sementara USD/IDR Rp17.813 (+0,38%).\n"
+        "- **Coal Mining**: BUMI (-4.50%) menjadi top loser, meskipun harga batubara naik tipis."
+    )
+    assert check_numeric_consistency(compound) == []
+
+    # Prose mentioning macroeconomic "Consumer Confidence 121%" must NOT be clamped to 75%
+    brief_with_macro_conf = (
+        "### 1. Indonesian Economy\n"
+        "- **Summary**: Indeks Consumer Confidence tercatat 121 [src_fake123456, src_good123456].\n"
+        "- **Market Impact**: Bullish | **Confidence**: 92%\n"
+    )
+    sanitized = sanitize_hallucinated_citations_and_confidence(
+        brief_with_macro_conf,
+        valid_source_ids={"src_good123456"},
+    )
+    assert "Consumer Confidence tercatat 121" in sanitized
+    assert "Confidence**: 75%" in sanitized
+    assert "src_fake123456" not in sanitized
+    assert "[, " not in sanitized
+
+    # Empty valid_source_ids must still catch hallucinated 10-hex SHA1 citations
+    fake_sha_flags = check_source_citations("Klaim [src_c97b9fff8d].", valid_source_ids=set())
+    assert len(fake_sha_flags) == 1
+    assert fake_sha_flags[0]["source_id"] == "src_c97b9fff8d"

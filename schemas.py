@@ -27,6 +27,7 @@ class SourceRecord:
     summary: str = ""
     freshness_days: Optional[int] = None
     freshness_status: str = "fresh"
+    trust_tier: str = "standard"
 
 
 @dataclass

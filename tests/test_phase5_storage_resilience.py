@@ -199,3 +199,83 @@ def test_managed_connection_rolls_back_and_closes_on_exception(tmp_path):
     conn2.close()
     assert len(rows) == 0
 
+
+def test_export_telemetry_json_preserves_history_across_ephemeral_dbs(tmp_path, monkeypatch):
+    import json
+    import memory.session as sess_mod
+
+    telemetry_path = tmp_path / "global" / "telemetry.json"
+    telemetry_path.parent.mkdir(parents=True, exist_ok=True)
+    # Seed historical telemetry as checked out in CI
+    telemetry_path.write_text(json.dumps({
+        "stats": {
+            "totalRuns": 10,
+            "successfulRuns": 9,
+            "failedRuns": 1,
+            "successRate": "90.0",
+            "avgDurationMs": 4000,
+            "runsToday": 0,
+        },
+        "agentBreakdown": [
+            {"agent": "market_agent", "total_calls": 10, "avg_duration_ms": 4000.0, "success_rate_pct": 90.0, "error_count": 1}
+        ],
+        "sessions": [
+            {"id": 1, "timestamp": "2026-10-20T07:00:00+07:00", "agent": "market_agent", "model": "llm_client", "success": 1, "error_msg": None, "duration_ms": 4000}
+        ],
+        "exported_at": "2026-10-20T07:00:00+07:00",
+    }), encoding="utf-8")
+
+    # Fresh ephemeral SQLite DB (simulates fresh GitHub Actions runner)
+    ephemeral_db = tmp_path / "ephemeral_runner.db"
+    monkeypatch.setattr(sess_mod, "DB_PATH", ephemeral_db)
+    monkeypatch.setattr(sess_mod, "_DB_INITIALIZED", False)
+    monkeypatch.setattr(sess_mod, "get_memory_dir", lambda: telemetry_path.parent)
+
+    log_session(query="daily_brief", agent="market_agent", model="llm_client", result="ok", success=True, duration_ms=5000)
+
+    persisted = json.loads(telemetry_path.read_text(encoding="utf-8"))
+    assert persisted["stats"]["totalRuns"] == 11
+    assert persisted["stats"]["successfulRuns"] == 10
+    assert persisted["stats"]["failedRuns"] == 1
+    assert persisted["agentBreakdown"][0]["total_calls"] == 11
+
+    # Re-exporting from the same DB must be idempotent (must NOT double count to 12)
+    again = export_telemetry_json(output_path=telemetry_path)
+    assert again["stats"]["totalRuns"] == 11
+def test_obsidian_circuit_breaker_recovers_after_cooldown(monkeypatch):
+    """Obsidian breaker opens on failure, skips within cooldown, and auto-probes once cooldown expires."""
+    import memory.obsidian as obs
+
+    obs.reset_obsidian_status()
+    monkeypatch.setattr(obs, "OBSIDIAN_API_KEY", "test_obsidian_key")
+
+    clock = [100.0]
+    monkeypatch.setattr(obs.time, "monotonic", lambda: clock[0])
+
+    calls = {"n": 0}
+
+    def fake_put(*args, **kwargs):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise obs.requests.ConnectionError("Connection refused")
+        resp = type("Resp", (), {"raise_for_status": lambda self: None})()
+        return resp
+
+    monkeypatch.setattr(obs.requests, "put", fake_put)
+
+    # First call fails -> opens circuit
+    assert obs.write_note("2026-10-20 - Test", "body") is False
+    assert obs._OBSIDIAN_UNREACHABLE is True
+    assert calls["n"] == 1
+
+    # Within cooldown -> short-circuited
+    clock[0] = 200.0
+    assert obs.write_note("2026-10-20 - Test", "body") is False
+    assert calls["n"] == 1
+
+    # Past 900s cooldown -> probes again and closes breaker on success
+    clock[0] = 100.0 + obs.OBSIDIAN_COOLDOWN_SECONDS + 1.0
+    assert obs.write_note("2026-10-20 - Test", "body") is True
+    assert calls["n"] == 2
+    assert obs._OBSIDIAN_UNREACHABLE is False
+    obs.reset_obsidian_status()

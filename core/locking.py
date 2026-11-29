@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import time
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -18,10 +19,13 @@ def _resolve_runs_dir() -> Path:
     return get_runs_dir()
 
 
-def compute_prediction_lock_hash(prediction_dict: dict) -> str:
+def compute_prediction_lock_hash(prediction_dict: dict, version: int | None = None) -> str:
     """Compute deterministic SHA-256 lock hash for a morning prediction.
     Proves out-of-sample locking before market open (06:55 WIB).
+    Version 1 covers core IHSG/sector/ticker/summary fields (backward-compatible);
+    Version 2+ additionally locks foreign flow and commodity predictions.
     """
+    ver = int(version if version is not None else (prediction_dict.get("lock_hash_version") or 1))
     key_fields = {
         "date": prediction_dict.get("date"),
         "ihsg_signal": prediction_dict.get("ihsg_signal") or prediction_dict.get("ihsg_direction"),
@@ -33,6 +37,15 @@ def compute_prediction_lock_hash(prediction_dict: dict) -> str:
         "summary": prediction_dict.get("summary", ""),
         "key_risk": prediction_dict.get("key_risk", ""),
     }
+    if ver >= 2:
+        key_fields["lock_hash_version"] = ver
+        key_fields["foreign_flow_signal"] = prediction_dict.get("foreign_flow_signal")
+        key_fields["foreign_flow_net"] = prediction_dict.get("foreign_flow_net")
+        commodities_pred = prediction_dict.get("commodities_predicted") or {}
+        if isinstance(commodities_pred, dict):
+            key_fields["commodities_predicted"] = {str(k): commodities_pred[k] for k in sorted(commodities_pred)}
+        else:
+            key_fields["commodities_predicted"] = commodities_pred
     encoded = json.dumps(key_fields, sort_keys=True, ensure_ascii=False).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()[:16]
 
@@ -68,40 +81,71 @@ def is_pre_market_open_wib(ts_iso: str, date_key: str) -> bool:
 def append_to_lock_ledger(prediction_dict: dict, timestamp: str | None = None) -> dict:
     """Append an immutable lock record to runs/global/lock_ledger.jsonl with hash chaining."""
     ledger_path = get_lock_ledger_path()
-    prev_hash = "GENESIS"
-    if ledger_path.exists():
-        lines = [ln.strip() for ln in ledger_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-        if lines:
+    mutex_path = ledger_path.with_name(".lock_ledger_append")
+    deadline = time.monotonic() + 10.0
+
+    while True:
+        try:
+            fd = os.open(str(mutex_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             try:
-                last_entry = json.loads(lines[-1])
-                prev_hash = str(last_entry.get("entry_hash") or last_entry.get("lock_hash") or "GENESIS")
-            except Exception:
-                prev_hash = "CORRUPTED"
+                os.write(fd, f"{os.getpid()}".encode("utf-8"))
+            finally:
+                os.close(fd)
+            break
+        except FileExistsError:
+            try:
+                if (time.time() - mutex_path.stat().st_mtime) > 10.0:
+                    mutex_path.unlink(missing_ok=True)
+                    continue
+            except OSError:
+                pass
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"Timed out acquiring lock ledger mutex: {mutex_path}")
+            time.sleep(0.02)
 
-    date_str = str(prediction_dict.get("date") or "")
-    lock_hash = str(prediction_dict.get("lock_hash") or compute_prediction_lock_hash(prediction_dict))
-    ts = str(timestamp or prediction_dict.get("created_at") or jakarta_now().isoformat(timespec="seconds"))
-    lock_status = str(prediction_dict.get("lock_status") or ("locked_pre_open" if is_pre_market_open_wib(ts, date_str) else "locked_post_open"))
-    entry_hash = _compute_ledger_entry_hash(prev_hash, date_str, lock_hash, ts)
+    try:
+        prev_hash = "GENESIS"
+        if ledger_path.exists():
+            lines = [ln.strip() for ln in ledger_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            if lines:
+                try:
+                    last_entry = json.loads(lines[-1])
+                    prev_hash = str(last_entry.get("entry_hash") or last_entry.get("lock_hash") or "GENESIS")
+                except Exception:
+                    prev_hash = "CORRUPTED"
 
-    record = {
-        "date": date_str,
-        "lock_hash": lock_hash,
-        "timestamp": ts,
-        "lock_status": lock_status,
-        "prev_hash": prev_hash,
-        "entry_hash": entry_hash,
-    }
-    with ledger_path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(record, ensure_ascii=False) + "\n")
-    return record
+        date_str = str(prediction_dict.get("date") or "")
+        lock_hash = str(prediction_dict.get("lock_hash") or compute_prediction_lock_hash(prediction_dict))
+        ts = str(timestamp or prediction_dict.get("created_at") or jakarta_now().isoformat(timespec="seconds"))
+        lock_status = str(prediction_dict.get("lock_status") or ("locked_pre_open" if is_pre_market_open_wib(ts, date_str) else "locked_post_open"))
+        entry_hash = _compute_ledger_entry_hash(prev_hash, date_str, lock_hash, ts)
+
+        record = {
+            "date": date_str,
+            "lock_hash": lock_hash,
+            "lock_hash_version": int(prediction_dict.get("lock_hash_version") or 1),
+            "timestamp": ts,
+            "lock_status": lock_status,
+            "prev_hash": prev_hash,
+            "entry_hash": entry_hash,
+        }
+        with ledger_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            f.flush()
+        return record
+    finally:
+        try:
+            mutex_path.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def lock_morning_prediction(prediction_dict: dict, created_at_iso: str | None = None) -> dict:
     """Hash a morning prediction at creation time, stamp lock_status, and append to lock_ledger.jsonl."""
     ts = str(created_at_iso or jakarta_now().isoformat(timespec="seconds"))
     date_str = str(prediction_dict.get("date") or "")
-    lock_hash = compute_prediction_lock_hash(prediction_dict)
+    prediction_dict["lock_hash_version"] = 2
+    lock_hash = compute_prediction_lock_hash(prediction_dict, version=2)
     pre_open = is_pre_market_open_wib(ts, date_str)
 
     prediction_dict["lock_hash"] = lock_hash
@@ -197,7 +241,8 @@ def verify_prediction_lock(date_key: str, prediction_dict: dict | None = None) -
                     "ledger_hash": entry.get("lock_hash"),
                 }
             prev_expected = expected_entry_hash
-            if str(entry.get("date")) == str(date_key):
+            # Keep the first-seen ledger commitment so post-open appends cannot overwrite pre-open locks
+            if str(entry.get("date")) == str(date_key) and ledger_match is None:
                 ledger_match = entry
 
         if ledger_match is not None and ledger_match.get("lock_hash") != recomputed_hash:
@@ -212,6 +257,17 @@ def verify_prediction_lock(date_key: str, prediction_dict: dict | None = None) -
                 "recomputed_hash": recomputed_hash,
                 "ledger_hash": ledger_match.get("lock_hash"),
             }
+
+    if (ledger_path.exists() or prediction_dict.get("lock_status") == "locked_pre_open") and ledger_match is None and prediction_dict.get("lock_status") != "retroactive":
+        return {
+            "valid": False,
+            "tampered": True,
+            "reason": "missing_from_ledger",
+            "stored_hash": stored_hash,
+            "recomputed_hash": recomputed_hash,
+            "ledger_hash": None,
+            "lock_status": prediction_dict.get("lock_status"),
+        }
 
     return {
         "valid": True,
@@ -232,55 +288,73 @@ def _get_lock_path(date_key: str, run_type: str) -> Path:
 
 def acquire_run_lock(date_key: str, run_type: str) -> bool:
     """
-    Acquire an idempotent run lock for a specific date and run type (e.g., 'morning_brief' or 'evening_review').
-    Guarantees that cloud runner and local laptop cannot execute overlapping or duplicate runs.
+    Acquire an atomic per-host / shared-filesystem run lock for a date and run type.
+    Uses O_CREAT | O_EXCL so concurrent processes on the same host cannot both win.
+    (Cross-host coordination relies on repository/ledger state rather than local lock files.)
     Returns True if lock was acquired, False if already held by another active process.
     """
     lock_path = _get_lock_path(date_key, run_type)
-    now = jakarta_now()
 
-    if lock_path.exists():
+    for _attempt in range(3):
+        now = jakarta_now()
+        payload = {
+            "date": date_key,
+            "run_type": run_type,
+            "pid": os.getpid(),
+            "runner": "github_actions" if os.getenv("GITHUB_ACTIONS") else "local_environment",
+            "locked_at": now.isoformat(),
+        }
         try:
-            data = json.loads(lock_path.read_text(encoding="utf-8"))
-            locked_at_str = data.get("locked_at")
-            if locked_at_str:
-                locked_at = datetime.fromisoformat(locked_at_str)
-                if locked_at.tzinfo is None:
-                    age = now.replace(tzinfo=None) - locked_at
-                else:
-                    age = now - locked_at
-
-                if age < timedelta(minutes=LOCK_STALE_TIMEOUT_MINUTES):
-                    # Active lock held
+            fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            try:
+                os.write(fd, json.dumps(payload, indent=2).encode("utf-8"))
+            finally:
+                os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                data = json.loads(lock_path.read_text(encoding="utf-8"))
+                locked_at_str = data.get("locked_at")
+                if not locked_at_str:
                     return False
-                else:
-                    # Stale lock, proceed to break it
-                    print(f"[locking] Breaking stale lock for {date_key} ({run_type}) aged {age}")
-        except Exception:
-            pass
+                locked_at = datetime.fromisoformat(locked_at_str)
+                age = (now.replace(tzinfo=None) - locked_at) if locked_at.tzinfo is None else (now - locked_at)
+                if age < timedelta(minutes=LOCK_STALE_TIMEOUT_MINUTES):
+                    return False
+                print(f"[locking] Breaking stale lock for {date_key} ({run_type}) aged {age}")
+                lock_path.unlink(missing_ok=True)
+            except FileNotFoundError:
+                continue
+            except Exception:
+                try:
+                    mtime_age = time.time() - lock_path.stat().st_mtime
+                    if mtime_age >= LOCK_STALE_TIMEOUT_MINUTES * 60:
+                        print(f"[locking] Breaking stale/corrupt lock for {date_key} ({run_type})")
+                        lock_path.unlink(missing_ok=True)
+                        continue
+                except OSError:
+                    continue
+                return False
+        except Exception as e:
+            print(f"[locking] Failed to write lock file {lock_path}: {e}")
+            return False
 
-    payload = {
-        "date": date_key,
-        "run_type": run_type,
-        "pid": os.getpid(),
-        "runner": "github_actions" if os.getenv("GITHUB_ACTIONS") else "local_environment",
-        "locked_at": now.isoformat(),
-    }
-
-    try:
-        lock_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        return True
-    except Exception as e:
-        print(f"[locking] Failed to write lock file {lock_path}: {e}")
-        return False
+    return False
 
 
 def release_run_lock(date_key: str, run_type: str) -> None:
-    """Release the run lock file."""
+    """Release the run lock file only if owned by the current PID (or legacy pidless lock)."""
     lock_path = _get_lock_path(date_key, run_type)
     if lock_path.exists():
         try:
-            lock_path.unlink()
+            data = json.loads(lock_path.read_text(encoding="utf-8"))
+            lock_pid = data.get("pid")
+            if lock_pid is not None and lock_pid != os.getpid():
+                print(f"[locking] Skipping release for {date_key} ({run_type}): owned by pid {lock_pid}")
+                return
+            lock_path.unlink(missing_ok=True)
+        except FileNotFoundError:
+            return
         except Exception as e:
             print(f"[locking] Warning: could not delete lock {lock_path}: {e}")
 

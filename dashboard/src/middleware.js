@@ -55,6 +55,25 @@ export function checkRateLimit(ip, maxRequests = MAX_REQUESTS_PER_WINDOW, window
   };
 }
 
+export function resolveClientIp(request) {
+  if (request?.ip) return String(request.ip).trim();
+  const vercelIp = request?.headers?.get?.('x-vercel-forwarded-for');
+  if (vercelIp) {
+    const parts = vercelIp.split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
+  }
+  const cfIp = request?.headers?.get?.('cf-connecting-ip');
+  if (cfIp && cfIp.trim()) return cfIp.trim();
+  const realIp = request?.headers?.get?.('x-real-ip');
+  if (realIp && realIp.trim()) return realIp.trim();
+  const forwardedFor = request?.headers?.get?.('x-forwarded-for');
+  if (forwardedFor) {
+    const parts = forwardedFor.split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
+  }
+  return '127.0.0.1';
+}
+
 export function middleware(request) {
   const pathname = request.nextUrl?.pathname || '';
   const isApiRoute = pathname.startsWith('/api/');
@@ -64,10 +83,8 @@ export function middleware(request) {
     return NextResponse.next();
   }
 
-  // Determine client IP
-  const forwardedFor = request.headers.get('x-forwarded-for');
-  const realIp = request.headers.get('x-real-ip');
-  const clientIp = forwardedFor ? forwardedFor.split(',')[0].trim() : (realIp || '127.0.0.1');
+  // Determine client IP from trusted edge/platform headers rather than spoofable leading X-Forwarded-For hops
+  const clientIp = resolveClientIp(request);
 
   // Enforce Real Rate Limiting
   const rateLimit = checkRateLimit(clientIp);

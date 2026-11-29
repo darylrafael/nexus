@@ -13,6 +13,7 @@ authors = [
     { name = "Nexus Engineering Team" }
 ]
 dependencies = [
+    "openai>=1.0.0",
     "requests>=2.31.0",
     "yfinance>=0.2.36",
     "apscheduler>=3.10.4",

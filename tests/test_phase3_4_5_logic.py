@@ -371,4 +371,92 @@ def test_lock_ledger_chain_and_entry_tamper_detection(tmp_path, monkeypatch):
     assert verify_entry_tamper["valid"] is False
     assert verify_entry_tamper["tampered"] is True
     assert "ledger_entry_hash_mismatch" in verify_entry_tamper["reason"]
+def test_v2_lock_hash_catches_foreign_flow_and_commodity_tamper(tmp_path, monkeypatch):
+    """v2 prediction lock hashes foreign flow and predicted commodities while keeping v1 hash backward-compatible."""
+    import core.locking as lock_mod
+    from core.locking import compute_prediction_lock_hash
 
+    monkeypatch.setattr(lock_mod, "RUNS_DIR", tmp_path / "runs")
+
+    # Verify v1 backward-compatibility when lock_hash_version is unset
+    legacy = {
+        "date": "2026-10-15",
+        "ihsg_signal": "Bullish",
+        "ihsg_confidence": 70,
+        "sector_bullish": ["Banking"],
+        "sector_bearish": [],
+        "sector_neutral": [],
+        "recommended_tickers": ["BBCA"],
+        "summary": "Legacy summary",
+        "key_risk": "FX risk",
+        "foreign_flow_signal": "Net Buy",
+    }
+    legacy_b = dict(legacy, foreign_flow_signal="Net Sell")
+    assert compute_prediction_lock_hash(legacy) == compute_prediction_lock_hash(legacy_b)
+
+    pred = {
+        "date": "2026-10-20",
+        "ihsg_signal": "Bullish",
+        "ihsg_confidence": 72,
+        "sector_bullish": ["Energy"],
+        "sector_bearish": [],
+        "sector_neutral": [],
+        "recommended_tickers": ["ADRO"],
+        "summary": "Energy led rally",
+        "key_risk": "Coal pullback",
+        "foreign_flow_signal": "Net Buy",
+        "foreign_flow_net": "Rp 0.6T",
+        "commodities_predicted": {"Coal": "Bullish", "Gold": "Neutral"},
+    }
+    locked = lock_morning_prediction(pred, created_at_iso="2026-10-20T06:55:00+07:00")
+    assert locked["lock_hash_version"] == 2
+    assert verify_prediction_lock("2026-10-20", locked)["valid"] is True
+
+    tampered_ff = dict(locked, foreign_flow_signal="Net Sell")
+    res_ff = verify_prediction_lock("2026-10-20", tampered_ff)
+    assert res_ff["valid"] is False
+    assert res_ff["tampered"] is True
+
+    tampered_cmd = dict(locked, commodities_predicted={"Coal": "Bearish", "Gold": "Neutral"})
+    res_cmd = verify_prediction_lock("2026-10-20", tampered_cmd)
+    assert res_cmd["valid"] is False
+    assert res_cmd["tampered"] is True
+
+
+def test_verify_prediction_lock_rejects_missing_and_duplicate_ledger_entries(tmp_path, monkeypatch):
+    """Locked predictions absent from ledger or overwritten by a second ledger entry must fail verification."""
+    import core.locking as lock_mod
+    from core.locking import append_to_lock_ledger, compute_prediction_lock_hash
+
+    monkeypatch.setattr(lock_mod, "RUNS_DIR", tmp_path / "runs")
+
+    first = lock_morning_prediction(
+        {"date": "2026-10-20", "ihsg_signal": "Neutral", "ihsg_confidence": 60, "summary": "Initial"},
+        created_at_iso="2026-10-20T06:55:00+07:00",
+    )
+    assert verify_prediction_lock("2026-10-20", first)["valid"] is True
+
+    # Forge a prediction matching self-hash that was never recorded in lock_ledger.jsonl
+    forged = {
+        "date": "2026-10-21",
+        "ihsg_signal": "Bullish",
+        "ihsg_confidence": 85,
+        "summary": "Forged offline",
+        "lock_status": "locked_pre_open",
+        "lock_hash_version": 2,
+    }
+    forged["lock_hash"] = compute_prediction_lock_hash(forged, version=2)
+    res_missing = verify_prediction_lock("2026-10-21", forged)
+    assert res_missing["valid"] is False
+    assert res_missing["tampered"] is True
+    assert res_missing["reason"] == "missing_from_ledger"
+
+    # Attempt to overwrite 2026-10-20 pre-open commitment with a post-open append for the same date
+    rewritten = dict(first, summary="Rewritten after close", lock_status="locked_post_open")
+    rewritten["lock_hash"] = compute_prediction_lock_hash(rewritten, version=2)
+    append_to_lock_ledger(rewritten, timestamp="2026-10-20T16:30:00+07:00")
+
+    res_dup = verify_prediction_lock("2026-10-20", rewritten)
+    assert res_dup["valid"] is False
+    assert res_dup["tampered"] is True
+    assert "ledger_hash_mismatch" in res_dup["reason"]

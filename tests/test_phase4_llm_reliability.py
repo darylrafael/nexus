@@ -138,3 +138,69 @@ def test_llm_chat_fallback_on_primary_error(monkeypatch):
     assert attempts[0] == lc.OPENROUTER_MODEL
     assert attempts[1] != lc.OPENROUTER_MODEL
     assert lc.get_content(result) == '{"status": "ok_from_fallback"}'
+def test_is_retriable_error_excludes_bugs_and_400_bad_request():
+    assert lc._is_retriable_error(KeyError("missing_key")) is False
+    assert lc._is_retriable_error(TypeError("bad_arg")) is False
+    assert lc._is_retriable_error(Exception("Error code: 400 - bad request schema")) is False
+    assert lc._is_retriable_error(Exception("429 Too Many Requests")) is True
+    assert lc._is_retriable_error(ValueError("invalid choices")) is True
+
+
+def test_llm_chat_closes_clients_and_skips_openrouter_for_deepinfra_only(monkeypatch):
+    monkeypatch.setattr(lc, "GEMINI_API_KEY", None)
+    monkeypatch.setattr(lc, "OPENROUTER_API_KEY", "")
+    monkeypatch.setattr(lc, "DEEPINFRA_TOKEN", "di_secret_token")
+
+    created_clients = []
+
+    def fake_openai(*args, **kwargs):
+        c = MagicMock()
+        c.base_url = kwargs.get("base_url", "")
+        resp = MagicMock()
+        choice = MagicMock()
+        choice.message.content = '{"ok": true}'
+        choice.message.tool_calls = None
+        choice.finish_reason = "stop"
+        resp.choices = [choice]
+        c.chat.completions.create.return_value = resp
+        created_clients.append(c)
+        return c
+
+    monkeypatch.setattr(lc, "OpenAI", fake_openai)
+    res = lc.llm_chat(messages=[{"role": "user", "content": "test"}])
+    assert lc.get_content(res) == '{"ok": true}'
+    assert len(created_clients) == 1
+    assert "deepinfra.com" in str(created_clients[0].base_url)
+    created_clients[0].close.assert_called_once()
+
+
+def test_orchestrator_gemini_handles_malformed_tool_args(monkeypatch):
+    import orchestrator.gemini as og
+
+    calls = []
+    search_queries = []
+
+    def fake_llm_chat(messages, **kwargs):
+        calls.append(len(messages))
+        resp = MagicMock()
+        choice = MagicMock()
+        if len(calls) == 1:
+            tc = MagicMock()
+            tc.id = "call_1"
+            tc.function.name = "search_web"
+            tc.function.arguments = "{malformed json"
+            choice.message.tool_calls = [tc]
+            choice.message.content = None
+        else:
+            choice.message.tool_calls = None
+            choice.message.content = "Final grounded answer"
+        resp.choices = [choice]
+        return resp
+
+    monkeypatch.setattr(og, "llm_chat", fake_llm_chat)
+    monkeypatch.setattr(og, "_search_web", lambda q: search_queries.append(q) or "Search result")
+    monkeypatch.setattr(og, "log_session", lambda **kwargs: None)
+
+    out = og.run("IHSG hari ini bagaimana?")
+    assert out == "Final grounded answer"
+    assert search_queries == ["IHSG hari ini bagaimana?"]

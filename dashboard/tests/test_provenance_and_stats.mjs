@@ -6,6 +6,7 @@ import path from 'node:path';
 import { isMockProvenance, checkRunDirProvenance } from '../src/lib/nexusData.js';
 import { buildRunsIndex, syncRunsDirectory } from '../scripts/sync-runs.mjs';
 import { GET } from '../src/app/api/stats/route.js';
+import { GET as GET_MEMORY } from '../src/app/api/memory/route.js';
 
 test('isMockProvenance detects mock and synthetic sources across artifact fields', () => {
   const mockActuals = {
@@ -208,4 +209,98 @@ test('Phase 3.5: real runs/ corpus returns genuine sessions, consistent stats, a
   assert.ok(s.direction_accuracy_pct >= 0 && s.direction_accuracy_pct <= 100);
   assert.ok(s.calibration.brier_score >= 0 && s.calibration.brier_score <= 1);
   assert.ok(s.calibration.calibrated_confidence_pct >= 0 && s.calibration.calibrated_confidence_pct <= 100);
+});
+test('/api/memory active/hypothesis/superseded counts match /api/stats nexus_stats.json', async () => {
+  const statsRes = await GET(new Request('http://localhost:3002/api/stats'));
+  const statsJson = await statsRes.json();
+  const memRes = await GET_MEMORY(new Request('http://localhost:3002/api/memory'));
+  const memJson = await memRes.json();
+
+  assert.equal(statsJson.success, true);
+  assert.equal(memJson.success, true);
+  assert.equal(memJson.stats.activeHeuristics, statsJson.stats.activeHeuristicsCount);
+  assert.equal(memJson.heuristics.length, memJson.stats.totalLessons);
+});
+
+test('/api/stats does not fabricate hash_computed_at, ICE Dec 26 futures label, or out-of-bounds web prices', async () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'nexus-stats-bounds-'));
+  const origRunsDir = process.env.NEXUS_RUNS_DIR;
+  try {
+    const runsDir = path.join(tmpRoot, 'runs');
+    const predOnlyDir = path.join(runsDir, '2026-10-09');
+    const revDir = path.join(runsDir, '2026-10-08');
+    fs.mkdirSync(predOnlyDir, { recursive: true });
+    fs.mkdirSync(revDir, { recursive: true });
+
+    // Morning-only prediction missing hash_computed_at must remain null (never "2026-10-15")
+    fs.writeFileSync(
+      path.join(predOnlyDir, 'morning_prediction.json'),
+      JSON.stringify({
+        date: '2026-10-09',
+        ihsg_signal: 'Neutral',
+        ihsg_confidence: 65,
+        lock_status: 'retroactive',
+      }),
+      'utf8'
+    );
+
+    // Reviewed session with tavily_web coal containing YoY 45% and out-of-bounds $900 YTD
+    fs.writeFileSync(
+      path.join(revDir, 'morning_prediction.json'),
+      JSON.stringify({
+        date: '2026-10-08',
+        ihsg_signal: 'Bullish',
+        ihsg_confidence: 70,
+        lock_status: 'locked_pre_open',
+        hash_computed_at: '2026-10-08',
+      }),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(revDir, 'evening_actuals.json'),
+      JSON.stringify({
+        date: '2026-10-08',
+        ihsg_close: 7300.0,
+        commodities: {
+          'Coal (Newcastle)': {
+            name: 'Coal (Newcastle)',
+            source: 'tavily_web',
+            raw: 'Coal climbed 45% YoY YTD towards $900 peak earlier. Newcastle Coal settled at $142.50 today.',
+          },
+        },
+        data_quality: { fields: { ihsg: { source: 'yfinance' } } },
+      }),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(revDir, 'evening_review.json'),
+      JSON.stringify({
+        date: '2026-10-08',
+        ihsg_predicted: 'Bullish',
+        ihsg_actual: 'Bullish',
+        ihsg_correct: true,
+      }),
+      'utf8'
+    );
+
+    process.env.NEXUS_RUNS_DIR = runsDir;
+    const res = await GET(new Request('http://localhost:3002/api/stats?today=2026-10-09'));
+    const json = await res.json();
+
+    assert.equal(json.success, true);
+    const pendingRow = json.reviews.find((r) => r.date === '2026-10-09');
+    assert.ok(pendingRow);
+    assert.equal(pendingRow.hash_computed_at, null);
+
+    const revRow = json.reviews.find((r) => r.date === '2026-10-08');
+    assert.ok(revRow);
+    const coal = revRow.actual_commodities['Coal (Newcastle)'];
+    assert.equal(coal.benchmark_label, 'Newcastle Thermal Coal (Web Ref)');
+    assert.equal(coal.price, 142.5);
+    assert.equal(coal.change_pct, null);
+  } finally {
+    if (origRunsDir === undefined) delete process.env.NEXUS_RUNS_DIR;
+    else process.env.NEXUS_RUNS_DIR = origRunsDir;
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });

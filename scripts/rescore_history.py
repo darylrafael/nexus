@@ -180,10 +180,11 @@ def rescore_run(
             actuals["ihsg"]["signal"] = corr["ihsg_signal"]
 
     # 3. OHLC Validation
-    open_v = actuals.get("ihsg_open")
-    high_v = actuals.get("ihsg_high")
-    low_v = actuals.get("ihsg_low")
-    close_v = actuals.get("ihsg_close")
+    ihsg_sub = actuals.get("ihsg") if isinstance(actuals.get("ihsg"), dict) else {}
+    open_v = actuals.get("ihsg_open") if actuals.get("ihsg_open") is not None else ihsg_sub.get("open")
+    high_v = actuals.get("ihsg_high") if actuals.get("ihsg_high") is not None else ihsg_sub.get("high")
+    low_v = actuals.get("ihsg_low") if actuals.get("ihsg_low") is not None else ihsg_sub.get("low")
+    close_v = actuals.get("ihsg_close") if actuals.get("ihsg_close") is not None else ihsg_sub.get("close")
     is_ohlc_valid = validate_ohlc(open_v, high_v, low_v, close_v)
     if not is_ohlc_valid and (open_v is not None or high_v is not None or low_v is not None):
         diffs.append(f"OHLC invalid (O={open_v}, H={high_v}, L={low_v}, C={close_v}) -> open/high/low set to None")
@@ -273,7 +274,7 @@ def rescore_run(
                 review["sector_accuracy"] = deterministic_sectors
 
     # 7. Compute FX reliability against consecutive spot USD/IDR closes (Phase 4.1)
-    curr_fx = actuals.get("usdidr") if isinstance(actuals.get("usdidr"), (int, float)) else actuals.get("usdidr_rate")
+    curr_fx = actuals.get("usdidr") if isinstance(actuals.get("usdidr"), (int, float)) else (actuals.get("usdidr_rate") if isinstance(actuals.get("usdidr_rate"), (int, float)) else (actuals["usdidr"].get("rate") if isinstance(actuals.get("usdidr"), dict) else None))
     stored_fx_pct = actuals.get("usdidr_change_pct")
     if curr_fx is not None and prev_usdidr_close is not None and prev_usdidr_close > 0:
         spot_fx_chg = round(((float(curr_fx) - float(prev_usdidr_close)) / float(prev_usdidr_close)) * 100.0, 3)

@@ -1,10 +1,10 @@
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 import re
 from typing import Any
 import requests
 import yfinance as yf
 from utils.direction import classify_direction
-from core.time import jakarta_now
+from core.time import JAKARTA_TZ, jakarta_now
 
 INDONESIAN_MONTHS = {
     1: "Januari", 2: "Februari", 3: "Maret", 4: "April",
@@ -67,7 +67,7 @@ def get_market_calendar_info(ref_dt: datetime | None = None) -> dict[str, Any]:
                 closes = quotes.get("close", [])
                 past_candles = []
                 for i, ts in enumerate(timestamps):
-                    c_date = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
+                    c_date = datetime.fromtimestamp(ts, tz=JAKARTA_TZ).strftime("%Y-%m-%d")
                     if c_date < today_key and i < len(closes) and closes[i] is not None:
                         past_candles.append(c_date)
                 if past_candles:
@@ -90,18 +90,22 @@ def get_market_calendar_info(ref_dt: datetime | None = None) -> dict[str, Any]:
         except Exception:
             pass
 
-    # Tier 3: Calendar weekday math fallback
+    # Tier 3: Holiday-aware calendar fallback (falls back to weekday math if needed)
     if not last_trading_key:
-        w = ref_dt.weekday()
-        if w == 0:  # Monday -> Friday (3 days ago)
-            fallback_date = today_date - timedelta(days=3)
-        elif w == 6:  # Sunday -> Friday (2 days ago)
-            fallback_date = today_date - timedelta(days=2)
-        elif w == 5:  # Saturday -> Friday (1 day ago)
-            fallback_date = today_date - timedelta(days=1)
-        else:  # Tuesday-Friday -> 1 day ago
-            fallback_date = today_date - timedelta(days=1)
-        last_trading_key = fallback_date.strftime("%Y-%m-%d")
+        try:
+            from core.calendar import get_last_trading_day
+            last_trading_key = get_last_trading_day(today_date)
+        except Exception:
+            w = ref_dt.weekday()
+            if w == 0:
+                fallback_date = today_date - timedelta(days=3)
+            elif w == 6:
+                fallback_date = today_date - timedelta(days=2)
+            elif w == 5:
+                fallback_date = today_date - timedelta(days=1)
+            else:
+                fallback_date = today_date - timedelta(days=1)
+            last_trading_key = fallback_date.strftime("%Y-%m-%d")
 
     last_trading_dt = datetime.strptime(last_trading_key, "%Y-%m-%d").date()
     days_gap = (today_date - last_trading_dt).days
@@ -254,7 +258,7 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
                 closes = quotes.get("close", [])
 
                 if timestamps and closes:
-                    candle_dates = [datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d") for ts in timestamps]
+                    candle_dates = [datetime.fromtimestamp(ts, tz=JAKARTA_TZ).strftime("%Y-%m-%d") for ts in timestamps]
 
                     target_idx = None
                     if target_date:
@@ -291,7 +295,7 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
                         if prev_close is not None:
                             pct = _pct_change(close, prev_close)
                             pts = close - prev_close
-                            signal = classify_direction(pct)
+                            signal = classify_direction(pct) if pct is not None else "Unknown"
                         else:
                             pct = None
                             pts = None
@@ -388,7 +392,7 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
                 if prev_close is not None:
                     pct = _pct_change(close, prev_close)
                     pts = close - prev_close
-                    signal = classify_direction(pct)
+                    signal = classify_direction(pct) if pct is not None else "Unknown"
                 else:
                     pct = None
                     pts = None
@@ -456,8 +460,13 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
         import re
         search_date = target_date or jakarta_now().strftime("%d %B %Y")
         text = search_web(f"penutupan IHSG {search_date} level persen", days=3)
-        close_match = re.search(r"level\s+([0-9.,]+)", text)
-        pct_match = re.search(r"(turun|melemah|menguat|naik)\s+([0-9.,]+)%", text, re.IGNORECASE)
+        ihsg_sentences = [
+            s for s in re.split(r"\n+|(?<!\d)(?<!Rp)\.\s+", text)
+            if "ihsg" in s.lower() or "indeks harga saham gabungan" in s.lower()
+        ]
+        scoped_ihsg_text = " ".join(ihsg_sentences)
+        close_match = re.search(r"level\s+([0-9.,]+)", scoped_ihsg_text)
+        pct_match = re.search(r"(turun|melemah|menguat|naik)\s+([0-9.,]+)%", scoped_ihsg_text, re.IGNORECASE)
         close = None
         pct = None
         signal = "Unknown"
@@ -465,6 +474,8 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
             try:
                 raw_close = close_match.group(1).replace(".", "").replace(",", ".")
                 close = float(raw_close)
+                if not (4000.0 <= close <= 15000.0):
+                    close = None
             except Exception:
                 pass
         if pct_match:
@@ -472,7 +483,9 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
                 direction_word = pct_match.group(1).lower()
                 val = float(pct_match.group(2).replace(",", "."))
                 pct = -val if direction_word in ("turun", "melemah") else val
-                signal = classify_direction(pct)
+                if abs(pct) > 15.0:
+                    pct = None
+                signal = classify_direction(pct) if pct is not None else "Unknown"
             except Exception:
                 pass
         if close:
@@ -543,46 +556,65 @@ def format_ihsg_snapshot(data: dict[str, Any]) -> str:
     )
 
 
-def fetch_usdidr_snapshot() -> dict[str, Any]:
+def fetch_usdidr_snapshot(target_date: str | None = None) -> dict[str, Any]:
     """Fetch USD/IDR exchange rate.
 
     Tries direct Yahoo endpoint first, falls back to yfinance, then web
-    search. Computes percentage change strictly from consecutive daily closes.
+    search (live mode only). Computes percentage change strictly from
+    consecutive daily closes, honoring target_date when provided.
     """
     # 1. Direct Yahoo endpoint
     try:
-        url = "https://query1.finance.yahoo.com/v8/finance/chart/USDIDR=X?interval=1d&range=5d"
+        range_str = "15d" if target_date else "5d"
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/USDIDR=X?interval=1d&range={range_str}"
         res = requests.get(url, headers=_BROWSER_HEADERS, timeout=8)
         if res.status_code == 200:
             result = res.json().get("chart", {}).get("result", [])
             if result:
                 d = result[0]
+                timestamps = d.get("timestamp", [])
                 quotes = d.get("indicators", {}).get("quote", [{}])[0]
                 raw_closes = quotes.get("close", [])
                 valid_closes = [float(c) for c in raw_closes if c is not None and not (isinstance(c, float) and c != c)]
 
                 rate = None
                 prev_rate = None
-                pct = None
+                candle_date = None
 
-                if len(valid_closes) >= 2:
-                    rate = valid_closes[-1]
-                    prev_rate = valid_closes[-2]
-                    pct = ((rate - prev_rate) / prev_rate) * 100
-                elif len(valid_closes) == 1:
-                    rate = valid_closes[0]
-                    meta = d.get("meta", {})
-                    prev_close_meta = meta.get("previousClose")
-                    if prev_close_meta:
-                        prev_rate = float(prev_close_meta)
-                        pct = ((rate - prev_rate) / prev_rate) * 100
+                if timestamps and len(timestamps) == len(raw_closes):
+                    valid_pairs = [
+                        (datetime.fromtimestamp(ts, tz=JAKARTA_TZ).strftime("%Y-%m-%d"), float(c))
+                        for ts, c in zip(timestamps, raw_closes)
+                        if c is not None and not (isinstance(c, float) and c != c)
+                    ]
+                    if target_date:
+                        exact_idxs = [i for i, (c_d, _) in enumerate(valid_pairs) if c_d == target_date]
+                        if exact_idxs:
+                            pick_idx = exact_idxs[-1]
+                            candle_date, rate = valid_pairs[pick_idx]
+                            if pick_idx > 0:
+                                prev_rate = valid_pairs[pick_idx - 1][1]
+                    elif valid_pairs:
+                        candle_date, rate = valid_pairs[-1]
+                        if len(valid_pairs) >= 2:
+                            prev_rate = valid_pairs[-2][1]
+                else:
+                    if len(valid_closes) >= 2:
+                        rate = valid_closes[-1]
+                        prev_rate = valid_closes[-2]
+                    elif len(valid_closes) == 1:
+                        rate = valid_closes[0]
+                        meta = d.get("meta", {})
+                        prev_close_meta = meta.get("previousClose")
+                        if prev_close_meta:
+                            prev_rate = float(prev_close_meta)
 
                 if rate is not None:
                     r_close = round(rate, 0)
                     r_prev = round(prev_rate, 0) if prev_rate is not None else None
                     pct = (((r_close - r_prev) / r_prev) * 100) if r_prev else None
                     signal = "Weakened" if (pct is not None and pct > 0) else ("Strengthened" if (pct is not None and pct < 0) else "Unknown")
-                    return {
+                    payload = {
                         "usdidr": r_close,
                         "usdidr_prev": r_prev,
                         "usdidr_change_pct": round(pct, 3) if pct is not None else None,
@@ -590,49 +622,78 @@ def fetch_usdidr_snapshot() -> dict[str, Any]:
                         "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
                         "source": "yahoo_direct:USDIDR=X",
                     }
+                    if candle_date is not None:
+                        payload["candle_date"] = candle_date
+                    return payload
     except Exception as e:
         print(f"  [fetch_usdidr_snapshot] Direct Yahoo query error: {e}")
 
     # 2. yfinance library
     try:
         idr = yf.Ticker("USDIDR=X")
-        hist = idr.history(period="5d")
-        if len(hist) >= 2:
-            rate = round(float(hist["Close"].iloc[-1]), 0)
-            prev_rate = round(float(hist["Close"].iloc[-2]), 0)
-            pct = ((rate - prev_rate) / prev_rate) * 100 if prev_rate else 0.0
-            signal = "Weakened" if pct > 0 else ("Strengthened" if pct < 0 else "Unknown")
-            return {
-                "usdidr": rate,
-                "usdidr_prev": prev_rate,
-                "usdidr_change_pct": round(pct, 3),
-                "rupiah_signal": signal,
-                "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
-                "source": "yfinance:USDIDR=X",
-            }
-        elif len(hist) == 1:
-            rate = round(float(hist["Close"].iloc[0]), 0)
-            return {
-                "usdidr": rate,
-                "usdidr_prev": None,
-                "usdidr_change_pct": None,
-                "rupiah_signal": "Unknown",
-                "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
-                "source": "yfinance:USDIDR=X",
-            }
+        hist = idr.history(period="15d" if target_date else "5d")
+        if hist is not None and len(hist) >= 1:
+            hist_clean = hist.dropna(subset=["Close"]) if hasattr(hist, "dropna") else hist
+            if len(hist_clean) >= 1:
+                dates_list = [idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else None for idx in getattr(hist_clean, "index", [])]
+                pick_idx = None
+                if target_date and any(dates_list):
+                    matches = [i for i, d_s in enumerate(dates_list) if d_s == target_date]
+                    if matches:
+                        pick_idx = matches[-1]
+                else:
+                    pick_idx = len(hist_clean) - 1
+
+                if pick_idx is not None:
+                    rate = round(float(hist_clean["Close"].iloc[pick_idx]), 0)
+                    prev_rate = round(float(hist_clean["Close"].iloc[pick_idx - 1]), 0) if pick_idx > 0 else None
+                    pct = ((rate - prev_rate) / prev_rate) * 100 if prev_rate else None
+                    signal = "Weakened" if (pct is not None and pct > 0) else ("Strengthened" if (pct is not None and pct < 0) else "Unknown")
+                    payload = {
+                        "usdidr": rate,
+                        "usdidr_prev": prev_rate,
+                        "usdidr_change_pct": round(pct, 3) if pct is not None else None,
+                        "rupiah_signal": signal,
+                        "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
+                        "source": "yfinance:USDIDR=X",
+                    }
+                    if dates_list and pick_idx < len(dates_list) and dates_list[pick_idx]:
+                        payload["candle_date"] = dates_list[pick_idx]
+                    return payload
     except Exception as e:
         print(f"  [fetch_usdidr_snapshot] yfinance error: {e}")
 
-    # 3. Web search fallback
+    if target_date:
+        return {
+            "usdidr": None,
+            "usdidr_prev": None,
+            "usdidr_change_pct": None,
+            "rupiah_signal": "Unavailable",
+            "candle_date": None,
+            "error": f"No USD/IDR candle available for requested target date {target_date}.",
+            "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
+            "source": "unavailable",
+        }
+
+    # 3. Web search fallback (live mode only when target_date is None)
     try:
         from agents.web_agent import search_web
         import re
         today_id = jakarta_now().strftime("%d %B %Y")
-        text = search_web(f"kurs rupiah dolar AS hari ini {today_id}", days=2)
-        match = re.search(r"Rp\s*([0-9.,]+)", text)
+        text_res = search_web(f"kurs rupiah dolar AS hari ini {today_id}", days=2)
+        fx_sentences = [
+            s for s in re.split(r"\n+|(?<!\d)(?<!Rp)\.\s+", text_res)
+            if any(k in s.lower() for k in ("rupiah", "usd", "dolar", "dollar", "kurs"))
+        ]
+        scoped_fx_text = " ".join(fx_sentences)
+        match = re.search(r"Rp\s*([0-9.,]+)(?!\s*(?:miliar|triliun|juta))", scoped_fx_text, re.IGNORECASE)
         if match:
             try:
                 rate = float(match.group(1).replace(".", "").replace(",", "."))
+                if rate < 100.0 and "," in match.group(1):
+                    rate = float(match.group(1).replace(",", ""))
+                if not (10000.0 <= rate <= 25000.0):
+                    raise ValueError(f"USD/IDR fallback rate {rate} out of plausible bounds")
                 return {
                     "usdidr": round(rate, 0),
                     "usdidr_change_pct": None,
@@ -656,55 +717,168 @@ def fetch_usdidr_snapshot() -> dict[str, Any]:
     }
 
 
-def fetch_yfinance_commodity(name: str, ticker: str) -> dict[str, Any]:
-    """Fetch commodity price via direct Yahoo chart API first, falling back to
+def fetch_foreign_flow_snapshot(target_date: str | None = None) -> dict[str, Any]:
+    """Fetch IDX foreign flow snapshot via news search and deterministic flow classifier."""
+    from data_sources.news import search_text_with_sources
+    from utils.flow import classify_foreign_flow
 
-    yfinance.
+    date_query = target_date or jakarta_now().strftime("%d %B %Y")
+    try:
+        ff_raw, source_ids = search_text_with_sources(
+            f"asing net buy sell IHSG investor asing {date_query}",
+            days=1,
+            category="foreign_flow",
+            limit_chars=4500,
+        )
+        flow_eval = classify_foreign_flow(ff_raw, target_date_str=date_query, strict=True)
+        flow_eval["status"] = "error" if flow_eval.get("error") else "ok"
+        flow_eval["raw"] = ff_raw[:1500]
+        flow_eval["evidence_ids"] = source_ids
+        flow_eval["retrieved_at"] = jakarta_now().isoformat(timespec="seconds")
+        flow_eval["source"] = "news_search:foreign_flow"
+        return flow_eval
+    except Exception as e:
+        return {
+            "status": "error",
+            "error_type": type(e).__name__,
+            "message": str(e),
+            "signal": "Data error",
+            "net_trillion": None,
+            "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
+            "source": "error",
+        }
+
+
+def fetch_yfinance_commodity(name: str, ticker: str, target_date: str | None = None) -> dict[str, Any]:
+    """Fetch commodity price via direct Yahoo chart API first, falling back to yfinance.
+
+    Computes strictly 1-day close-to-close change (not 5-day chartPreviousClose).
+    When target_date is specified, selects the latest valid candle on or before target_date (no future lookahead).
     """
     # 1. Direct Yahoo endpoint
     try:
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=1d&range=5d"
+        range_str = "15d" if target_date else "5d"
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=1d&range={range_str}"
         res = requests.get(url, headers=_BROWSER_HEADERS, timeout=8)
         if res.status_code == 200:
             result = res.json().get("chart", {}).get("result", [])
             if result:
-                meta = result[0].get("meta", {})
-                price = meta.get("regularMarketPrice")
-                prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+                d = result[0]
+                timestamps = d.get("timestamp", [])
+                closes = d.get("indicators", {}).get("quote", [{}])[0].get("close", [])
+                price = None
+                prev = None
+                candle_date = None
+
+                if timestamps and closes and len(timestamps) == len(closes):
+                    valid_pairs = [
+                        (datetime.fromtimestamp(ts, tz=JAKARTA_TZ).strftime("%Y-%m-%d"), float(c))
+                        for ts, c in zip(timestamps, closes)
+                        if c is not None and not (isinstance(c, float) and c != c)
+                    ]
+                    if valid_pairs:
+                        if target_date:
+                            eligible = [i for i, (c_d, _) in enumerate(valid_pairs) if c_d <= target_date]
+                            if eligible:
+                                idx = eligible[-1]
+                                c_d_str, cand_price = valid_pairs[idx]
+                                days_old = (datetime.strptime(target_date, "%Y-%m-%d").date() - datetime.strptime(c_d_str, "%Y-%m-%d").date()).days
+                                if days_old <= 4:
+                                    candle_date, price = c_d_str, cand_price
+                                    prev = valid_pairs[idx - 1][1] if idx > 0 else None
+                        else:
+                            candle_date, price = valid_pairs[-1]
+                            prev = valid_pairs[-2][1] if len(valid_pairs) >= 2 else None
+                elif not target_date:
+                    valid_closes = [float(c) for c in closes if c is not None and not (isinstance(c, float) and c != c)]
+                    if len(valid_closes) >= 2:
+                        price = valid_closes[-1]
+                        prev = valid_closes[-2]
+                    elif len(valid_closes) == 1:
+                        price = valid_closes[0]
+                        prev_meta = d.get("meta", {}).get("previousClose")
+                        prev = float(prev_meta) if prev_meta else None
+                    else:
+                        meta = d.get("meta", {})
+                        rm_price = meta.get("regularMarketPrice")
+                        prev_meta = meta.get("previousClose")
+                        if rm_price is not None:
+                            price = float(rm_price)
+                            prev = float(prev_meta) if prev_meta else None
+
                 if price is not None:
-                    price = float(price)
-                    prev = float(prev) if prev is not None else None
-                    pct = _pct_change(price, prev)
-                    return {
+                    pct = ((price - prev) / prev * 100.0) if (prev is not None and prev != 0) else None
+                    sig = ("Up" if pct > 0 else ("Down" if pct < 0 else "Flat")) if pct is not None else "Unavailable"
+                    payload = {
                         "name": name,
                         "ticker": ticker,
                         "price": round(price, 2),
                         "previous_close": round(prev, 2) if prev is not None else None,
-                        "change_pct": round(pct, 2),
-                        "signal": "Up" if pct > 0 else "Down",
+                        "change_pct": round(pct, 2) if pct is not None else None,
+                        "signal": sig,
                         "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
                         "source": f"yahoo_direct:{ticker}",
                     }
+                    if candle_date is not None:
+                        payload["candle_date"] = candle_date
+                    return payload
     except Exception:
         pass
 
     # 2. yfinance library
     try:
         data = yf.Ticker(ticker)
-        fast_info = data.fast_info
-        price = float(fast_info.last_price)
-        previous = float(fast_info.previous_close) if fast_info.previous_close else None
-        pct = _pct_change(price, previous)
-        return {
-            "name": name,
-            "ticker": ticker,
-            "price": round(price, 2),
-            "previous_close": round(previous, 2) if previous is not None else None,
-            "change_pct": round(pct, 2),
-            "signal": "Up" if pct > 0 else "Down",
-            "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
-            "source": f"yfinance:{ticker}",
-        }
+        hist = data.history(period="15d" if target_date else "5d") if hasattr(data, "history") else None
+        if hist is not None and len(hist) >= 1 and "Close" in hist:
+            hist_clean = hist.dropna(subset=["Close"]) if hasattr(hist, "dropna") else hist
+            if len(hist_clean) >= 1:
+                dates_list = [idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else None for idx in getattr(hist_clean, "index", [])]
+                idx = None
+                if target_date and any(dates_list):
+                    eligible = [i for i, d_s in enumerate(dates_list) if d_s and d_s <= target_date]
+                    if eligible:
+                        cand_idx = eligible[-1]
+                        days_old = (datetime.strptime(target_date, "%Y-%m-%d").date() - datetime.strptime(dates_list[cand_idx], "%Y-%m-%d").date()).days
+                        if days_old <= 4:
+                            idx = cand_idx
+                elif not target_date:
+                    idx = len(hist_clean) - 1
+
+                if idx is not None:
+                    price = float(hist_clean["Close"].iloc[idx])
+                    previous = float(hist_clean["Close"].iloc[idx - 1]) if idx > 0 else None
+                    pct = ((price - previous) / previous * 100.0) if (previous is not None and previous != 0) else None
+                    sig = ("Up" if pct > 0 else ("Down" if pct < 0 else "Flat")) if pct is not None else "Unavailable"
+                    payload = {
+                        "name": name,
+                        "ticker": ticker,
+                        "price": round(price, 2),
+                        "previous_close": round(previous, 2) if previous is not None else None,
+                        "change_pct": round(pct, 2) if pct is not None else None,
+                        "signal": sig,
+                        "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
+                        "source": f"yfinance:{ticker}",
+                    }
+                    if dates_list and idx < len(dates_list) and dates_list[idx]:
+                        payload["candle_date"] = dates_list[idx]
+                    return payload
+
+        if not target_date:
+            fast_info = data.fast_info
+            price = float(fast_info.last_price)
+            previous = float(fast_info.previous_close) if fast_info.previous_close else None
+            pct = ((price - previous) / previous * 100.0) if (previous is not None and previous != 0) else None
+            sig = ("Up" if pct > 0 else ("Down" if pct < 0 else "Flat")) if pct is not None else "Unavailable"
+            return {
+                "name": name,
+                "ticker": ticker,
+                "price": round(price, 2),
+                "previous_close": round(previous, 2) if previous is not None else None,
+                "change_pct": round(pct, 2) if pct is not None else None,
+                "signal": sig,
+                "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
+                "source": f"yfinance:{ticker}",
+            }
     except Exception as e:
         return {
             "name": name,
@@ -718,14 +892,30 @@ def fetch_yfinance_commodity(name: str, ticker: str) -> dict[str, Any]:
             "source": f"error:{ticker}",
         }
 
+    return {
+        "name": name,
+        "ticker": ticker,
+        "price": None,
+        "previous_close": None,
+        "change_pct": None,
+        "signal": "Unavailable",
+        "error": f"No price data available for {ticker}" + (f" on {target_date}" if target_date else ""),
+        "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
+        "source": f"unavailable:{ticker}",
+    }
+
 
 def fetch_yfinance_commodities(
     tickers: dict[str, str] | None = None,
+    target_date: str | None = None,
 ) -> dict[str, dict[str, Any]]:
     tickers = tickers or COMMODITY_TICKERS
     snapshots = {}
     for name, ticker in tickers.items():
-        snapshots[name] = fetch_yfinance_commodity(name, ticker)
+        if target_date is not None:
+            snapshots[name] = fetch_yfinance_commodity(name, ticker, target_date=target_date)
+        else:
+            snapshots[name] = fetch_yfinance_commodity(name, ticker)
     return snapshots
 
 
@@ -776,6 +966,8 @@ def _parse_commodity_web_summary(name: str, raw_text: str, source_ids: list[str]
 
     if raw_text and not raw_text.startswith("Data unavailable:"):
         keywords = _COMMODITY_KEYWORDS.get(name, [name.lower()])
+        non_daily_markers = ("yoy", "y-o-y", "year-on-year", "tahunan", "kuartal", "qoq", "royalti", "pajak", "dividen", "pangsa", "tkdn")
+        price_bounds = {"Coal (Newcastle)": (30.0, 600.0), "CPO": (1000.0, 10000.0), "Nickel (LME)": (5000.0, 80000.0)}.get(name)
         sentences = re.split(r"(?<=[.!?\n])\s+", raw_text)
 
         best_change = None
@@ -804,6 +996,10 @@ def _parse_commodity_web_summary(name: str, raw_text: str, source_ids: list[str]
                             pass
 
             # Look for percentage in sentence
+            if price_bounds and best_price is not None and not (price_bounds[0] <= best_price <= price_bounds[1]):
+                best_price = None
+            if any(marker in s_lower for marker in non_daily_markers):
+                continue
             pct_matches = list(re.finditer(r"([+-]?[0-9]+(?:[.,][0-9]+)?)\s*%", sentence))
             for m in pct_matches:
                 raw_pct_str = m.group(1).replace(",", ".")
@@ -827,7 +1023,7 @@ def _parse_commodity_web_summary(name: str, raw_text: str, source_ids: list[str]
                     # Ambiguous sign or unsigned without clear directional term
                     signed_val = None
 
-                if signed_val is not None:
+                if signed_val is not None and abs(signed_val) <= 25.0:
                     best_change = signed_val
                     parse_confidence = "high"
                     break
@@ -862,6 +1058,7 @@ def _parse_commodity_web_summary(name: str, raw_text: str, source_ids: list[str]
 def fetch_all_commodities(
     target_label: str | None = None,
     search_days: int = 1,
+    target_date: str | None = None,
 ) -> dict[str, Any]:
     """
     Centralized commodity fetching across both yfinance (tickers) and web search (Coal/CPO/Nickel).
@@ -881,7 +1078,7 @@ def fetch_all_commodities(
     # 1. Fetch yfinance tickers
     for name, ticker in COMMODITY_TICKERS.items():
         try:
-            snap = fetch_yfinance_commodity(name, ticker)
+            snap = fetch_yfinance_commodity(name, ticker, target_date=target_date) if target_date is not None else fetch_yfinance_commodity(name, ticker)
             yfinance_data[name] = snap
             all_data[name] = snap
         except Exception as e:

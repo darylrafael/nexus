@@ -2,7 +2,8 @@
 
 import React from "react";
 
-export default function DataLineageView({ review }) {
+export default function DataLineageView({ review: reviewProp, activeReview }) {
+  const review = reviewProp || activeReview;
   if (!review) {
     return (
       <div style={{ padding: "20px", color: "var(--text-secondary)", fontFamily: "var(--font-mono)", fontSize: "12px" }}>

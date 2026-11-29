@@ -25,7 +25,7 @@ from config import (
 
 # Signals that indicate rate-limit, network glitches, or server errors
 _RETRIABLE_SIGNALS = (
-    "429", "402", "404", "400", "rate limit", "rate_limit", "too many requests", "quota", 
+    "429", "402", "404", "rate limit", "rate_limit", "too many requests", "quota",
     "insufficient credits", "overloaded", "context_length_exceeded",
     "500", "502", "503", "504", "524", "timeout", "connection error", "getaddrinfo",
     "socket", "api connection error", "service unavailable", "bad gateway",
@@ -44,7 +44,7 @@ _OPENROUTER_FALLBACK_POOL = [
 
 def _is_retriable_error(exc: Exception) -> bool:
     msg = str(exc).lower()
-    return any(sig in msg for sig in _RETRIABLE_SIGNALS) or isinstance(exc, (ValueError, KeyError, TypeError))
+    return any(sig in msg for sig in _RETRIABLE_SIGNALS) or isinstance(exc, ValueError)
 
 
 def _is_valid_completion(resp: object) -> bool:
@@ -145,6 +145,14 @@ def llm_chat(
 
     errors_encountered = []
 
+    def _close_client(cli) -> None:
+        close_fn = getattr(cli, "close", None)
+        if callable(close_fn):
+            try:
+                close_fn()
+            except Exception:
+                pass
+
     # ── Tier 1: Gemini direct (Google AI Studio free quota) ──
     if GEMINI_API_KEY:
         gemini_models = [GEMINI_MODEL]
@@ -153,60 +161,72 @@ def llm_chat(
                 gemini_models.append(alt)
 
         gemini = OpenAI(api_key=GEMINI_API_KEY, base_url=GEMINI_BASE_URL, timeout=45.0)
-        for g_model in gemini_models:
+        try:
+            for g_model in gemini_models:
+                try:
+                    response = _call(gemini, g_model, kwargs)
+                    return _post_check(response)
+                except Exception as e:
+                    errors_encountered.append(f"Gemini {g_model}: {e}")
+                    if not _is_retriable_error(e):
+                        raise
+                    print(f"  [llm_client] [WARN] Gemini ({g_model}) failed: {e}. Trying next option...")
+        finally:
+            _close_client(gemini)
+
+    use_openrouter = bool(OPENROUTER_API_KEY) or not bool(DEEPINFRA_TOKEN)
+    primary_model = model or OPENROUTER_MODEL
+    openrouter = OpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL, timeout=45.0) if use_openrouter else None
+    try:
+        # ── Tier 2: OpenRouter primary model ────────────────────────────────
+        if openrouter is not None:
             try:
-                response = _call(gemini, g_model, kwargs)
+                response = _call(openrouter, primary_model, kwargs)
                 return _post_check(response)
             except Exception as e:
-                errors_encountered.append(f"Gemini {g_model}: {e}")
+                errors_encountered.append(f"OpenRouter Primary {primary_model}: {e}")
                 if not _is_retriable_error(e):
                     raise
-                print(f"  [llm_client] [WARN] Gemini ({g_model}) failed: {e}. Trying next option...")
+                print(f"  [llm_client] [WARN] OpenRouter Tier 1 ({primary_model}) failed: {e}")
 
-    # ── Tier 2: OpenRouter primary model ────────────────────────────────────
-    openrouter = OpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL, timeout=45.0)
-    primary_model = model or OPENROUTER_MODEL
-    try:
-        response = _call(openrouter, primary_model, kwargs)
-        return _post_check(response)
-    except Exception as e:
-        errors_encountered.append(f"OpenRouter Primary {primary_model}: {e}")
-        if not _is_retriable_error(e):
-            raise
-        print(f"  [llm_client] [WARN] OpenRouter Tier 1 ({primary_model}) failed: {e}")
-
-    # ── Tier 3: DeepInfra (if configured) ───────────────────────────────────
-    if DEEPINFRA_TOKEN:
-        deepinfra = OpenAI(api_key=DEEPINFRA_TOKEN, base_url="https://api.deepinfra.com/v1/openai", timeout=45.0)
-        for di_model in ["meta-llama/Meta-Llama-3.1-70B-Instruct", "Qwen/Qwen2.5-72B-Instruct"]:
+        # ── Tier 3: DeepInfra (if configured) ───────────────────────────────
+        if DEEPINFRA_TOKEN:
+            deepinfra = OpenAI(api_key=DEEPINFRA_TOKEN, base_url="https://api.deepinfra.com/v1/openai", timeout=45.0)
             try:
-                print(f"  [llm_client] [INFO] DeepInfra Fallback -> {di_model}")
-                response = _call(deepinfra, di_model, kwargs)
-                return _post_check(response)
-            except Exception as e:
-                errors_encountered.append(f"DeepInfra {di_model}: {e}")
-                print(f"  [llm_client] [WARN] DeepInfra ({di_model}) failed: {e}")
-                if not _is_retriable_error(e):
-                    break
+                for di_model in ["meta-llama/Meta-Llama-3.1-70B-Instruct", "Qwen/Qwen2.5-72B-Instruct"]:
+                    try:
+                        print(f"  [llm_client] [INFO] DeepInfra Fallback -> {di_model}")
+                        response = _call(deepinfra, di_model, kwargs)
+                        return _post_check(response)
+                    except Exception as e:
+                        errors_encountered.append(f"DeepInfra {di_model}: {e}")
+                        print(f"  [llm_client] [WARN] DeepInfra ({di_model}) failed: {e}")
+                        if not _is_retriable_error(e):
+                            break
+            finally:
+                _close_client(deepinfra)
 
-    # ── Tier 4: OpenRouter fallback models pool ─────────────────────────────
-    # Deduplicate while preserving order, skipping primary_model
-    candidate_fallbacks = []
-    for cand in _OPENROUTER_FALLBACK_POOL:
-        if cand and cand != primary_model and cand not in candidate_fallbacks:
-            candidate_fallbacks.append(cand)
+        # ── Tier 4: OpenRouter fallback models pool ─────────────────────────
+        if openrouter is not None:
+            candidate_fallbacks = []
+            for cand in _OPENROUTER_FALLBACK_POOL:
+                if cand and cand != primary_model and cand not in candidate_fallbacks:
+                    candidate_fallbacks.append(cand)
 
-    for fb_model in candidate_fallbacks:
-        try:
-            print(f"  [llm_client] [INFO] OpenRouter Fallback -> {fb_model}")
-            response = _call(openrouter, fb_model, kwargs)
-            print(f"  [llm_client] [OK] OpenRouter Fallback ({fb_model}) responded.")
-            return _post_check(response)
-        except Exception as e:
-            errors_encountered.append(f"OpenRouter {fb_model}: {e}")
-            print(f"  [llm_client] [WARN] Fallback {fb_model} failed: {e}")
-            if not _is_retriable_error(e):
-                continue
+            for fb_model in candidate_fallbacks:
+                try:
+                    print(f"  [llm_client] [INFO] OpenRouter Fallback -> {fb_model}")
+                    response = _call(openrouter, fb_model, kwargs)
+                    print(f"  [llm_client] [OK] OpenRouter Fallback ({fb_model}) responded.")
+                    return _post_check(response)
+                except Exception as e:
+                    errors_encountered.append(f"OpenRouter {fb_model}: {e}")
+                    print(f"  [llm_client] [WARN] Fallback {fb_model} failed: {e}")
+                    if not _is_retriable_error(e):
+                        continue
+    finally:
+        if openrouter is not None:
+            _close_client(openrouter)
 
     last_errors_str = " | ".join(errors_encountered[-3:])
     raise RuntimeError(

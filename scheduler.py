@@ -1,3 +1,4 @@
+import inspect
 import os
 import sys
 import traceback
@@ -72,7 +73,14 @@ def daily_brief(force: bool = False):
         print(f"\n[scheduler] Morning brief starting -- {now.strftime('%H:%M')}")
 
         try:
-            result = run_market_brief()
+            if is_forced and "allow_non_trading" in inspect.signature(run_market_brief).parameters:
+                result = run_market_brief(allow_non_trading=True)
+            else:
+                result = run_market_brief()
+
+            if isinstance(result, dict) and result.get("status") == "skipped":
+                print(f"[scheduler] Morning brief skipped: {result.get('reason', 'non-trading day')}")
+                return
 
             # Save note — evening_reviewer reads this by exact title
             title = f"{date_key} - IHSG Market Brief"
@@ -162,7 +170,14 @@ def evening_review(force: bool = False, target_date: str = None):
         print(f"\n[scheduler] Evening review starting for session {date_key} -- {now.strftime('%H:%M WIB')}")
 
         try:
-            learning = run_evening_review(date_key)
+            if is_forced and "allow_non_trading" in inspect.signature(run_evening_review).parameters:
+                learning = run_evening_review(date_key, allow_non_trading=True)
+            else:
+                learning = run_evening_review(date_key)
+
+            if isinstance(learning, dict) and learning.get("status") == "skipped":
+                print(f"[scheduler] Evening review skipped: {learning.get('reason', 'non-trading day')}")
+                return
 
             if learning is None:
                 status_file = get_runs_dir() / date_key / "pipeline_status.json"
@@ -183,18 +198,24 @@ def evening_review(force: bool = False, target_date: str = None):
                 )
                 return
 
-            # Format Telegram message
-            ihsg_icon = "✅" if learning.get("ihsg_correct") else "❌"
-            ff_icon = "✅" if learning.get("foreign_flow_correct") else "❌"
-            pct = learning.get("ihsg_actual_pct", 0)
-            pct_str = f"{pct:+.2f}%"
+            # Format Telegram message (None-safe for unscorable sessions)
+            ihsg_c = learning.get("ihsg_correct")
+            ff_c = learning.get("foreign_flow_correct")
+            ihsg_icon = "⚪" if ihsg_c is None else ("✅" if ihsg_c else "❌")
+            ff_icon = "⚪" if ff_c is None else ("✅" if ff_c else "❌")
+            pct = learning.get("ihsg_actual_pct")
+            pct_str = f"{float(pct):+.2f}%" if isinstance(pct, (int, float)) else "N/A"
+            acc_val = learning.get("accuracy_score")
+            err_val = learning.get("error_rate_pct")
+            acc_str = f"{acc_val}%" if acc_val is not None else "N/A"
+            err_str = f"{err_val}%" if err_val is not None else "N/A"
 
             msg = (
                 f"🔄 *Nexus -- Evening Review* | _{date_key}_\n\n"
                 f"*IHSG* {ihsg_icon}: {learning.get('ihsg_predicted', 'N/A')} -> {learning.get('ihsg_actual', 'N/A')} ({pct_str})\n"
                 f"*Foreign Flow* {ff_icon}: {learning.get('foreign_flow_predicted', 'N/A')} -> {learning.get('foreign_flow_actual', 'N/A')}\n"
                 f"*USD/IDR*: {learning.get('actual_usdidr', 'N/A')}\n"
-                f"*Accuracy*: {learning.get('accuracy_score', 0)}% | Error: {learning.get('error_rate_pct', 0)}%\n"
+                f"*Accuracy*: {acc_str} | Error: {err_str}\n"
             )
 
             rca_items = []

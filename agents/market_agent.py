@@ -2,8 +2,13 @@ import time
 from agents.commodity_agent import get_ihsg_data
 from agents.economics_engine import build_economics_context
 from agents.prediction_extractor import extract_predictions
-from agents.validator import build_commodity_context, validate
-from agents.web_agent import get_source_registry, search_multiple, search_web
+from agents.validator import (
+    build_commodity_context,
+    sanitize_hallucinated_citations_and_confidence,
+    validate,
+    validate_brief_grounding,
+)
+from agents.web_agent import clear_source_registry, get_source_registry, search_multiple, search_web
 from data_sources.market_data import (
     fetch_all_commodities,
     fetch_usdidr_snapshot,
@@ -63,6 +68,7 @@ def run_market_brief(target_date: str = None, allow_non_trading: bool = False) -
 
 
 def _run_market_brief_internal(start: float, target_date: str = None) -> str:
+    clear_source_registry()
     from datetime import datetime
     ref_dt = datetime.strptime(target_date, "%Y-%m-%d") if target_date else None
     cal_info = get_market_calendar_info(ref_dt=ref_dt)
@@ -189,7 +195,7 @@ def _run_market_brief_internal(start: float, target_date: str = None) -> str:
     recent_learnings = load_recent_learnings(days=30)
     learning_context = build_learning_context(recent_learnings)
     if learning_context:
-        context = learning_context + "\n\n" + context
+        context = context + "\n\n" + learning_context
 
     if is_after_gap:
         gap_instruction = f"""MARKET GAP BRIEF CONTEXT:
@@ -310,6 +316,43 @@ Categorize sectors dynamically based on available data:
 
     print("  [market_agent] Validating output rules...")
     final_output = validate(final_output, reference_data=commodity_changes)
+    registry_map = get_source_registry()
+    active_source_ids = set(registry_map.keys()) | set(comm_res.get("evidence_ids") or [])
+    grounding_flags = validate_brief_grounding(
+        final_output,
+        reference_data=commodity_changes,
+        valid_source_ids=active_source_ids,
+        allowed_context=context,
+    )
+    if grounding_flags:
+        issues_summary = "\n".join(
+            f"- Line {f.get('line_number')}: [{f.get('type')}] {f.get('issue')} -> {f.get('line', '')}"
+            for f in grounding_flags
+        )
+        print(f"  [market_agent] [WARN] Grounding/bias validator flagged {len(grounding_flags)} issues. Running 1x self-correction pass...")
+        repair_prompt = (
+            f"{prompt}\n\n"
+            f"=== CRITICAL GROUNDING & ACCURACY REPAIR REQUIRED ===\n"
+            f"Your previous draft contained the following factual, citation, or bias violations:\n"
+            f"{issues_summary}\n\n"
+            f"Rewrite the complete brief (Sections 1 through 7) fixing EVERY violation above:\n"
+            f"1. Cite ONLY valid Source IDs present in DATA PROVIDED.\n"
+            f"2. Mention ONLY tickers present in DATA PROVIDED or Commodity Economics Rules.\n"
+            f"3. Ensure directional terms (naik/menguat vs turun/melemah) match exact +/- signs and reference data.\n"
+            f"4. Keep all directional Confidence scores <= 75%.\n"
+        )
+        try:
+            repair_resp = llm_chat(
+                messages=[{"role": "user", "content": repair_prompt}],
+                max_tokens=16384,
+                temperature=0.1,
+            )
+            repaired_text = get_content(repair_resp)
+            if repaired_text and "### 7." in repaired_text:
+                final_output = validate(repaired_text, reference_data=commodity_changes)
+        except Exception as repair_exc:
+            print(f"  [market_agent] [WARN] Self-correction pass failed: {repair_exc}")
+    final_output = sanitize_hallucinated_citations_and_confidence(final_output, valid_source_ids=active_source_ids)
 
     try:
         from dataclasses import asdict
@@ -323,8 +366,13 @@ Categorize sectors dynamically based on available data:
         save_text_artifact(date_key, "morning_brief.md", final_output)
         save_json_artifact(date_key, "morning_prediction.json", pred_dict)
         save_json_artifact(date_key, "sources.json", get_source_registry())
-        from agents.validator import check_numeric_consistency
-        val_flags = check_numeric_consistency(final_output, reference_data=commodity_changes)
+
+        val_flags = validate_brief_grounding(
+            final_output,
+            reference_data=commodity_changes,
+            valid_source_ids=active_source_ids,
+            allowed_context=context,
+        )
         save_json_artifact(date_key, "validator_flags.json", {
             "date": date_key,
             "flags": val_flags,

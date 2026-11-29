@@ -54,14 +54,20 @@ IMPORTANT: You MUST always call a tool. Never answer from memory.
     if msg and getattr(msg, "tool_calls", None):
         tool_call = msg.tool_calls[0]
         fn_name = tool_call.function.name
-        fn_args = json.loads(tool_call.function.arguments)
+        raw_args = tool_call.function.arguments
+        try:
+            fn_args = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args if isinstance(raw_args, dict) else {})
+        except (TypeError, json.JSONDecodeError):
+            fn_args = {}
+        if not isinstance(fn_args, dict):
+            fn_args = {}
 
         print(f"  -> Routing to: {fn_name}")
 
         if fn_name == "search_web":
-            result = _search_web(fn_args["query"])
+            result = _search_web(fn_args.get("query") or query)
         elif fn_name == "generate_code":
-            result = _generate_code(fn_args["task"])
+            result = _generate_code(fn_args.get("task") or query)
         else:
             result = "Unknown tool."
 

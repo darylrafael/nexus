@@ -11,7 +11,7 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 from llm_client import get_content, llm_chat
-from agents.web_agent import search_multiple
+from agents.web_agent import clear_source_registry, search_multiple
 from agents.prediction_extractor import extract_predictions, MarketPrediction
 from data_sources.market_data import (
     fetch_all_commodities,
@@ -23,12 +23,12 @@ from data_sources.market_data import (
 from data_sources.news import search_text_with_sources
 from memory.artifacts import load_json_artifact, save_json_artifact, load_text_artifact
 from memory.obsidian import read_note
-from memory.learning_store import save_learning, update_performance_stats, detect_market_regime
+from memory.learning_store import save_learning, update_performance_stats, detect_market_regime, validate_lesson
 from memory.session import log_session
 import time
-from core.sectors import is_close_data
+from core.sectors import is_close_data, parse_sector_percentages_from_text, score_sector_predictions
 from utils.direction import classify_direction
-from utils.flow import classify_foreign_flow
+from utils.flow import canonicalize_flow, classify_foreign_flow
 from utils.json_parser import extract_structured_json
 from utils.stats import compute_session_accuracy
 
@@ -84,6 +84,7 @@ def collect_actual_data(date_id: str, target_date: str = None) -> dict:
     """Fetch IHSG, commodities, rupiah, top movers from yfinance/Yahoo + web search.
     Namespaces ihsg and usdidr to avoid provenance collision.
     """
+    clear_source_registry()
     data = {
         "date": target_date or date_id,
         "schema_version": 2,
@@ -115,7 +116,7 @@ def collect_actual_data(date_id: str, target_date: str = None) -> dict:
     # Rupiah (USD/IDR)
     print("  [step2] fetching USD/IDR...")
     try:
-        usdidr_snap = fetch_usdidr_snapshot()
+        usdidr_snap = fetch_usdidr_snapshot(target_date=target_date)
     except Exception as e:
         print(f"  [step2] USD/IDR error: {e}")
         usdidr_snap = {
@@ -162,7 +163,7 @@ def collect_actual_data(date_id: str, target_date: str = None) -> dict:
         "prev": usdidr_snap.get("usdidr_prev"),
         "change_pct": usdidr_snap.get("usdidr_change_pct"),
         "signal": usdidr_snap.get("rupiah_signal"),
-        "candle_date": usdidr_snap.get("candle_date") or target_date or jakarta_now().strftime("%Y-%m-%d"),
+        "candle_date": usdidr_snap.get("candle_date"),
         "source": usdidr_snap.get("source"),
         "retrieved_at": usdidr_snap.get("retrieved_at"),
         "confidence": usdidr_snap.get("confidence", "normal"),
@@ -178,6 +179,15 @@ def collect_actual_data(date_id: str, target_date: str = None) -> dict:
     data["ihsg_change_pct"] = ihsg_snap.get("ihsg_change_pct")
     data["ihsg_change_pts"] = ihsg_snap.get("ihsg_change_pts")
     data["ihsg_signal"] = ihsg_snap.get("ihsg_signal")
+    data["ihsg_open"] = ihsg_snap.get("ihsg_open")
+    data["ihsg_high"] = ihsg_snap.get("ihsg_high")
+    data["ihsg_low"] = ihsg_snap.get("ihsg_low")
+    data["ihsg_volume"] = ihsg_snap.get("ihsg_volume")
+    data["ihsg_atr14"] = ihsg_snap.get("ihsg_atr14")
+    data["dynamic_s1"] = ihsg_snap.get("dynamic_s1")
+    data["dynamic_r1"] = ihsg_snap.get("dynamic_r1")
+    data["dynamic_s2"] = ihsg_snap.get("dynamic_s2")
+    data["dynamic_r2"] = ihsg_snap.get("dynamic_r2")
     data["ihsg_source"] = ihsg_snap.get("source")
     data["ihsg_confidence"] = ihsg_snap.get("confidence", "normal")
     data["ihsg_retrieved_at"] = ihsg_snap.get("retrieved_at")
@@ -192,7 +202,7 @@ def collect_actual_data(date_id: str, target_date: str = None) -> dict:
     # Commodities via centralized fetch_all_commodities
     print("  [step2] fetching commodity prices via centralized fetch...")
     try:
-        comm_res = fetch_all_commodities(target_label=date_id, search_days=1)
+        comm_res = fetch_all_commodities(target_label=date_id, search_days=1, target_date=target_date)
         data["commodities"] = comm_res["all"]
         data["evidence_ids"].extend(comm_res["evidence_ids"])
     except Exception as e:
@@ -248,7 +258,7 @@ def collect_actual_data(date_id: str, target_date: str = None) -> dict:
             f"asing net buy sell IHSG investor asing {date_id}",
             days=1,
             category="foreign_flow",
-            limit_chars=1500,
+            limit_chars=4500,
         )
         data["foreign_flow_raw"] = ff_raw[:1500]
         data["evidence_ids"].extend(source_ids)
@@ -438,8 +448,8 @@ def _normalize_and_enrich_analysis(
 
     # Determine Foreign Flow actual & correctness
     ff_actual = str(ev.get("foreign_flow_actual") or actual.get("foreign_flow_signal") or "Unknown")
-    pred_ff = (pred.foreign_flow_signal or "").strip().lower()
-    act_ff = ff_actual.strip().lower()
+    pred_ff = canonicalize_flow(pred.foreign_flow_signal or "").strip().lower()
+    act_ff = canonicalize_flow(ff_actual).strip().lower()
 
     if pred_ff in ["unknown", "n/a", ""] or act_ff in ["unknown", "n/a", ""]:
         ff_correct = None
@@ -447,6 +457,22 @@ def _normalize_and_enrich_analysis(
         ff_correct = (pred_ff == act_ff)
 
     sector_accuracy = ev.get("sector_accuracy") or analysis.get("sector_accuracy") or {}
+    if not isinstance(sector_accuracy, dict):
+        sector_accuracy = {}
+    sector_text = actual.get("sector_performance")
+    if isinstance(sector_text, str) and is_close_data(sector_text):
+        sector_changes = parse_sector_percentages_from_text(sector_text)
+        if sector_changes:
+            predicted_sectors = {}
+            for s in (pred.sector_bullish or []):
+                predicted_sectors[s] = "Bullish"
+            for s in (pred.sector_bearish or []):
+                predicted_sectors[s] = "Bearish"
+            for s in (pred.sector_neutral or []):
+                predicted_sectors[s] = "Neutral"
+            deterministic_sectors = score_sector_predictions(predicted_sectors, sector_changes)
+            if deterministic_sectors:
+                sector_accuracy = deterministic_sectors
     if not isinstance(sector_accuracy, dict):
         sector_accuracy = {}
 
@@ -509,6 +535,13 @@ def _normalize_and_enrich_analysis(
         lessons = [lessons_raw.strip()] if lessons_raw.strip() else []
     else:
         lessons = _string_list(lessons_raw)
+    session_actuals_check = {
+        "ihsg_actual_pct": ihsg_actual_pct,
+        "usdidr_change_pct": actual.get("usdidr_change_pct"),
+        "rupiah_signal": actual.get("rupiah_signal"),
+        "data_quality": actual.get("data_quality") or {},
+    }
+    lessons = [ls for ls in lessons if validate_lesson(ls, session_actuals=session_actuals_check)[0]]
 
     # 4. Resolve summary
     summary_raw = (
@@ -624,7 +657,17 @@ def run_llm_analysis(
         elif isinstance(val, dict) and "raw" in val:
             commodity_str += f"  - {name}: {val['raw'][:100]}\n"
 
-    volume = actual.get("ihsg_volume")
+    ihsg_nested = actual.get("ihsg") if isinstance(actual.get("ihsg"), dict) else {}
+    volume = actual.get("ihsg_volume") if actual.get("ihsg_volume") is not None else ihsg_nested.get("volume")
+    ihsg_open_val = actual.get("ihsg_open") if actual.get("ihsg_open") is not None else ihsg_nested.get("open", "?")
+    ihsg_high_val = actual.get("ihsg_high") if actual.get("ihsg_high") is not None else ihsg_nested.get("high", "?")
+    ihsg_low_val = actual.get("ihsg_low") if actual.get("ihsg_low") is not None else ihsg_nested.get("low", "?")
+    usdidr_val = actual.get("usdidr_rate")
+    if usdidr_val is None:
+        raw_fx = actual.get("usdidr")
+        usdidr_val = raw_fx.get("rate") if isinstance(raw_fx, dict) else raw_fx
+    if usdidr_val is None:
+        usdidr_val = "N/A"
     volume_str = f"{volume:,}" if isinstance(volume, (int, float)) else "N/A"
 
     ihsg_pct = actual.get("ihsg_change_pct")
@@ -655,10 +698,10 @@ Tickers Mentioned: {', '.join(pred.recommended_tickers[:15])}
 
 ═══ ACTUAL RESULTS ═══
 IHSG Close: {actual.get('ihsg_close', 'N/A')} ({ihsg_change_str})
-IHSG Open/High/Low: {actual.get('ihsg_open','?')} / {actual.get('ihsg_high','?')} / {actual.get('ihsg_low','?')}
+IHSG Open/High/Low: {ihsg_open_val} / {ihsg_high_val} / {ihsg_low_val}
 IHSG Volume: {volume_str}
 IHSG Signal: {actual.get('ihsg_signal', 'Unknown')}
-USD/IDR: {actual.get('usdidr', 'N/A')} ({usdidr_pct_str}) — Rupiah {actual.get('rupiah_signal', '?')}
+USD/IDR: {usdidr_val} ({usdidr_pct_str}) — Rupiah {actual.get('rupiah_signal', '?')}
 Foreign Flow Actual: {actual.get('foreign_flow_signal', 'Unknown')}
 Foreign Flow Data: {actual.get('foreign_flow_raw', '')[:300]}
 Commodity Actuals:
@@ -856,7 +899,7 @@ def _run_evening_review_internal(date_key: str, start_time: float, now: datetime
     if rate_val is None and isinstance(actual.get("usdidr"), dict):
         rate_val = actual["usdidr"].get("rate")
     if rate_val is None:
-        rate_val = actual.get("usdidr", "N/A")
+        rate_val = actual.get("usdidr", "N/A") if not isinstance(actual.get("usdidr"), dict) else "N/A"
 
     learning = {
         "date":                    date_key,

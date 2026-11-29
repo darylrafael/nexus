@@ -2,7 +2,8 @@
 
 import React from "react";
 
-export default function PipelineStatusView({ status, pipelineHealth, telemetry, latestDate }) {
+export default function PipelineStatusView({ status, pipelineHealth, telemetry, latestDate: latestDateProp, reviews }) {
+  const latestDate = latestDateProp || pipelineHealth?.latestDate || reviews?.[0]?.date;
   const isStale = Boolean(pipelineHealth?.isStale);
   const tradingDaysStale = pipelineHealth?.tradingDaysSinceLatest || 0;
 

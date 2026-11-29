@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { constantTimeEqual, checkRateLimit, middleware } from '../src/middleware.js';
+import { constantTimeEqual, checkRateLimit, middleware, resolveClientIp } from '../src/middleware.js';
 
 test('constantTimeEqual verifies strings in constant time', () => {
   assert.equal(constantTimeEqual('secret123', 'secret123'), true);
@@ -113,4 +113,28 @@ test('rate limiter demonstrates per-instance in-memory isolation (Phase D5 & SEC
   assert.equal(resB1.allowed, true);
   assert.equal(resB1.remaining, 1);
 });
+test('resolveClientIp prioritizes verified platform headers and right-most hop over spoofed leading XFF', () => {
+  const makeReq = (headers = {}, ip = undefined) => ({
+    ip,
+    headers: { get: (k) => headers[k.toLowerCase()] || null },
+  });
 
+  // Attacker spoofs leading X-Forwarded-For IP -> last proxy-appended IP must be selected
+  assert.equal(
+    resolveClientIp(makeReq({ 'x-forwarded-for': '1.1.1.1, 198.51.100.77, 203.0.113.9' })),
+    '203.0.113.9'
+  );
+  // Platform headers take precedence over XFF
+  assert.equal(
+    resolveClientIp(makeReq({ 'x-forwarded-for': '9.9.9.9', 'x-vercel-forwarded-for': '198.51.100.2' })),
+    '198.51.100.2'
+  );
+  assert.equal(
+    resolveClientIp(makeReq({ 'x-forwarded-for': '9.9.9.9', 'cf-connecting-ip': '198.51.100.3' })),
+    '198.51.100.3'
+  );
+  assert.equal(
+    resolveClientIp(makeReq({ 'x-forwarded-for': '9.9.9.9' }, '192.0.2.10')),
+    '192.0.2.10'
+  );
+});

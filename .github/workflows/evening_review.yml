@@ -88,14 +88,14 @@ jobs:
           TARGET_DATE: ${{ inputs.target_date || '' }}
           PYTHONUTF8: "1"
         run: |
-          CMD="python -m nexus review"
-          if [ "${{ inputs.force }}" = "true" ]; then
-            CMD="$CMD --force"
+          ARGS=("review")
+          if [ "$FORCE_RUN" = "true" ]; then
+            ARGS+=("--force")
           fi
-          if [ -n "${{ inputs.target_date }}" ]; then
-            CMD="$CMD --date ${{ inputs.target_date }}"
+          if [ -n "$TARGET_DATE" ]; then
+            ARGS+=("--date" "$TARGET_DATE")
           fi
-          eval $CMD
+          python -m nexus "${ARGS[@]}"
           python scripts/rescore_history.py --apply
           python scripts/evaluate.py
 
@@ -123,11 +123,12 @@ jobs:
             PUSH_SUCCESS=false
             while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
               echo "Attempting git push (try $((RETRY_COUNT + 1)) of $MAX_RETRIES)..."
-              if git pull --no-edit -X ours origin main && git push origin main; then
+              if git pull --rebase --autostash origin main && git push origin main; then
                 echo "Successfully pushed artifacts to GitHub!"
                 PUSH_SUCCESS=true
                 break
               fi
+              git rebase --abort 2>/dev/null || true
               echo "Push failed or remote updated, retrying in 3 seconds..."
               sleep 3
               RETRY_COUNT=$((RETRY_COUNT + 1))

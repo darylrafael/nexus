@@ -256,18 +256,50 @@ def format_structured_lesson(lesson: str) -> str:
 # REGIME DETECTION & HEURISTIC LIFECYCLE
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def detect_market_regime(review_or_learning: dict) -> str:
-    """Classify market regime into BULLISH_TREND, BEARISH_TREND, or SIDEWAYS_VOLATILE."""
+def detect_market_regime(review_or_learning: dict | list) -> str:
+    """Classify market regime from a single review or a rolling window (up to 5 sessions)."""
+    if isinstance(review_or_learning, list):
+        window = [r for r in review_or_learning[-5:] if isinstance(r, dict)]
+        if not window:
+            return "SIDEWAYS_VOLATILE"
+        pcts = []
+        bull_votes = 0
+        bear_votes = 0
+        for r in window:
+            dir_str = str(r.get("ihsg_actual", "")).lower()
+            if dir_str == "bullish":
+                bull_votes += 1
+            elif dir_str == "bearish":
+                bear_votes += 1
+            pct = r.get("ihsg_actual_pct")
+            if pct is not None:
+                try:
+                    pcts.append(float(pct))
+                except (ValueError, TypeError):
+                    pass
+        if pcts:
+            avg_pct = sum(pcts) / len(pcts)
+            if avg_pct >= 0.5 or (bull_votes > bear_votes and avg_pct >= 0.2):
+                return "BULLISH_TREND"
+            if avg_pct <= -0.5 or (bear_votes > bull_votes and avg_pct <= -0.2):
+                return "BEARISH_TREND"
+            return "SIDEWAYS_VOLATILE"
+        if bull_votes > bear_votes:
+            return "BULLISH_TREND"
+        if bear_votes > bull_votes:
+            return "BEARISH_TREND"
+        return "SIDEWAYS_VOLATILE"
+
     if not isinstance(review_or_learning, dict):
         return "SIDEWAYS_VOLATILE"
-    
+
     ihsg_actual = str(review_or_learning.get("ihsg_actual", ""))
     pct = review_or_learning.get("ihsg_actual_pct")
     try:
         pct_val = float(pct) if pct is not None else 0.0
     except (ValueError, TypeError):
         pct_val = 0.0
-        
+
     if pct_val >= 0.5 or (ihsg_actual.lower() == "bullish" and pct_val >= 0.2):
         return "BULLISH_TREND"
     elif pct_val <= -0.5 or (ihsg_actual.lower() == "bearish" and pct_val <= -0.2):
@@ -314,12 +346,17 @@ def _enrich_reviews_with_actuals(all_reviews: list) -> list[dict]:
             r["usdidr_change_pct"] = act_data.get("usdidr_change_pct")
         if r.get("rupiah_signal") is None and act_data.get("rupiah_signal") is not None:
             r["rupiah_signal"] = act_data.get("rupiah_signal")
-        if r.get("actual_usdidr") is None and isinstance(act_data.get("usdidr"), (int, float)):
-            r["actual_usdidr"] = act_data.get("usdidr")
+        act_fx = act_data.get("usdidr") if isinstance(act_data.get("usdidr"), (int, float)) else (
+            act_data.get("usdidr_rate") if isinstance(act_data.get("usdidr_rate"), (int, float)) else (
+                act_data["usdidr"].get("rate") if isinstance(act_data.get("usdidr"), dict) and isinstance(act_data["usdidr"].get("rate"), (int, float)) else None
+            )
+        )
+        if r.get("actual_usdidr") is None and act_fx is not None:
+            r["actual_usdidr"] = act_fx
 
         dq = dict(r.get("data_quality") or act_data.get("data_quality") or {})
         curr_fx = r.get("actual_usdidr") if isinstance(r.get("actual_usdidr"), (int, float)) else (
-            act_data.get("usdidr") if isinstance(act_data.get("usdidr"), (int, float)) else None
+            act_fx
         )
         stored_fx_pct = r.get("usdidr_change_pct")
         if curr_fx is not None and prev_spot_fx is not None and prev_spot_fx > 0:
@@ -784,10 +821,15 @@ def build_learning_context(learnings: list, current_regime: str = None) -> str:
             if not existing or int(h.get("observed", 0)) > int(existing.get("observed", 0)):
                 heuristics_meta[h["rule"]] = h
 
-    # Determine regime (inferred from latest learning if not specified)
+    # Determine regime using rolling window of up to last 5 sessions to avoid 1-day whipsaw
     inferred_regime = current_regime
     if not inferred_regime and genuine_learnings:
-        inferred_regime = genuine_learnings[-1].get("market_regime") or detect_market_regime(genuine_learnings[-1])
+        window = genuine_learnings[-5:]
+        has_pct = any(r.get("ihsg_actual_pct") is not None for r in window if isinstance(r, dict))
+        if has_pct or len(window) > 1:
+            inferred_regime = detect_market_regime(window)
+        else:
+            inferred_regime = genuine_learnings[-1].get("market_regime") or detect_market_regime(genuine_learnings[-1])
 
     # Score and rank candidate lessons using exponential time decay + lifecycle status + regime match
     now_dt = jakarta_now()

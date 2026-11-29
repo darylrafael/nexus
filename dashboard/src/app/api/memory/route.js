@@ -1,7 +1,7 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server.js';
 import fs from 'fs';
 import path from 'path';
-import { getRunsDirectory, checkRunDirProvenance, isMockProvenance } from '@/lib/nexusData';
+import { getRunsDirectory, checkRunDirProvenance, isMockProvenance } from '../../../lib/nexusData.js';
 
 function cleanRuleString(str) {
   if (!str || typeof str !== 'string') return '';
@@ -115,6 +115,7 @@ export async function GET(request) {
     const runsDir = getRunsDirectory(isDemo);
 
     let allLessons = [];
+    let globalHeuristics = [];
     let rejectedLessons = [];
     let missedFactorCounts = {};
     let lastUpdated = '';
@@ -125,6 +126,7 @@ export async function GET(request) {
       try {
         const globalData = JSON.parse(fs.readFileSync(globalStatsPath, 'utf8'));
         allLessons = globalData.all_lessons || [];
+        globalHeuristics = Array.isArray(globalData.heuristics) ? globalData.heuristics : [];
         rejectedLessons = globalData.rejected_lessons || [];
         missedFactorCounts = globalData.missed_factor_counts || {};
         lastUpdated = globalData.last_updated || '';
@@ -178,10 +180,37 @@ export async function GET(request) {
     const blindSpots = clusterBlindSpots(missedFactorCounts);
     const rawBlindSpotsCount = Object.keys(missedFactorCounts).length;
 
-    // 4. Trace Provenance & Ground Heuristics in Verified Artifact Evidence
-    const rawHeuristics = allLessons.map((rawRuleText, idx) => {
-      const ruleText = cleanRuleString(rawRuleText);
+    // 4. Trace Provenance & Use nexus_stats.json heuristics as Single Source of Truth
+    const classifyRuleCategory = (ruleText) => {
+      const rLower = ruleText.toLowerCase();
+      if (rLower.includes('bi rate') || rLower.includes('bunga') || rLower.includes('fed') || rLower.includes('treasury') || rLower.includes('yield') || rLower.includes('dp 0')) {
+        return 'Monetary Policy';
+      }
+      if (rLower.includes('rupiah') || rLower.includes('usd') || rLower.includes('kurs') || rLower.includes('valas')) {
+        return 'Foreign Exchange';
+      }
+      if (rLower.includes('minyak') || rLower.includes('oil') || rLower.includes('cpo') || rLower.includes('komoditas') || rLower.includes('energi') || rLower.includes('batu bara') || rLower.includes('coal') || rLower.includes('nikel')) {
+        return 'Commodities';
+      }
+      if (rLower.includes('asing') || rLower.includes('outflow') || rLower.includes('inflow') || rLower.includes('flow') || rLower.includes('akumulasi') || rLower.includes('distribusi')) {
+        return 'Liquidity & Flows';
+      }
+      if (rLower.includes('pe') || rLower.includes('p/e') || rLower.includes('valuasi') || rLower.includes('demo') || rLower.includes('buruh') || rLower.includes('resesi') || rLower.includes('geopolitik')) {
+        return 'Macro & Geopolitics';
+      }
+      if (rLower.includes('sektor') || rLower.includes('banking') || rLower.includes('teknologi') || rLower.includes('kesehatan') || rLower.includes('transportasi') || rLower.includes('industri')) {
+        return 'Sector Causality';
+      }
+      return 'Market Sentiment';
+    };
+
+    const sourceHeuristics = globalHeuristics.length > 0
+      ? globalHeuristics.map((gh, idx) => ({ gh, ruleText: cleanRuleString(gh.rule || ''), idx }))
+      : allLessons.map((rawRuleText, idx) => ({ gh: null, ruleText: cleanRuleString(rawRuleText), idx }));
+
+    const rawHeuristics = sourceHeuristics.map(({ gh, ruleText, idx }) => {
       const { trigger, outcome } = parseTriggerOutcome(ruleText);
+      const category = classifyRuleCategory(ruleText);
       const evidence = [];
       let originDate = '';
       let lastObserved = '';
@@ -189,28 +218,12 @@ export async function GET(request) {
       const matchingReviews = dailyReviews.filter(rev =>
         (rev.lessons || []).some(l => {
           const cl = cleanRuleString(l);
-          return cl.includes(ruleText) || ruleText.includes(cl);
+          return cl && ruleText && (cl.includes(ruleText) || ruleText.includes(cl));
         })
       );
       if (matchingReviews.length > 0) {
         originDate = matchingReviews[matchingReviews.length - 1].date;
         lastObserved = matchingReviews[0].date;
-      }
-
-      let category = 'Market Sentiment';
-      const rLower = ruleText.toLowerCase();
-      if (rLower.includes('bi rate') || rLower.includes('bunga') || rLower.includes('fed') || rLower.includes('treasury') || rLower.includes('yield') || rLower.includes('dp 0')) {
-        category = 'Monetary Policy';
-      } else if (rLower.includes('rupiah') || rLower.includes('usd') || rLower.includes('kurs') || rLower.includes('valas')) {
-        category = 'Foreign Exchange';
-      } else if (rLower.includes('minyak') || rLower.includes('oil') || rLower.includes('cpo') || rLower.includes('komoditas') || rLower.includes('energi') || rLower.includes('batu bara') || rLower.includes('coal') || rLower.includes('nikel')) {
-        category = 'Commodities';
-      } else if (rLower.includes('asing') || rLower.includes('outflow') || rLower.includes('inflow') || rLower.includes('flow') || rLower.includes('akumulasi') || rLower.includes('distribusi')) {
-        category = 'Liquidity & Flows';
-      } else if (rLower.includes('pe') || rLower.includes('p/e') || rLower.includes('valuasi') || rLower.includes('demo') || rLower.includes('buruh') || rLower.includes('resesi') || rLower.includes('geopolitik')) {
-        category = 'Macro & Geopolitics';
-      } else if (rLower.includes('sektor') || rLower.includes('banking') || rLower.includes('teknologi') || rLower.includes('kesehatan') || rLower.includes('transportasi') || rLower.includes('industri')) {
-        category = 'Sector Causality';
       }
 
       if (originDate) {
@@ -224,106 +237,28 @@ export async function GET(request) {
         });
       }
 
-      const subsequentSessions = dailyReviews.filter(rev => originDate && rev.date > originDate);
-
-      let validated = 0;
-      let contradicted = 0;
-
-      const sectorKeywords = {
-        'Keuangan': ['keuangan', 'banking', 'bank'],
-        'Teknologi': ['teknologi', 'technology', 'goto'],
-        'Energi': ['energi', 'energy', 'oil', 'coal', 'batubara'],
-        'Kesehatan': ['kesehatan', 'health'],
-        'Transportasi dan Logistik': ['transportasi', 'transportation', 'logistik'],
-        'Properti': ['properti', 'property', 'real estate'],
-        'Barang Baku': ['barang baku', 'materials', 'nikel', 'tambang'],
-        'Konsumsi': ['konsumsi', 'consumer', 'cpo', 'food']
-      };
-
-      subsequentSessions.forEach(rev => {
-        if (rev.ihsg_correct === null || rev.isUnscorable) return;
-
-        const revSummaryLower = (rev.summary || '').toLowerCase();
-        const revRiskLower = (rev.key_risk || '').toLowerCase();
-        const revTextCombined = revSummaryLower + ' ' + revRiskLower + ' ' + (rev.rca_unanticipated || []).join(' ').toLowerCase() + ' ' + (rev.rca_underestimated || []).join(' ').toLowerCase();
-
-        let isRelevant = false;
-        let isSuccess = false;
-        let explanation = '';
-
-        let matchedSectorKey = null;
-        for (const [secKey, kws] of Object.entries(sectorKeywords)) {
-          if (kws.some(kw => rLower.includes(kw))) {
-            matchedSectorKey = secKey;
-            break;
-          }
-        }
-
-        if (matchedSectorKey && rev.sector_accuracy && rev.sector_accuracy[matchedSectorKey] !== undefined && rev.sector_accuracy[matchedSectorKey] !== null) {
-          isRelevant = true;
-          isSuccess = Boolean(rev.sector_accuracy[matchedSectorKey]);
-          explanation = isSuccess
-            ? `Rule-constrained sector ${matchedSectorKey} matched actual market tape.`
-            : `Sector ${matchedSectorKey} diverged from causal constraint.`;
-        } else if (category === 'Liquidity & Flows') {
-          isRelevant = rev.foreign_flow_correct !== null && rev.foreign_flow_correct !== undefined;
-          isSuccess = rev.foreign_flow_correct === true;
-          explanation = isSuccess
-            ? 'Foreign capital flow dynamic aligned with heuristic model.'
-            : 'Foreign flow diverged from heuristic model expectation.';
-        } else if (category === 'Foreign Exchange' && (rev.actual_usdidr || revTextCombined.includes('rupiah') || revTextCombined.includes('usd'))) {
-          isRelevant = true;
-          isSuccess = rev.ihsg_correct === true;
-          explanation = isSuccess
-            ? 'FX transmission mechanism confirmed in session close.'
-            : 'FX transmission diverged due to unexpected external factors.';
-        } else if (category === 'Commodities' && (revTextCombined.includes('komoditas') || revTextCombined.includes('oil') || revTextCombined.includes('coal') || revTextCombined.includes('cpo') || revTextCombined.includes('minyak') || revTextCombined.includes('batu bara'))) {
-          isRelevant = true;
-          isSuccess = rev.ihsg_correct === true;
-          explanation = isSuccess
-            ? 'Commodity impact transmission aligned with sector performance.'
-            : 'Commodity transmission divergence documented in post-market review.';
-        } else if (rLower.split(' ').slice(0, 4).some(word => word.length > 4 && revTextCombined.includes(word))) {
-          isRelevant = true;
-          isSuccess = rev.ihsg_correct === true;
-          explanation = isSuccess
-            ? 'Injected constraint prevented thesis error in active session.'
-            : 'Session diverged despite heuristic prompt injection.';
-        }
-
-        if (isRelevant) {
-          if (isSuccess) {
-            validated += 1;
-            evidence.push({
-              date: rev.date,
-              outcome: 'VALIDATED',
-              ihsg_actual: rev.ihsg_actual || 'Aligned',
-              ihsg_actual_pct: rev.ihsg_actual_pct || 0.0,
-              summary: explanation || rev.summary || 'Injected heuristic successfully aligned with market close.'
-            });
-          } else {
-            contradicted += 1;
-            evidence.push({
-              date: rev.date,
-              outcome: 'CONTRADICTED',
-              ihsg_actual: rev.ihsg_actual || 'Diverged',
-              ihsg_actual_pct: rev.ihsg_actual_pct || 0.0,
-              summary: explanation || rev.summary || 'Subsequent session diverged despite heuristic prompt injection.'
-            });
-          }
-        }
-      });
-
-      const totalTested = validated + contradicted;
-      const validationRate = totalTested > 0 ? Math.round((validated / totalTested) * 100) : null;
-
-      let status = 'HYPOTHESIS';
-      if (totalTested >= 2 && validationRate !== null && validationRate >= 50) {
-        status = 'ACTIVE';
-      } else if (totalTested >= 2 && validationRate !== null && validationRate < 50) {
-        status = 'SUPERSEDED';
-      } else if (totalTested === 1) {
-        status = validated === 1 ? 'ACTIVE' : 'HYPOTHESIS';
+      if (gh) {
+        const validated = Number(gh.validated || 0);
+        const contradicted = Number(gh.contradicted || 0);
+        const totalTested = Number(gh.observed ?? (validated + contradicted));
+        const validationRate = totalTested > 0
+          ? (gh.validation_rate != null ? Math.round(Number(gh.validation_rate)) : Math.round((validated / totalTested) * 100))
+          : null;
+        return {
+          id: `R-${String(idx + 1).padStart(2, '0')}`,
+          rule: ruleText,
+          trigger,
+          outcome,
+          category,
+          originDate: originDate || gh.last_observed || lastUpdated,
+          observed: totalTested,
+          validated,
+          contradicted,
+          validationRate,
+          status: gh.status || 'HYPOTHESIS',
+          lastObserved: gh.last_observed || lastObserved || originDate || lastUpdated,
+          evidence
+        };
       }
 
       return {
@@ -333,16 +268,15 @@ export async function GET(request) {
         outcome,
         category,
         originDate: originDate || lastUpdated,
-        observed: totalTested,
-        validated,
-        contradicted,
-        validationRate,
-        status,
+        observed: 0,
+        validated: 0,
+        contradicted: 0,
+        validationRate: null,
+        status: 'HYPOTHESIS',
         lastObserved: lastObserved || originDate || lastUpdated,
         evidence
       };
     });
-
     // Sort heuristics: ACTIVE first (by validationRate desc, observed desc), then HYPOTHESIS (newest originDate first), then SUPERSEDED
     const statusPriority = { ACTIVE: 0, HYPOTHESIS: 1, SUPERSEDED: 2 };
     const heuristics = [...rawHeuristics].sort((a, b) => {

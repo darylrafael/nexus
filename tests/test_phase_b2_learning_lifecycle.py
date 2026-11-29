@@ -193,4 +193,31 @@ def test_update_performance_stats_lifecycle_integration(tmp_path, monkeypatch):
     assert saved["superseded_heuristics_count"] == 0
     assert saved["hypothesis_heuristics_count"] == 0
     assert saved["total_sessions"] >= 1
+def test_detect_market_regime_rolling_window_avoids_one_day_whipsaw():
+    """5-session rolling regime classification resists a single-day mild dip in an uptrend."""
+    sessions = [
+        {"date": "2026-10-12", "ihsg_actual": "Bullish", "ihsg_actual_pct": 0.90, "lessons": ["Ketika inflow asing masuk, maka perbankan menguat."]},
+        {"date": "2026-10-13", "ihsg_actual": "Bullish", "ihsg_actual_pct": 0.80, "lessons": []},
+        {"date": "2026-10-14", "ihsg_actual": "Bullish", "ihsg_actual_pct": 0.65, "lessons": []},
+        {"date": "2026-10-15", "ihsg_actual": "Bullish", "ihsg_actual_pct": 0.75, "lessons": []},
+        {"date": "2026-10-16", "ihsg_actual": "Bearish", "ihsg_actual_pct": -0.30, "market_regime": "BEARISH_TREND", "lessons": ["Ketika profit taking terjadi, maka saham bluechip koreksi."]},
+    ]
+    assert detect_market_regime(sessions) == "BULLISH_TREND"
+    ctx = build_learning_context(sessions)
+    assert "BULLISH_TREND" in ctx
 
+
+def test_extract_overall_ihsg_weighted_voting():
+    """Strong primary Bullish conviction outweighs weaker tail Bearish mentions."""
+    from agents.prediction_extractor import _extract_overall_ihsg
+
+    brief = (
+        "### 1. Kondisi Makro & IHSG\nSignal: Bullish | Confidence: 88%\n\n"
+        "### 2. Komoditas Utama\nSignal: Bullish | Confidence: 76%\n\n"
+        "### 3. Sentimen Sektoral\nSignal: Bearish | Confidence: 52%\n\n"
+        "### 4. Risiko & Katalis\nSignal: Bearish | Confidence: 50%\n"
+    )
+    overall, conf, raw_sig = _extract_overall_ihsg(brief)
+    assert overall == "Bullish"
+    assert raw_sig == "Bullish"
+    assert conf > 60

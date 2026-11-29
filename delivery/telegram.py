@@ -44,58 +44,74 @@ def markdown_to_safe_html(text: str) -> str:
     return escaped
 
 
-async def _send_chunk(bot: telegram.Bot, chunk: str) -> None:
+async def _send_chunk(bot: telegram.Bot, chunk: str) -> bool:
     """Send a single chunk with HTML formatting, falling back to plain text, and handling rate limits."""
     html_chunk = markdown_to_safe_html(chunk)
 
-    for attempt in range(3):
+    for _attempt in range(3):
         try:
             await bot.send_message(
                 chat_id=TELEGRAM_CHAT_ID,
                 text=html_chunk,
                 parse_mode="HTML",
             )
-            return
+            return True
         except telegram.error.RetryAfter as err:
             wait_time = max(int(err.retry_after), 1) + 1
             print(f"  [telegram] Rate limited. Retrying after {wait_time}s...")
             await asyncio.sleep(wait_time)
         except Exception as e:
-            # If HTML parsing fails, fallback to plain text
             print(f"  [telegram] HTML parse error ({e}), falling back to plain text...")
             try:
                 await bot.send_message(chat_id=TELEGRAM_CHAT_ID, text=chunk)
-                return
+                return True
             except telegram.error.RetryAfter as retry_err:
                 wait_time = max(int(retry_err.retry_after), 1) + 1
                 await asyncio.sleep(wait_time)
             except Exception as final_err:
                 print(f"  [telegram] send failed: {final_err}")
-                return
+                return False
+    print("  [telegram] send failed after max retries")
+    return False
 
 
-async def _send(text: str):
+async def _send(text: str) -> bool:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         print("  [telegram] skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not configured")
-        return
+        return False
 
     formatted_text = clean_telegram_text(text)
     chunks = split_text(formatted_text, MAX_TELEGRAM_MESSAGE_LEN)
 
     request = telegram.request.HTTPXRequest(connection_pool_size=8, connect_timeout=15, read_timeout=30)
+    all_ok = True
     async with telegram.Bot(token=TELEGRAM_BOT_TOKEN, request=request) as bot:
         for chunk in chunks:
-            await _send_chunk(bot, chunk)
+            if not await _send_chunk(bot, chunk):
+                all_ok = False
+    return all_ok
 
 
-def send_report(text: str):
+def send_report(text: str) -> bool:
     try:
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
         try:
-            loop.run_until_complete(_send(text))
+            asyncio.get_running_loop()
+            has_running_loop = True
+        except RuntimeError:
+            has_running_loop = False
+
+        if has_running_loop:
+            import concurrent.futures
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                ok = bool(pool.submit(asyncio.run, _send(text)).result())
+        else:
+            ok = bool(asyncio.run(_send(text)))
+
+        if ok:
             print("  [telegram] report sent")
-        finally:
-            loop.close()
+        else:
+            print("  [telegram] report NOT sent (delivery incomplete or skipped)")
+        return ok
     except Exception as e:
         print(f"  [telegram] failed: {e}")
+        return False

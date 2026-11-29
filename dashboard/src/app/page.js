@@ -1741,6 +1741,8 @@ export default function Dashboard() {
           stats={data?.stats}
           pipelineHealth={data?.pipelineHealth}
           reviews={dashboard.reviews}
+          status={marketStatus}
+          latestDate={dashboard.latest?.date}
         />
       </SideSheet>
 
@@ -1754,6 +1756,7 @@ export default function Dashboard() {
       >
         <DataLineageView
           onClose={() => setLineageOpen(false)}
+          review={activeReview}
           activeReview={activeReview}
           stats={data?.stats}
         />

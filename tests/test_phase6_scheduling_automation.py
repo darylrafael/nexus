@@ -126,3 +126,41 @@ def test_should_delegate_to_evening_review():
 
 def test_resolve_evening_review_date_with_target():
     assert resolve_evening_review_date(target_date="2026-09-30") == "2026-09-30"
+def test_release_run_lock_respects_pid_ownership(tmp_path, monkeypatch):
+    """release_run_lock must not delete a lock held by a different PID."""
+    import os
+    monkeypatch.setattr("core.locking.RUNS_DIR", tmp_path)
+
+    current_pid = [11111]
+    monkeypatch.setattr(os, "getpid", lambda: current_pid[0])
+    assert acquire_run_lock("2026-10-22", "morning_brief") is True
+
+    current_pid[0] = 22222
+    release_run_lock("2026-10-22", "morning_brief")
+    assert acquire_run_lock("2026-10-22", "morning_brief") is False
+
+    current_pid[0] = 11111
+    release_run_lock("2026-10-22", "morning_brief")
+    assert acquire_run_lock("2026-10-22", "morning_brief") is True
+    release_run_lock("2026-10-22", "morning_brief")
+
+
+def test_concurrent_acquire_run_lock_single_winner(tmp_path, monkeypatch):
+    """Concurrent threads racing acquire_run_lock must produce strictly one winner."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    monkeypatch.setattr("core.locking.RUNS_DIR", tmp_path)
+    n_workers = 8
+    barrier = threading.Barrier(n_workers)
+
+    def _try():
+        barrier.wait()
+        return acquire_run_lock("2026-10-23", "morning_brief")
+
+    with ThreadPoolExecutor(max_workers=n_workers) as pool:
+        results = list(pool.map(lambda _: _try(), range(n_workers)))
+
+    assert results.count(True) == 1
+    assert results.count(False) == n_workers - 1
+    release_run_lock("2026-10-23", "morning_brief")

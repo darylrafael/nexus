@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import { getRunsDirectory } from '@/lib/nexusData';
+import { getRunsDirectory, checkRunDirProvenance } from '@/lib/nexusData';
 
 export async function GET(request, context) {
   try {
@@ -20,7 +20,18 @@ export async function GET(request, context) {
     const isDemo = demoParam === 'true' || (demoParam !== 'false' && process.env.NEXUS_DEMO_MODE === 'true');
     const runsDir = getRunsDirectory(isDemo);
 
-    const briefPath = path.join(runsDir, date, 'morning_brief.md');
+    const runDir = path.join(runsDir, date);
+    if (!isDemo && checkRunDirProvenance(runDir).isMock) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Morning brief document rejected by provenance hygiene for date ${date}`,
+          date
+        },
+        { status: 404 }
+      );
+    }
+    const briefPath = path.join(runDir, 'morning_brief.md');
 
     if (!fs.existsSync(briefPath)) {
       return NextResponse.json(

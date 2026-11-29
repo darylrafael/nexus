@@ -29,21 +29,39 @@ function enrichCommodityMap(commodities) {
       else if (lowerKey.includes('cpo')) keywords = kwMap.cpo;
       else if (lowerKey.includes('nickel')) keywords = kwMap.nickel;
 
-      const sentences = raw.split(/[.!?\n]+/);
+      const nonDailyMarkers = /\b(ytd|year[- ]to[- ]date|yoy|year[- ]on[- ]year|qoq|mom|month[- ]on[- ]month|52[- ]week|annual|monthly|yearly|sepanjang tahun|kuartal|bulanan|tahunan|dari awal tahun)\b/i;
+      const isPriceInBounds = (val) => {
+        if (!Number.isFinite(val) || val <= 0) return false;
+        if (lowerKey.includes('coal')) return val >= 20 && val <= 600;
+        if (lowerKey.includes('cpo')) return val >= 1500 && val <= 15000;
+        if (lowerKey.includes('nickel')) return val >= 5000 && val <= 60000;
+        if (lowerKey.includes('oil') || lowerKey.includes('wti') || lowerKey.includes('brent')) return val >= 15 && val <= 250;
+        if (lowerKey.includes('gold')) return val >= 800 && val <= 6000;
+        return val <= 100000;
+      };
+
+      const sentences = raw.split(/(?:[!\?\r\n]|(?<!\d)\.(?!\d))+/);
 
       if (price == null) {
         for (const sent of sentences) {
           const sentLower = sent.toLowerCase();
+          if (nonDailyMarkers.test(sentLower)) continue;
           if (keywords.length > 0 && !keywords.some(k => sentLower.includes(k))) continue;
           const mUsd = sent.match(/(?:USD|\$)\s*([0-9]{1,4}(?:,[0-9]{3})*(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?)/i);
           if (mUsd) {
-            price = parseFloat(mUsd[1].replace(/,/g, ''));
-            break;
+            const candidate = parseFloat(mUsd[1].replace(/,/g, ''));
+            if (isPriceInBounds(candidate)) {
+              price = candidate;
+              break;
+            }
           }
           const mTon = sent.match(/([0-9]{2,4}(?:\.[0-9]+)?)\s*(?:\/ton|\/MT|USD)/i);
           if (mTon) {
-            price = parseFloat(mTon[1]);
-            break;
+            const candidate = parseFloat(mTon[1]);
+            if (isPriceInBounds(candidate)) {
+              price = candidate;
+              break;
+            }
           }
         }
       }
@@ -51,10 +69,12 @@ function enrichCommodityMap(commodities) {
       if (changePct == null) {
         for (const sent of sentences) {
           const sentLower = sent.toLowerCase();
+          if (nonDailyMarkers.test(sentLower)) continue;
           if (keywords.length > 0 && !keywords.some(k => sentLower.includes(k))) continue;
           const mPct = sent.match(/([+-]?[0-9]+(?:\.[0-9]+)?)\s*%/);
           if (mPct) {
             const num = parseFloat(mPct[1].replace(',', '.'));
+            if (!Number.isFinite(num) || Math.abs(num) > 25) continue;
             const isExplicit = mPct[1].startsWith('+') || mPct[1].startsWith('-');
             const isDown = downWords.test(sentLower);
             const isUp = upWords.test(sentLower);
@@ -78,12 +98,13 @@ function enrichCommodityMap(commodities) {
 
     let benchmarkLabel = null;
     const nameLower = name.toLowerCase();
+    const isWebSource = item.source === 'tavily_web' || item.source === 'web' || !item.ticker;
     if (nameLower.includes('coal')) {
-      benchmarkLabel = "ICE Newcastle Dec '26 Futures";
+      benchmarkLabel = isWebSource ? 'Newcastle Thermal Coal (Web Ref)' : 'ICE Newcastle Coal Futures';
     } else if (nameLower.includes('cpo')) {
-      benchmarkLabel = 'FCPO / Kemendag Ref';
+      benchmarkLabel = isWebSource ? 'CPO / Palm Oil (Web Ref)' : 'FCPO / Kemendag Ref';
     } else if (nameLower.includes('nickel')) {
-      benchmarkLabel = 'LME Cash Settlement';
+      benchmarkLabel = isWebSource ? 'Nickel / LME (Web Ref)' : 'LME Cash Settlement';
     }
 
     enriched[key] = {
@@ -273,7 +294,12 @@ export async function GET(request) {
                 if (data.ihsg_high == null && actData.ihsg_high != null) data.ihsg_high = actData.ihsg_high;
                 if (data.ihsg_low == null && actData.ihsg_low != null) data.ihsg_low = actData.ihsg_low;
                 if (data.ihsg_volume == null && actData.ihsg_volume != null) data.ihsg_volume = actData.ihsg_volume;
-                if (data.actual_usdidr == null && actData.usdidr != null) data.actual_usdidr = actData.usdidr;
+                const actFx = typeof actData.usdidr === 'number' ? actData.usdidr : (typeof actData.usdidr_rate === 'number' ? actData.usdidr_rate : (typeof actData.usdidr?.rate === 'number' ? actData.usdidr.rate : null));
+                if ((data.actual_usdidr == null || typeof data.actual_usdidr === 'object') && actFx != null) data.actual_usdidr = actFx;
+                if (data.ihsg_open == null && actData.ihsg?.open != null) data.ihsg_open = actData.ihsg.open;
+                if (data.ihsg_high == null && actData.ihsg?.high != null) data.ihsg_high = actData.ihsg.high;
+                if (data.ihsg_low == null && actData.ihsg?.low != null) data.ihsg_low = actData.ihsg.low;
+                if (data.ihsg_volume == null && actData.ihsg?.volume != null) data.ihsg_volume = actData.ihsg.volume;
                 if (!data.actual_commodities && actData.commodities) data.actual_commodities = actData.commodities;
                 if (actData.data_quality) data.data_quality = actData.data_quality;
 
@@ -462,7 +488,7 @@ export async function GET(request) {
               lock_hash: pred.lock_hash || null,
               locked_at: predLockedAt,
               lock_status: predLockStatus,
-              hash_computed_at: pred.hash_computed_at || "2026-10-15",
+              hash_computed_at: pred.hash_computed_at || null,
               created_at: predCreatedAt,
               lock_note: pred.lock_note || (predLockStatus === "retroactive" ? "Hash added retroactively; not proof of pre-open lock" : null),
               ihsg_actual: isPastSession ? "Not reviewed" : "Pending Close",
