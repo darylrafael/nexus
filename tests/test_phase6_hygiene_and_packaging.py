@@ -234,3 +234,30 @@ def test_personal_path_scan_passes_on_repo_and_catches_leaks(tmp_path: pathlib.P
     clean_findings = scan_files_for_personal_paths(["clean_module.py"], tmp_path)
     assert clean_findings == []
 
+
+def test_personal_path_scan_allows_external_url_uuids_in_run_artifacts_only(tmp_path: pathlib.Path):
+    """External news URLs containing UUIDs in archived run artifacts are allowed, while bare UUIDs and user paths still fail."""
+    u1 = "9417ef1d" + "-2b2e-4f1b-bfac-b881e562ade6"
+    u2 = "48216a8d" + "-e717-4eaf-b410-51362ca4d84a"
+    run_sources = tmp_path / "runs" / "2026-11-25" / "sources.json"
+    run_sources.parent.mkdir(parents=True, exist_ok=True)
+    run_sources.write_text(
+        f'{{"url": "https://example.com/events/{u1}", '
+        f'"raw": "Source: https://example.com/news/{u2}\\nNext"}}\n',
+        encoding="utf-8",
+    )
+    assert scan_files_for_personal_paths(["runs/2026-11-25/sources.json"], tmp_path) == []
+
+    bare_uuid = tmp_path / "runs" / "2026-11-25" / "session.json"
+    bare_uuid.write_text(f'{{"session_id": "{u1}"}}\n', encoding="utf-8")
+    bare_hits = scan_files_for_personal_paths(["runs/2026-11-25/session.json"], tmp_path)
+    assert len(bare_hits) == 1
+    assert "UUID-like tooling session ID" in bare_hits[0]
+
+    bad_path = tmp_path / "runs" / "2026-11-25" / "bad_path.json"
+    bs = chr(92)
+    bad_path.write_text(f'{{"path": "C:{bs}Users{bs}JohnDoe{bs}nexus"}}\n', encoding="utf-8")
+    path_hits = scan_files_for_personal_paths(["runs/2026-11-25/bad_path.json"], tmp_path)
+    assert len(path_hits) == 1
+    assert "Windows user profile path" in path_hits[0]
+

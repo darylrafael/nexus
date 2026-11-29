@@ -123,6 +123,22 @@ PERSONAL_PATH_PATTERNS: Sequence[Tuple[str, re.Pattern[str]]] = (
     ("UUID-like tooling session ID", re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")),
 )
 
+_RUN_ARTIFACT_PREFIXES: Tuple[str, ...] = ("runs/", "dashboard/data/runs/")
+_HTTP_URL_PATTERN = re.compile(r"https?://[^\s\"'<>\\]+", re.I)
+
+
+def _find_personal_path_matches(norm_path: str, content: str) -> List[Tuple[str, str]]:
+    """Return (label, match) tuples for personal/tooling paths, ignoring external HTTP URL UUIDs in archived runs."""
+    is_run_artifact = norm_path.startswith(_RUN_ARTIFACT_PREFIXES)
+    content_without_urls = _HTTP_URL_PATTERN.sub("", content) if is_run_artifact else content
+    hits: List[Tuple[str, str]] = []
+    for label, pattern in PERSONAL_PATH_PATTERNS:
+        target = content_without_urls if (is_run_artifact and label == "UUID-like tooling session ID") else content
+        match = pattern.search(target)
+        if match:
+            hits.append((label, match.group(0)))
+    return hits
+
 
 def normalize_rel_path(path_str: str) -> str:
     norm = path_str.replace("\\", "/").strip()
@@ -311,10 +327,8 @@ def scan_files_for_personal_paths(
         except OSError:
             continue
 
-        for label, pattern in PERSONAL_PATH_PATTERNS:
-            match = pattern.search(content)
-            if match:
-                findings.append(f"Personal/tooling path pattern '{label}' matched in {norm}: '{match.group(0)}'")
+        for label, matched in _find_personal_path_matches(norm, content):
+            findings.append(f"Personal/tooling path pattern '{label}' matched in {norm}: '{matched}'")
 
     return findings
 
@@ -351,10 +365,8 @@ def verify_zip_contents(zip_path: pathlib.Path) -> List[str]:
             for label, pattern in SECRET_PATTERNS:
                 if pattern.search(raw):
                     violations.append(f"Secret '{label}' found inside zip entry {name}")
-            for label, pattern in PERSONAL_PATH_PATTERNS:
-                m = pattern.search(raw)
-                if m:
-                    violations.append(f"Personal/tooling path '{label}' found inside zip entry {name}: '{m.group(0)}'")
+            for label, matched in _find_personal_path_matches(name, raw):
+                violations.append(f"Personal/tooling path '{label}' found inside zip entry {name}: '{matched}'")
 
     return violations
 
