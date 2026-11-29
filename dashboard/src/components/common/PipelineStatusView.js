@@ -25,7 +25,15 @@ export default function PipelineStatusView({ status, pipelineHealth, telemetry, 
       >
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <span style={{ fontSize: "18px" }}>{isStale ? "⚠️" : "🟢"}</span>
+            <span
+              className="live-dot"
+              style={{
+                width: 8,
+                height: 8,
+                backgroundColor: isStale ? "var(--warning-text)" : "var(--matched-text)",
+                boxShadow: "none",
+              }}
+            />
             <span
               className="font-mono text-sm font-bold"
               style={{ color: isStale ? "var(--warning-text)" : "var(--matched-text)" }}
@@ -116,7 +124,7 @@ export default function PipelineStatusView({ status, pipelineHealth, telemetry, 
         {pipelineHealth?.mockDataDetected && Array.isArray(pipelineHealth?.detectedMockRuns) && pipelineHealth.detectedMockRuns.length > 0 ? (
           <div>
             <div style={{ fontSize: "12px", color: "var(--missed-text)", fontWeight: 600, marginBottom: "8px" }}>
-              🚨 Test data detected and excluded from scoring ({pipelineHealth.detectedMockRuns.length} run directory/directories):
+              [QUARANTINED] Test data detected and excluded from scoring ({pipelineHealth.detectedMockRuns.length} run directory/directories):
             </div>
             <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "12px", color: "var(--text-primary)" }}>
               {pipelineHealth.detectedMockRuns.map((item) => (
@@ -127,8 +135,9 @@ export default function PipelineStatusView({ status, pipelineHealth, telemetry, 
             </ul>
           </div>
         ) : (
-          <div style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: 1.45 }}>
-            🟢 All active run directories passed provenance verification (0 <code>mock_*</code> or synthetic sources detected).
+          <div style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: 1.45, display: "flex", alignItems: "center", gap: "8px" }}>
+            <span className="live-dot" style={{ width: 7, height: 7, flexShrink: 0 }} />
+            <span>All active run directories passed provenance verification (0 <code>mock_*</code> or synthetic sources detected).</span>
           </div>
         )}
       </div>

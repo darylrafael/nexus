@@ -24,6 +24,19 @@ const formatNumber = (value) => {
   return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(num);
 };
 
+const formatCommodityPrice = (item) => {
+  const num = Number(item?.price);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  const isMyr =
+    item?.currency === "MYR" ||
+    /\b(?:myr|rm)\b/i.test(item?.unit || "") ||
+    /\b(?:cpo|palm\s*oil)\b/i.test(item?.name || "");
+  if (isMyr) {
+    return `RM ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(num)}`;
+  }
+  return `$${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num)}`;
+};
+
 const formatHeaderDate = (dateStr) => {
   if (!dateStr) return "";
   try {
@@ -164,7 +177,7 @@ function RenderWithSources({ text, sources = {} }) {
           className="source-citation-pill"
           title={title ? `${title}\n${url}` : url}
         >
-          <span className="source-citation-icon">🔗</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
           <span>{displayLabel}</span>
           <span className="source-citation-arrow">↗</span>
         </a>
@@ -181,11 +194,102 @@ function RenderWithSources({ text, sources = {} }) {
   return <>{parts}</>;
 }
 
+function RenderInlineRichText({ text, sources = {} }) {
+  if (!text) return null;
+  const segments = String(text).split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {segments.map((seg, i) => {
+        if (seg.startsWith("**") && seg.endsWith("**") && seg.length > 4) {
+          return (
+            <strong key={i}>
+              <RenderWithSources text={seg.slice(2, -2)} sources={sources} />
+            </strong>
+          );
+        }
+        return <RenderWithSources key={i} text={seg} sources={sources} />;
+      })}
+    </>
+  );
+}
+
+function RenderBriefMarkdown({ markdown = "", sources = {} }) {
+  if (!markdown || typeof markdown !== "string") {
+    return <p className="text-muted font-mono text-xs">Briefing document not available for this session.</p>;
+  }
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const blocks = [];
+  let listItems = [];
+
+  const flushList = (keyPrefix) => {
+    if (listItems.length > 0) {
+      blocks.push(
+        <ul key={`ul-${keyPrefix}`}>
+          {listItems.map((li, j) => (
+            <li key={j}>
+              <RenderInlineRichText text={li} sources={sources} />
+            </li>
+          ))}
+        </ul>
+      );
+      listItems = [];
+    }
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList(idx);
+      return;
+    }
+    if (/^[-*_]{3,}$/.test(line)) {
+      flushList(idx);
+      blocks.push(<hr key={`hr-${idx}`} />);
+      return;
+    }
+    const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+    if (hMatch) {
+      flushList(idx);
+      const level = hMatch[1].length;
+      if (level <= 2) {
+        blocks.push(
+          <h3 key={`h-${idx}`}>
+            <RenderInlineRichText text={hMatch[2]} sources={sources} />
+          </h3>
+        );
+      } else {
+        blocks.push(
+          <h4 key={`h-${idx}`}>
+            <RenderInlineRichText text={hMatch[2]} sources={sources} />
+          </h4>
+        );
+      }
+      return;
+    }
+    const liMatch = line.match(/^[-*•]\s+(.+)$/);
+    if (liMatch) {
+      listItems.push(liMatch[1]);
+      return;
+    }
+    flushList(idx);
+    blocks.push(
+      <p key={`p-${idx}`}>
+        <RenderInlineRichText text={line} sources={sources} />
+      </p>
+    );
+  });
+  flushList("end");
+  return <div className="brief-md-body">{blocks}</div>;
+}
+
 function PerformanceSparkline({ reviews = [] }) {
-  if (!reviews || reviews.length === 0) return null;
-  const chronPoints = [...reviews].reverse().map((r, i) => ({
+  const evaluated = [...(reviews || [])].filter(
+    (r) => !r.isPendingReview && r.accuracy_score !== null && r.accuracy_score !== undefined && Number.isFinite(Number(r.accuracy_score))
+  );
+  if (evaluated.length === 0) return null;
+  const chronPoints = evaluated.reverse().map((r, i) => ({
     date: r.date,
-    acc: Number(r.accuracy_score) || 50,
+    acc: Number(r.accuracy_score),
     hit: r.ihsg_correct,
     idx: i,
   }));
@@ -238,7 +342,7 @@ function PerformanceSparkline({ reviews = [] }) {
             cx={getX(i)}
             cy={getY(p.acc)}
             r={2.5}
-            fill={p.hit ? "var(--matched-text)" : "var(--missed-text)"}
+            fill={p.hit === true ? "var(--matched-text)" : p.hit === false ? "var(--missed-text)" : "var(--text-tertiary)"}
             stroke="var(--surface)"
             strokeWidth="1"
           />
@@ -271,7 +375,7 @@ function DirectionBadge({ direction }) {
   let arrow = "—";
   if (dir.includes("pending")) {
     badgeClass = "dir-pending";
-    arrow = "⏳";
+    arrow = "•";
   } else if (dir.includes("bullish") || dir.includes("up")) {
     badgeClass = "dir-bullish";
     arrow = "▲";
@@ -407,7 +511,7 @@ function MacroPulse({ review }) {
                   <div className="macro-cell-head" title={item.name}>{item.name}</div>
                   {hasPrice ? (
                     <>
-                      <div className="macro-cell-val font-mono">${formatNumber(item.price)}</div>
+                      <div className="macro-cell-val font-mono">{formatCommodityPrice(item)}</div>
                       {hasChange && (
                         <div className={`macro-cell-sub font-mono ${isUp ? "text-matched" : "text-missed"}`}>
                           {formatPct(item.change_pct)} 1D
@@ -417,9 +521,9 @@ function MacroPulse({ review }) {
                   ) : (
                     <>
                       <div className={`macro-cell-val font-mono ${isUp ? "text-matched" : "text-missed"}`}>
-                        {formatPct(item.change_pct)}
+                        {formatPct(item.change_pct)} 1D
                       </div>
-                      <div className="macro-cell-sub font-mono">1D Change</div>
+                      <div className="macro-cell-sub font-mono">Price unavailable</div>
                     </>
                   )}
                 </div>
@@ -474,7 +578,7 @@ function ActionableMarketSetup({ review }) {
       <div className="eval-pane-section-header">
         <span className="eval-section-heading">Pre-Market Levels &amp; Watchlist</span>
         <span className="eval-section-tag font-mono">
-          {review?.premarket_s1 ? "Morning Brief Levels" : "14D ATR Band"}
+          {review?.premarket_s1 ? "Morning Brief Levels" : review?.dynamic_s1 ? "14D ATR Band" : "±0.7% Est. Band"}
         </span>
       </div>
 
@@ -692,10 +796,7 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
   return (
     <>
       <tr
-        onClick={() => {
-          if (onSelectSession) onSelectSession(review.date);
-          setExpanded(!expanded);
-        }}
+        onClick={() => setExpanded(!expanded)}
         className={`table-row ${isSelected ? "selected-session" : ""} ${expanded ? "expanded" : ""}`}
       >
         <td className="font-mono text-muted text-xs">
@@ -811,12 +912,29 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
                   </div>
                 </div>
               </div>
-              {review.lessons && review.lessons.length > 0 && (
-                <div className="expanded-lesson">
-                  <div className="detail-label" style={{ marginBottom: "4px" }}>Extracted Lesson</div>
-                  <p className="expanded-lesson-text">“{cleanNarrative(review.lessons[0])}”</p>
-                </div>
-              )}
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginTop: "10px", flexWrap: "wrap" }}>
+                {review.lessons && review.lessons.length > 0 ? (
+                  <div className="expanded-lesson" style={{ flex: "1 1 360px", margin: 0 }}>
+                    <div className="detail-label" style={{ marginBottom: "4px" }}>Session Extracted Lesson</div>
+                    <p className="expanded-lesson-text">“{cleanNarrative(review.lessons[0])}”</p>
+                  </div>
+                ) : (
+                  <span className="font-mono text-xs text-muted">No lesson recorded for this session.</span>
+                )}
+                {onSelectSession && (
+                  <button
+                    type="button"
+                    className="table-jump-btn font-mono"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectSession(review.date);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    Load in Verdict ↑
+                  </button>
+                )}
+              </div>
             </div>
           </td>
         </tr>
@@ -825,7 +943,7 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
   );
 }
 
-function Sidebar({ reviews = [], selectedDate, onSelectDate, currentView = "market", onSelectView }) {
+function Sidebar({ reviews = [], selectedDate, onSelectDate, currentView = "market", onSelectView, isStale = false }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
@@ -855,8 +973,9 @@ function Sidebar({ reviews = [], selectedDate, onSelectDate, currentView = "mark
             onClick={(e) => { e.preventDefault(); onSelectView && onSelectView("lessons"); }}
             href="#lessons"
           >
-            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
             Memory &amp; Heuristics
           </a>
@@ -889,7 +1008,7 @@ function Sidebar({ reviews = [], selectedDate, onSelectDate, currentView = "mark
               >
                 <span className="font-mono">{formatHeaderDate(r.date)}</span>
                 <span className={`font-mono ${r.isPendingReview ? "text-warning" : (r.ihsg_correct ? "text-matched" : "text-missed")}`}>
-                  {r.isPendingReview ? "⏳ Live" : (r.ihsg_correct ? "✓ Hit" : "✗ Miss")}
+                  {r.isPendingReview ? "• Live" : (r.ihsg_correct ? "✓ Hit" : "✗ Miss")}
                 </span>
               </button>
             );
@@ -915,10 +1034,18 @@ function Sidebar({ reviews = [], selectedDate, onSelectDate, currentView = "mark
 
       <div className="sidebar-footer">
         <div className="vault-status">
-          <span className="live-dot" style={{ width: 6, height: 6 }}></span>
-          <span>Vault Synced</span>
+          <span
+            className="live-dot"
+            style={{
+              width: 6,
+              height: 6,
+              backgroundColor: isStale ? "var(--warning-text)" : "var(--matched-text)",
+              boxShadow: "none",
+            }}
+          ></span>
+          <span>{isStale ? "Feed Paused" : "Vault Synced"}</span>
         </div>
-        <span className="system-tag font-mono">v2.5</span>
+        <span className="system-tag font-mono">Engine v2.2</span>
       </div>
     </aside>
   );
@@ -1106,6 +1233,7 @@ export default function Dashboard() {
         onSelectDate={setSelectedDate}
         currentView={currentView}
         onSelectView={setCurrentView}
+        isStale={Boolean(data?.pipelineHealth?.isStale)}
       />
 
       <main className="main-viewport">
@@ -1172,6 +1300,33 @@ export default function Dashboard() {
             </div>
           </header>
 
+          {/* Mobile Quick Controls & Session Switcher */}
+          <div className="mobile-tools-strip">
+            <button type="button" className="header-pill-btn" onClick={() => setPipelineStatusOpen(true)}>
+              Status
+            </button>
+            <button type="button" className="header-pill-btn" onClick={() => setLineageOpen(true)}>
+              Lineage
+            </button>
+            <button type="button" className="header-pill-btn" onClick={() => setMethodologyOpen(true)}>
+              Guide
+            </button>
+            {dashboard.reviews.length > 0 && (
+              <select
+                aria-label="Select trading session"
+                className="mobile-session-select"
+                value={activeReview?.date || dashboard.reviews[0]?.date || ""}
+                onChange={(e) => setSelectedDate(e.target.value)}
+              >
+                {dashboard.reviews.map((r) => (
+                  <option key={r.date} value={r.date}>
+                    {formatHeaderDate(r.date)} ({r.isPendingReview ? "Live" : r.ihsg_correct ? "Hit" : "Miss"})
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+
           {/* Compact Context Strip */}
           <div className="system-context-strip">
             <div className="context-item">
@@ -1194,9 +1349,9 @@ export default function Dashboard() {
             </div>
             <div className="context-divider" />
             <div className="context-item">
-              <span className="context-label font-mono">CLOSED-LOOP PIPELINE</span>
+              <span className="context-label font-mono">CLOSED-LOOP CADENCE (WIB)</span>
               <div className="context-value font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
-                06:55 Forecast Lock → 16:00 IDX Close → 20:00 Audit &amp; Memory Gate
+                06:55 Lock → 16:00 Close → 20:00 Audit
               </div>
             </div>
           </div>
@@ -1225,7 +1380,7 @@ export default function Dashboard() {
                       }}
                       title={`${formatHeaderDate(r.date)}: ${r.isPendingReview ? "Live" : (r.ihsg_correct ? "Hit" : "Miss")}`}
                     >
-                      {r.isPendingReview ? "⏳" : (r.ihsg_correct ? "●" : "✗")}
+                      {r.isPendingReview ? "•" : (r.ihsg_correct ? "●" : "✗")}
                     </span>
                   ))}
                 </div>
@@ -1306,8 +1461,10 @@ export default function Dashboard() {
                   {dashboard.totalLessons}{" "}
                   <span style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-secondary)" }}>Valid</span>
                 </div>
-                <span className="memory-active-pill font-mono">
-                  <span className="live-dot" style={{ width: 6, height: 6 }}></span>
+                <span className="memory-quarantine-pill font-mono">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
                   {dashboard.quarantinedLessonsCount} Blocked
                 </span>
               </div>
@@ -1348,22 +1505,43 @@ export default function Dashboard() {
                 type="button"
                 onClick={() => toggleBenchTab("trajectory")}
                 className={`filter-tab-btn font-mono text-xs ${activeBenchTab === "trajectory" ? "active" : ""}`}
+                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
               >
-                📈 Equity Curve ({data?.stats?.payoff?.long_short_total_bps != null ? `${data.stats.payoff.long_short_total_bps >= 0 ? "+" : ""}${(Number(data.stats.payoff.long_short_total_bps) / 100).toFixed(2)}% L/S` : "View"})
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+                <span>
+                  Equity Curve ({data?.nexusStats?.payoff?.long_only_total_bps != null
+                    ? `${data.nexusStats.payoff.long_only_total_bps >= 0 ? "+" : ""}${(Number(data.nexusStats.payoff.long_only_total_bps) / 100).toFixed(2)}% Long`
+                    : data?.stats?.payoff?.long_only_total_bps != null
+                      ? `${data.stats.payoff.long_only_total_bps >= 0 ? "+" : ""}${(Number(data.stats.payoff.long_only_total_bps) / 100).toFixed(2)}% Long`
+                      : "View"})
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => toggleBenchTab("baselines")}
                 className={`filter-tab-btn font-mono text-xs ${activeBenchTab === "baselines" ? "active" : ""}`}
+                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
               >
-                📊 Naive Baselines
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                <span>Naive Baselines</span>
               </button>
               <button
                 type="button"
                 onClick={() => toggleBenchTab("calibration")}
                 className={`filter-tab-btn font-mono text-xs ${activeBenchTab === "calibration" ? "active" : ""}`}
+                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
               >
-                🎯 Calibration &amp; Brier
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+                <span>Calibration &amp; Brier</span>
               </button>
             </div>
           </div>
@@ -1722,8 +1900,8 @@ export default function Dashboard() {
             Loading morning brief...
           </div>
         ) : (
-          <article className="markdown-document-body" style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, fontSize: "13px", padding: "16px 20px" }}>
-            <RenderWithSources text={briefMarkdown} sources={briefSources} />
+          <article className="markdown-document-body" style={{ lineHeight: 1.6, fontSize: "13px", padding: "16px 20px" }}>
+            <RenderBriefMarkdown markdown={briefMarkdown} sources={briefSources} />
           </article>
         )}
       </SideSheet>
@@ -1792,6 +1970,42 @@ export default function Dashboard() {
           setActiveKpiModal(null);
         }}
       />
+
+      <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <button
+          type="button"
+          className={`mobile-nav-item ${currentView === "market" ? "active" : ""}`}
+          onClick={() => setCurrentView("market")}
+        >
+          <svg className="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="9" y1="21" x2="9" y2="9" />
+          </svg>
+          <span>Market</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-nav-item ${currentView === "lessons" ? "active" : ""}`}
+          onClick={() => setCurrentView("lessons")}
+        >
+          <svg className="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Memory</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-nav-item ${currentView === "telemetry" ? "active" : ""}`}
+          onClick={() => setCurrentView("telemetry")}
+        >
+          <svg className="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          <span>Telemetry</span>
+        </button>
+      </nav>
     </div>
   );
 }

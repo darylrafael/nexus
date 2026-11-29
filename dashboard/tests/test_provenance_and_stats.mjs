@@ -7,6 +7,7 @@ import { isMockProvenance, checkRunDirProvenance } from '../src/lib/nexusData.js
 import { buildRunsIndex, syncRunsDirectory } from '../scripts/sync-runs.mjs';
 import { GET } from '../src/app/api/stats/route.js';
 import { GET as GET_MEMORY } from '../src/app/api/memory/route.js';
+import { GET as GET_TELEMETRY } from '../src/app/api/telemetry/route.js';
 
 test('isMockProvenance detects mock and synthetic sources across artifact fields', () => {
   const mockActuals = {
@@ -302,5 +303,20 @@ test('/api/stats does not fabricate hash_computed_at, ICE Dec 26 futures label, 
     if (origRunsDir === undefined) delete process.env.NEXUS_RUNS_DIR;
     else process.env.NEXUS_RUNS_DIR = origRunsDir;
     fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+test('/api/memory rawBlindSpotsCount equals sum of cluster counts and /api/telemetry computes dynamic runsToday', async () => {
+  const memRes = await GET_MEMORY(new Request('http://localhost:3002/api/memory'));
+  const memJson = await memRes.json();
+  assert.equal(memJson.success, true);
+  const clusterSum = (memJson.blindSpots || []).reduce((acc, c) => acc + Number(c.count || 0), 0);
+  assert.equal(memJson.stats.rawBlindSpotsCount, clusterSum);
+
+  const telRes = await GET_TELEMETRY();
+  const telJson = await telRes.json();
+  assert.equal(telJson.success, true);
+  assert.equal(telJson.stats.runsToday, 0);
+  for (const s of telJson.sessions || []) {
+    assert.ok(s.query && s.query.trim().length > 0);
   }
 });

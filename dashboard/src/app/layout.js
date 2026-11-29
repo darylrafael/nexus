@@ -1,30 +1,66 @@
+import localFont from 'next/font/local';
 import './globals.css';
 
+const sansFont = localFont({
+  src: './fonts/nexus-sans-latin.woff2',
+  variable: '--font-nexus-sans',
+  weight: '100 900',
+  display: 'swap',
+});
+
+const monoFont = localFont({
+  src: './fonts/nexus-mono-latin.woff2',
+  variable: '--font-nexus-mono',
+  weight: '100 900',
+  display: 'swap',
+});
+
+const baseUrl =
+  process.env.NEXT_PUBLIC_BASE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://127.0.0.1:3002');
+
 export const metadata = {
-  title: "Nexus Dashboard — Daily Intelligence Report",
-  description: "Autonomous IHSG AI Analyst & Market Intelligence",
+  metadataBase: new URL(baseUrl),
+  title: {
+    default: 'Nexus — IHSG Quantitative Market Intelligence',
+    template: '%s | Nexus Market Intelligence',
+  },
+  description:
+    'Autonomous multi-agent IHSG market intelligence, cryptographic pre-open forecast verification, deterministic sector engine, and self-learning RCA audit.',
+  openGraph: {
+    type: 'website',
+    title: 'Nexus — IHSG Quantitative Market Intelligence',
+    description:
+      'Autonomous pre-market IHSG forecasting, post-market audit scoring, and verified data lineage dashboard.',
+    siteName: 'Nexus Market Intelligence',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nexus — IHSG Quantitative Market Intelligence',
+    description:
+      'Autonomous pre-market IHSG forecasting and quantitative audit telemetry for IDX.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport = {
-  width: "device-width",
+  width: 'device-width',
   initialScale: 1,
-  viewportFit: "cover",
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
-        {children}
-      </body>
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${sansFont.variable} ${monoFont.variable}`}
+      suppressHydrationWarning
+    >
+      <body>{children}</body>
     </html>
   );
 }

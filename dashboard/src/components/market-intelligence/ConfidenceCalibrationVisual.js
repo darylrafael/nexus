@@ -62,15 +62,15 @@ export default function ConfidenceCalibrationVisual({ calibration = {} }) {
 
         <div style={{
           background: 'var(--surface-well)',
-          border: '1.5px solid var(--matched-text)',
+          border: `1.5px solid ${calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-cyan)'}`,
           borderRadius: '6px',
           padding: '10px 12px',
         }}>
-          <div className="font-mono text-xs font-bold" style={{ color: 'var(--matched-text)' }}>
+          <div className="font-mono text-xs font-bold" style={{ color: calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-cyan)' }}>
             CALIBRATED CONFIDENCE
           </div>
-          <div className="font-mono text-xl font-bold" style={{ color: 'var(--matched-text)', margin: '4px 0 2px' }}>
-            {calibratedConf !== null ? `${calibratedConf}%` : '—'}
+          <div className="font-mono text-xl font-bold" style={{ color: calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-cyan)', margin: '4px 0 2px' }}>
+            {calibratedConf !== null ? `${calibratedConf.toFixed(1)}%` : '—'}
           </div>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
             Shrinkage blend (w={empWeight} empirical, {(1 - Number(empWeight)).toFixed(2)} prior).

@@ -215,15 +215,15 @@ export default function LessonsDatabaseView({ theme, toggleTheme }) {
           title="Filter by Active Rules"
         >
           <div className="kpi-top">
-            <span className="kpi-label font-mono">Active In Prompt</span>
+            <span className="kpi-label font-mono">Active Rules Pool</span>
             <span className="kpi-click-hint font-mono">Filter ↗</span>
           </div>
           <div className="kpi-val-row">
             <div className="kpi-value font-mono text-matched">{activeCount} Rules</div>
-            <span className="memory-active-pill font-mono">Top 5 Injected</span>
+            <span className="memory-active-pill font-mono">Top 5 Ranked/Day</span>
           </div>
           <div className="kpi-context">
-            <span>Forward-validated rules governing 06:55 brief</span>
+            <span>Top 5 ranked by decay &amp; regime for 06:55 brief</span>
           </div>
         </div>
 
@@ -329,7 +329,7 @@ export default function LessonsDatabaseView({ theme, toggleTheme }) {
                       <span className="font-mono text-xs text-muted">{h.originDate}</span>
                     </div>
                     <span className="font-mono text-xs text-matched font-bold">
-                      ✓ {h.validationRate}% ({h.validated}/{h.observed} runs)
+                      ✓ {h.validationRate ?? 0}% ({h.validated}/{h.observed} checks)
                     </span>
                   </div>
                   {h.trigger && h.outcome ? (
@@ -382,7 +382,7 @@ export default function LessonsDatabaseView({ theme, toggleTheme }) {
                   <span className="eval-pane-title">Recurring Macro Blind Spots (Clustered)</span>
                 </div>
                 <span className="eval-section-tag font-mono">
-                  {stats.rawBlindSpotsCount || 106} RCA Citations → {blindSpots.length} Themes
+                  {stats.rawBlindSpotsCount ?? 0} RCA Citations → {blindSpots.length} Themes
                 </span>
               </div>
               <div className="eval-pane-body" style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '9px' }}>
@@ -770,8 +770,8 @@ export default function LessonsDatabaseView({ theme, toggleTheme }) {
       >
         <div className="evidence-panel-root">
           <div className="evidence-ledger-header">
-            <span className="eval-section-heading">Active Injected Rules ({activeCount})</span>
-            <span className="eval-section-tag font-mono">Top 5 Injected Daily</span>
+            <span className="eval-section-heading">Active Rules Pool ({activeCount})</span>
+            <span className="eval-section-tag font-mono">Top 5 Ranked Injected Daily</span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -791,7 +791,7 @@ export default function LessonsDatabaseView({ theme, toggleTheme }) {
                     <DomainBadge category={h.category} />
                   </div>
                   <span className="font-mono text-xs text-matched font-bold">
-                    {h.validationRate ?? 100}% ({h.validated}/{h.observed} runs)
+                    {h.validationRate != null ? `${h.validationRate}%` : 'Awaiting'} ({h.validated}/{h.observed} checks)
                   </span>
                 </div>
                 {h.trigger && h.outcome ? (

@@ -3,23 +3,38 @@
 import React, { useEffect } from "react";
 
 function formatPct(val) {
-  if (val === null || val === undefined || isNaN(val)) return "0.0%";
+  if (val === null || val === undefined || isNaN(val)) return "0.00%";
   const num = Number(val);
   return `${num > 0 ? "+" : ""}${num.toFixed(2)}%`;
 }
 
-function formatDate(dateStr) {
+function formatHeaderDate(dateStr) {
   if (!dateStr) return "";
   try {
-    const parts = dateStr.split("-");
-    if (parts.length === 3) {
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-    }
-    return dateStr;
-  } catch (e) {
+    const [year, month, day] = dateStr.split("-");
+    if (!year || !month || !day) return dateStr;
+    const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const mIdx = parseInt(month, 10) - 1;
+    return `${day} ${months[mIdx] || month} ${year}`;
+  } catch {
     return dateStr;
   }
+}
+
+function getAccuracyTextClass(pctValue) {
+  const n = Number(pctValue);
+  if (!Number.isFinite(n)) return "text-muted";
+  if (n >= 50) return "text-matched";
+  if (n >= 40) return "text-warning";
+  return "text-missed";
+}
+
+function getAccuracyBarColor(pctValue) {
+  const n = Number(pctValue);
+  if (!Number.isFinite(n)) return "var(--text-tertiary)";
+  if (n >= 50) return "var(--matched-text)";
+  if (n >= 40) return "var(--warning-text)";
+  return "var(--missed-text)";
 }
 
 export default function KpiDetailModal({
@@ -62,61 +77,80 @@ export default function KpiDetailModal({
   const bullishHits = bullishSessions.filter((r) => r.ihsg_correct).length;
   const bullishWinRate = bullishSessions.length > 0 ? ((bullishHits / bullishSessions.length) * 100).toFixed(1) : "0.0";
 
-  const neutralSessions = evaluatedReviews.filter((r) => {
-    const pred = (r.ihsg_predicted || "").toLowerCase();
-    return !pred.includes("bearish") && !pred.includes("bullish");
-  });
-
   // Foreign Flow computed stats
   const ffEvaluated = evaluatedReviews.filter((r) => r.foreign_flow_correct !== undefined && r.foreign_flow_correct !== null);
   const ffHits = ffEvaluated.filter((r) => r.foreign_flow_correct).length;
   const ffMatchRate = ffEvaluated.length > 0 ? ((ffHits / ffEvaluated.length) * 100).toFixed(1) : null;
 
-  // Baselines
+  // Baselines & CI
   const baselines = nexusStats.baselines || {};
-  const alwaysBearishPct = baselines.always_bearish_pct ?? "?";
-  const persistencePct = baselines.persistence_pct ?? "?";
-  const ciLower = nexusStats?.direction_ci_95?.lower_pct ?? "?";
-  const ciUpper = nexusStats?.direction_ci_95?.upper_pct ?? "?";
-  const avgStatedConf = nexusStats?.calibration?.average_stated_confidence_pct ?? "?";
+  const alwaysBearishPct = baselines.always_bearish_pct ?? data?.stats?.baselines?.always_bearish_pct ?? "—";
+  const persistencePct = baselines.persistence_pct ?? data?.stats?.baselines?.persistence_pct ?? "—";
+  const ciLower = nexusStats?.direction_ci_95?.lower_pct ?? data?.stats?.directionCi95?.lower_pct ?? "—";
+  const ciUpper = nexusStats?.direction_ci_95?.upper_pct ?? data?.stats?.directionCi95?.upper_pct ?? "—";
+  const avgStatedConf = nexusStats?.calibration?.average_stated_confidence_pct ?? "—";
   const quarantinedCount = (nexusStats?.rejected_lessons || []).length;
 
-  // Sector aggregated breakdown from genuine review sessions
+  // Accurate IDX-IC sector mapping across English and Indonesian names
   const sectorMap = {
-    "Energy (Oil, Gas & Coal)": { calls: 0, hits: 0, proxies: "Newcastle Coal, Brent Crude, WTI" },
-    "Basic Materials (Metals & Mining)": { calls: 0, hits: 0, proxies: "LME Cash Nickel, Copper, Gold" },
-    "Consumer Non-Cyclicals (Agri & CPO)": { calls: 0, hits: 0, proxies: "FCPO Malaysia, Kemendag CPO" },
-    "Financials & Banking": { calls: 0, hits: 0, proxies: "BI 7-Day Reverse Repo, USD/IDR, Bond Yield" },
-    "Technology & Infrastructure": { calls: 0, hits: 0, proxies: "US 10Y Yield, Global Risk-Off" },
-    "Property & Cyclicals": { calls: 0, hits: 0, proxies: "Mortgage Rate, Consumer Confidence" },
+    "Energy (Oil, Gas & Coal)": { calls: 0, hits: 0, proxies: "Coal, Brent Crude, WTI, Natural Gas" },
+    "Basic Materials (Metals & Mining)": { calls: 0, hits: 0, proxies: "LME Nickel, Copper, Gold" },
+    "Consumer & Agri (Staples, Discretionary & CPO)": { calls: 0, hits: 0, proxies: "CPO / Palm Oil, Retail Demand" },
+    "Financials & Banking": { calls: 0, hits: 0, proxies: "BI Rate, USD/IDR, SBN Yields" },
+    "Technology, Telecom & Infra": { calls: 0, hits: 0, proxies: "US 10Y Yield, Data & Toll Infra" },
+    "Property & Real Estate": { calls: 0, hits: 0, proxies: "Mortgage Rate, KPR Policy" },
+    "Industrials, Health & Logistics": { calls: 0, hits: 0, proxies: "PMI, Freight Rates, Domestic Spending" },
   };
 
   evaluatedReviews.forEach((r) => {
     const secAcc = r.sector_accuracy || {};
     Object.entries(secAcc).forEach(([secName, hit]) => {
+      if (hit !== true && hit !== false) return;
       const lower = secName.toLowerCase();
-      let targetCat = "Property & Cyclicals";
-      if (lower.includes("energy") || lower.includes("coal") || lower.includes("oil") || lower.includes("gas")) {
+      let targetCat = null;
+
+      if (lower.includes("energy") || lower.includes("energi") || lower.includes("coal") || lower.includes("batu") || lower.includes("oil") || lower.includes("migas") || lower.includes("gas")) {
         targetCat = "Energy (Oil, Gas & Coal)";
-      } else if (lower.includes("basic") || lower.includes("metal") || lower.includes("nickel") || lower.includes("mining")) {
+      } else if (lower.includes("basic") || lower.includes("barang baku") || lower.includes("metal") || lower.includes("nickel") || lower.includes("nikel") || lower.includes("mining") || lower.includes("tambang")) {
         targetCat = "Basic Materials (Metals & Mining)";
-      } else if (lower.includes("cpo") || lower.includes("consumer") || lower.includes("agri") || lower.includes("staples")) {
-        targetCat = "Consumer Non-Cyclicals (Agri & CPO)";
-      } else if (lower.includes("bank") || lower.includes("finan")) {
+      } else if (lower.includes("cpo") || lower.includes("consumer") || lower.includes("konsumen") || lower.includes("konsumsi") || lower.includes("agri") || lower.includes("sawit") || lower.includes("staples") || lower.includes("cyclical")) {
+        targetCat = "Consumer & Agri (Staples, Discretionary & CPO)";
+      } else if (lower.includes("bank") || lower.includes("finan") || lower.includes("keuangan")) {
         targetCat = "Financials & Banking";
-      } else if (lower.includes("tech") || lower.includes("infra") || lower.includes("telecom")) {
-        targetCat = "Technology & Infrastructure";
+      } else if (lower.includes("tech") || lower.includes("teknologi") || lower.includes("infra") || lower.includes("infrastruktur") || lower.includes("telecom") || lower.includes("telekomunikasi")) {
+        targetCat = "Technology, Telecom & Infra";
+      } else if (lower.includes("properti") || lower.includes("property") || lower.includes("real estate")) {
+        targetCat = "Property & Real Estate";
+      } else if (lower.includes("industri") || lower.includes("kesehatan") || lower.includes("health") || lower.includes("transport") || lower.includes("logistik")) {
+        targetCat = "Industrials, Health & Logistics";
       }
 
-      if (hit === true || hit === false) {
+      if (targetCat && sectorMap[targetCat]) {
         sectorMap[targetCat].calls += 1;
         if (hit === true) sectorMap[targetCat].hits += 1;
       }
     });
   });
 
-  // Dynamic Heuristic rules from nexus_stats
-  const dynamicRules = (nexusStats.all_lessons || []).slice(0, 5);
+  // Grounded rules from heuristics metadata (never label Hypothesis as Active Injected)
+  const heuristicsList = Array.isArray(nexusStats.heuristics) ? nexusStats.heuristics : [];
+  const activeHeuristics = heuristicsList.filter((h) => h?.status === "ACTIVE");
+  const sampleRules =
+    activeHeuristics.length > 0
+      ? activeHeuristics.slice(0, 5)
+      : heuristicsList.slice(0, 5).length > 0
+        ? heuristicsList.slice(0, 5)
+        : (nexusStats.all_lessons || []).slice(0, 5).map((rule, idx) => ({
+            id: `rule-${idx + 1}`,
+            rule,
+            status: "HYPOTHESIS",
+          }));
+
+  const winRateNum = Number(dashboard.winRate || 0);
+  const hitColorCls = getAccuracyTextClass(winRateNum);
+  const brierRaw = nexusStats?.calibration?.brier_score;
+  const brierDisplay = brierRaw != null && Number.isFinite(Number(brierRaw)) ? Number(brierRaw).toFixed(4) : "N/A";
+  const calConfRaw = nexusStats?.calibration?.calibrated_confidence_pct;
 
   let title = "";
   let subtitle = "";
@@ -125,7 +159,7 @@ export default function KpiDetailModal({
   if (type === "hit_rate") {
     title = "IHSG Directional Hit Rate";
     subtitle = "Directional Accuracy Breakdown vs Naive Baselines & Confidence Interval";
-    badgeTag = "Directional Alpha";
+    badgeTag = "Directional Audit";
   } else if (type === "accuracy") {
     title = "Multi-Factor Composite Accuracy";
     subtitle = "Attribution Weight Decomposition & Calibration Error Model";
@@ -133,11 +167,11 @@ export default function KpiDetailModal({
   } else if (type === "sector") {
     title = "Deterministic Sector Engine";
     subtitle = "Commodity Transmission Rules & Sector Win Rate Matrix";
-    badgeTag = "Hardcoded Logic";
+    badgeTag = "Deterministic Logic";
   } else if (type === "memory") {
     title = "Heuristic Memory Feedback Loop";
-    subtitle = "Closed-Loop RCA Rules Injected into 06:55 WIB Pre-Market Prompt";
-    badgeTag = "Synced Artifact Vault";
+    subtitle = "Closed-Loop RCA Rules & Pre-Market Prompt Constraints";
+    badgeTag = "Artifact Vault";
   }
 
   return (
@@ -148,7 +182,6 @@ export default function KpiDetailModal({
         role="dialog"
         aria-modal="true"
       >
-        {/* Modal Header */}
         <div className="kpi-modal-header">
           <div>
             <div className="kpi-modal-title-row">
@@ -167,18 +200,13 @@ export default function KpiDetailModal({
           </button>
         </div>
 
-        {/* Modal Body */}
         <div className="kpi-modal-body">
-          {/* ══════════════════════════════════════════════════════════════════════
-              TAB 1: HIT RATE BREAKDOWN
-             ══════════════════════════════════════════════════════════════════════ */}
           {type === "hit_rate" && (
             <div className="kpi-modal-content">
-              {/* Primary KPI Row */}
               <div className="kpi-modal-kpi-grid">
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">REALIZED HIT RATE</div>
-                  <div className="modal-metric-val font-mono text-matched">{dashboard.winRate}%</div>
+                  <div className={`modal-metric-val font-mono ${hitColorCls}`}>{dashboard.winRate}%</div>
                   <div className="modal-metric-sub font-mono">
                     {dashboard.wins} of {dashboard.evaluatedCount} evaluated sessions
                   </div>
@@ -191,30 +219,34 @@ export default function KpiDetailModal({
                   <div className="modal-metric-sub font-mono">Wilson score interval (n = {dashboard.evaluatedCount})</div>
                 </div>
                 <div className="kpi-modal-card">
-                  <div className="modal-metric-label font-mono">ALWAYS BEARISH BASELINE</div>
+                  <div className="modal-metric-label font-mono">ALWAYS-BEARISH BASELINE</div>
                   <div className="modal-metric-val font-mono">{alwaysBearishPct}%</div>
-                  <div className="modal-metric-sub font-mono">Naive benchmark (downtrend regime)</div>
+                  <div className="modal-metric-sub font-mono">Passive downtrend benchmark</div>
                 </div>
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">PERSISTENCE BASELINE</div>
                   <div className="modal-metric-val font-mono">{persistencePct}%</div>
-                  <div className="modal-metric-sub font-mono">Lag-1 persistence benchmark</div>
+                  <div className="modal-metric-sub font-mono">Lag-1 momentum benchmark</div>
                 </div>
               </div>
 
-              {/* Directional Split Cards */}
               <div className="kpi-modal-section">
                 <div className="modal-section-title font-mono">{"// "}DIRECTIONAL BIAS SPLIT</div>
                 <div className="directional-split-grid">
                   <div className="split-box">
                     <div className="split-head">
-                      <span className="font-mono text-xs font-semibold" style={{ color: "var(--missed-text)" }}>
+                      <span className="font-mono text-xs font-semibold text-secondary">
                         ▼ BEARISH CALLS
                       </span>
-                      <span className="font-mono text-xs font-bold">{bearishWinRate}%</span>
+                      <span className={`font-mono text-xs font-bold ${getAccuracyTextClass(bearishWinRate)}`}>
+                        {bearishWinRate}%
+                      </span>
                     </div>
                     <div className="split-bar-track">
-                      <div className="split-bar-fill fill-bearish" style={{ width: `${bearishWinRate}%` }}></div>
+                      <div
+                        className="split-bar-fill"
+                        style={{ width: `${bearishWinRate}%`, backgroundColor: getAccuracyBarColor(bearishWinRate) }}
+                      />
                     </div>
                     <div className="split-foot font-mono text-xs">
                       {bearishHits} matched of {bearishSessions.length} bearish calls
@@ -223,13 +255,18 @@ export default function KpiDetailModal({
 
                   <div className="split-box">
                     <div className="split-head">
-                      <span className="font-mono text-xs font-semibold" style={{ color: "var(--matched-text)" }}>
+                      <span className="font-mono text-xs font-semibold text-secondary">
                         ▲ BULLISH CALLS
                       </span>
-                      <span className="font-mono text-xs font-bold">{bullishWinRate}%</span>
+                      <span className={`font-mono text-xs font-bold ${getAccuracyTextClass(bullishWinRate)}`}>
+                        {bullishWinRate}%
+                      </span>
                     </div>
                     <div className="split-bar-track">
-                      <div className="split-bar-fill fill-bullish" style={{ width: `${bullishWinRate}%` }}></div>
+                      <div
+                        className="split-bar-fill"
+                        style={{ width: `${bullishWinRate}%`, backgroundColor: getAccuracyBarColor(bullishWinRate) }}
+                      />
                     </div>
                     <div className="split-foot font-mono text-xs">
                       {bullishHits} matched of {bullishSessions.length} bullish calls
@@ -238,15 +275,13 @@ export default function KpiDetailModal({
                 </div>
               </div>
 
-              {/* Institutional Note */}
               <div className="institutional-callout">
-                <span className="callout-icon">💡</span>
+                <span className="callout-icon font-mono">i</span>
                 <div className="callout-text text-xs">
-                  <strong>Quantitative Attribution:</strong> Model menunjukkan akurasi tinggi ({bearishWinRate}%) pada kondisi tren melemah (bearish regime), namun memiliki kecenderungan *lag* pada titik pembalikan arah tajam (*rebound*) akibat sensitivitas berlebih terhadap sentimen inflasi AS.
+                  <strong>Empirical Assessment:</strong> At {dashboard.winRate}% ({dashboard.wins}/{dashboard.evaluatedCount}), realized directional accuracy currently trails both Always-Bearish ({alwaysBearishPct}%) and Lag-1 Persistence ({persistencePct}%). Bearish accuracy is {bearishWinRate}% vs {bullishWinRate}% on Bullish calls, and sample size remains below statistical significance (n &lt; 30).
                 </div>
               </div>
 
-              {/* Interactive Sessions List */}
               <div className="kpi-modal-section">
                 <div className="modal-section-title font-mono">{"// "}SESSION LOG (CLICK TO INSPECT)</div>
                 <div className="modal-sessions-table-wrapper">
@@ -269,9 +304,9 @@ export default function KpiDetailModal({
                             key={r.date}
                             className="clickable-session-row"
                             onClick={() => onSelectDate && onSelectDate(r.date)}
-                            title="Click to view full intelligence brief for this date"
+                            title="Click to load this session in main view"
                           >
-                            <td className="font-mono font-semibold">{formatDate(r.date)}</td>
+                            <td className="font-mono font-semibold">{formatHeaderDate(r.date)}</td>
                             <td className="font-mono">{r.ihsg_predicted || "Neutral"}</td>
                             <td className="font-mono">
                               {r.isPendingReview ? (
@@ -288,7 +323,7 @@ export default function KpiDetailModal({
                               ) : isHit ? (
                                 <span className="outcome-pill pip-hit">● Hit</span>
                               ) : (
-                                <span className="outcome-pill pip-miss">▲ Miss</span>
+                                <span className="outcome-pill pip-miss">× Miss</span>
                               )}
                             </td>
                             <td>
@@ -304,100 +339,96 @@ export default function KpiDetailModal({
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════════════════════════
-              TAB 2: ACCURACY & MULTI-FACTOR ENGINE
-             ══════════════════════════════════════════════════════════════════════ */}
           {type === "accuracy" && (
             <div className="kpi-modal-content">
-              {/* Primary Score Strip */}
               <div className="kpi-modal-kpi-grid">
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">TRAILING ACCURACY</div>
-                  <div className="modal-metric-val font-mono">{dashboard.avgAccuracy}%</div>
+                  <div className={`modal-metric-val font-mono ${getAccuracyTextClass(dashboard.avgAccuracy)}`}>
+                    {dashboard.avgAccuracy}%
+                  </div>
                   <div className="modal-metric-sub font-mono">Target threshold: ≥60.0%</div>
                 </div>
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">BRIER ERROR SCORE</div>
-                  <div className="modal-metric-val font-mono">
-                    {nexusStats?.calibration?.brier_score != null ? Number(nexusStats.calibration.brier_score).toFixed(2) : "N/A"}
+                  <div className={`modal-metric-val font-mono ${brierRaw != null && Number(brierRaw) <= 0.25 ? "text-matched" : "text-warning"}`}>
+                    {brierDisplay}
                   </div>
-                  <div className="modal-metric-sub font-mono">Probabilistic error (0.25 = random)</div>
+                  <div className="modal-metric-sub font-mono">0.00 = perfect · 0.25 = random</div>
                 </div>
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">SHRINKAGE CONFIDENCE</div>
                   <div className="modal-metric-val font-mono">
-                    {nexusStats?.calibration?.calibrated_confidence_pct != null ? `${nexusStats.calibration.calibrated_confidence_pct}%` : "N/A"}
+                    {calConfRaw != null ? `${calConfRaw}%` : "N/A"}
                   </div>
                   <div className="modal-metric-sub font-mono">Calibrated vs Stated ({avgStatedConf}%)</div>
                 </div>
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">EVALUATION SAMPLE</div>
                   <div className="modal-metric-val font-mono">{dashboard.evaluatedCount} Sessions</div>
-                  <div className="modal-metric-sub font-mono">Continuous closed-loop evaluation</div>
+                  <div className="modal-metric-sub font-mono">Closed-loop 20:00 WIB audit</div>
                 </div>
               </div>
 
-              {/* Multi-Factor Weight Matrix */}
               <div className="kpi-modal-section">
                 <div className="modal-section-title font-mono">{"// "}3-PILLAR DYNAMIC SCORABLE ATTRIBUTION (50 / 30 / 20)</div>
                 <div className="factor-weights-list">
                   <div className="factor-weight-row">
                     <div className="factor-info">
                       <span className="factor-title">1. IHSG Index Direction</span>
-                      <span className="factor-desc">Kesesuaian arah penutupan IHSG terhadap pita toleransi &plusmn;0.20% (Bullish / Bearish / Neutral)</span>
+                      <span className="factor-desc">Close-to-close directional accuracy against a ±0.20% Neutral threshold band.</span>
                     </div>
                     <div className="factor-stats font-mono">
-                      <span className="factor-weight-tag">Bobot 50%</span>
-                      <span className="factor-score text-matched">{dashboard.winRate}% Hit</span>
+                      <span className="factor-weight-tag">Weight 50%</span>
+                      <span className={`factor-score ${hitColorCls}`}>{dashboard.winRate}% Hit</span>
                     </div>
                   </div>
 
                   <div className="factor-weight-row">
                     <div className="factor-info">
                       <span className="factor-title">2. Deterministic Sector Breakdown</span>
-                      <span className="factor-desc">Ketepatan proyeksi sektor terhadap 11 indeks sektoral resmi IDX-IC pada penutupan</span>
+                      <span className="factor-desc">Rule-mapped sector calls scored strictly against 11 official IDX-IC closing indices.</span>
                     </div>
                     <div className="factor-stats font-mono">
-                      <span className="factor-weight-tag">Bobot 30%</span>
-                      <span className="factor-score">{dashboard.sectorHitRate}% Hit</span>
+                      <span className="factor-weight-tag">Weight 30%</span>
+                      <span className={`factor-score ${getAccuracyTextClass(dashboard.sectorHitRate)}`}>{dashboard.sectorHitRate}% Hit</span>
                     </div>
                   </div>
 
                   <div className="factor-weight-row">
                     <div className="factor-info">
                       <span className="factor-title">3. Verified Foreign Flow Alignment</span>
-                      <span className="factor-desc">Deteksi akumulasi (&gt; +Rp1T) vs distribusi (&lt; -Rp1T) pasar reguler berverifikasi tanggal D/M/Y</span>
+                      <span className="factor-desc">D/M/Y date-verified Regular Market accumulation (&gt;+Rp1T) vs distribution (&lt;-Rp1T).</span>
                     </div>
                     <div className="factor-stats font-mono">
-                      <span className="factor-weight-tag">Bobot 20%</span>
-                      <span className="factor-score">{ffEvaluated.length >= 5 && ffMatchRate ? `${ffMatchRate}% Match` : `n=${ffEvaluated.length} (Unscored <5)`}</span>
+                      <span className="factor-weight-tag">Weight 20%</span>
+                      <span className="factor-score text-muted">
+                        {ffEvaluated.length >= 5 && ffMatchRate ? `${ffMatchRate}% Match` : `n=${ffEvaluated.length} (Unscored <5)`}
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Honest Root Cause Diagnosis */}
               <div className="institutional-callout">
-                <span className="callout-icon">i</span>
+                <span className="callout-icon font-mono">i</span>
                 <div className="callout-text text-xs">
-                  <strong>Evaluasi Kuantitatif Terbuka:</strong> Skor komposit saat ini ({dashboard.avgAccuracy}%) menggunakan normalisasi dinamis hanya pada komponen yang terverifikasi (tanpa mengarang data jika Foreign Flow tidak tersedia). Setiap sesi dievaluasi secara deterministik pada pukul 20:00 WIB tanpa intervensi manual.
+                  <strong>Transparent Normalization:</strong> Composite score ({dashboard.avgAccuracy}%) rescales weights dynamically across verifiable components only. Unverified foreign flow or unverified sector closes remain null rather than penalized or fabricated.
                 </div>
               </div>
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════════════════════════
-              TAB 3: SECTOR ENGINE & CAUSAL RULES
-             ══════════════════════════════════════════════════════════════════════ */}
           {type === "sector" && (
             <div className="kpi-modal-content">
-              {/* Primary Stats */}
               <div className="kpi-modal-kpi-grid">
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">AGGREGATE SECTOR ACCURACY</div>
-                  <div className="modal-metric-val font-mono">{dashboard.sectorHitRate}%</div>
+                  <div className={`modal-metric-val font-mono ${getAccuracyTextClass(dashboard.sectorHitRate)}`}>
+                    {dashboard.sectorHitRate}%
+                  </div>
                   <div className="modal-metric-sub font-mono">
-                    {dashboard.totalSectorHits} Hits dari {dashboard.totalSectorChecks} Calls
+                    {dashboard.totalSectorHits} hits across {dashboard.totalSectorChecks} verifiable calls
                   </div>
                 </div>
                 <div className="kpi-modal-card">
@@ -405,16 +436,15 @@ export default function KpiDetailModal({
                   <div className="modal-metric-val font-mono" style={{ fontSize: "16px" }}>
                     Deterministic
                   </div>
-                  <div className="modal-metric-sub font-mono">Rule-based, zero LLM hallucination</div>
+                  <div className="modal-metric-sub font-mono">Hardcoded commodity rules</div>
                 </div>
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">TRACKED SECTORS</div>
-                  <div className="modal-metric-val font-mono">11 IDX Sectors</div>
-                  <div className="modal-metric-sub font-mono">Energy, Basic, Bank, Tech, Consumer</div>
+                  <div className="modal-metric-val font-mono">11 IDX-IC Sectors</div>
+                  <div className="modal-metric-sub font-mono">Mapped into 7 analytical groups</div>
                 </div>
               </div>
 
-              {/* Sector Performance Table */}
               <div className="kpi-modal-section">
                 <div className="modal-section-title font-mono">{"// "}SECTOR PERFORMANCE MATRIX</div>
                 <div className="modal-sessions-table-wrapper">
@@ -422,7 +452,7 @@ export default function KpiDetailModal({
                     <thead>
                       <tr>
                         <th>Sector Category</th>
-                        <th>Commodity / Macro Proxy</th>
+                        <th>Macro / Commodity Proxy</th>
                         <th>Logged Calls</th>
                         <th>Verified Hits</th>
                         <th>Realized Win Rate</th>
@@ -436,16 +466,16 @@ export default function KpiDetailModal({
                             <td className="font-semibold">{sectorName}</td>
                             <td className="font-mono text-xs text-muted">{stat.proxies}</td>
                             <td className="font-mono">{stat.calls > 0 ? stat.calls : "—"}</td>
-                            <td className="font-mono">{stat.hits > 0 ? stat.hits : "—"}</td>
+                            <td className="font-mono">{stat.calls > 0 ? stat.hits : "—"}</td>
                             <td>
                               {stat.calls > 0 ? (
                                 <div className="table-acc-bar">
-                                  <span className="font-mono text-xs font-semibold">{winPct}%</span>
+                                  <span className={`font-mono text-xs font-semibold ${getAccuracyTextClass(winPct)}`}>{winPct}%</span>
                                   <div className="acc-track">
                                     <div
-                                      className={`acc-fill ${winPct >= 40 ? "fill-green" : "fill-neutral"}`}
-                                      style={{ width: `${winPct}%` }}
-                                    ></div>
+                                      className="acc-fill"
+                                      style={{ width: `${winPct}%`, backgroundColor: getAccuracyBarColor(winPct) }}
+                                    />
                                   </div>
                                 </div>
                               ) : (
@@ -460,32 +490,31 @@ export default function KpiDetailModal({
                 </div>
               </div>
 
-              {/* Deterministic Hardcoded Causal Rules */}
               <div className="kpi-modal-section">
-                <div className="modal-section-title font-mono">{"// "}HARDCODED CAUSAL MAPPING RULES</div>
+                <div className="modal-section-title font-mono">{"// "}DETERMINISTIC COMMODITY TRANSMISSION RULES</div>
                 <div className="causal-rules-grid">
                   <div className="causal-rule-card">
-                    <span className="causal-rule-head font-mono">COAL (ICE NEWCASTLE) → IDXENERGY</span>
+                    <span className="causal-rule-head font-mono">COAL → IDXENERGY</span>
                     <p className="causal-rule-desc">
-                      Harga batubara naik &gt; 1.0% secara deterministik memicu bias Bullish pada saham tambang produsen (ADRO, PTBA, BUMI, BYAN).
+                      Newcastle thermal coal strength (&gt; +1.0%) maps deterministically to Coal Miners bias (ADRO, PTBA, ITMG, BUMI).
                     </p>
                   </div>
                   <div className="causal-rule-card">
-                    <span className="causal-rule-head font-mono">BRENT / WTI CRUDE OIL → IDXENERGY</span>
+                    <span className="causal-rule-head font-mono">BRENT / WTI → IDXENERGY</span>
                     <p className="causal-rule-desc">
-                      Lonjakan harga minyak mentah diterjemahkan menjadi sentimen defensif produsen migas (MEDC, ENRG, ELSA).
+                      Crude oil rallies map positively to upstream producers (MEDC, ENRG, ELSA) while flagging macro fuel subsidy pressure.
                     </p>
                   </div>
                   <div className="causal-rule-card">
-                    <span className="causal-rule-head font-mono">LME CASH NICKEL → IDXBASIC</span>
+                    <span className="causal-rule-head font-mono">LME NICKEL / COPPER → IDXBASIC</span>
                     <p className="causal-rule-desc">
-                      Pergerakan harga nikel dan tembaga global langsung ditransmisikan ke sektor barang baku (INCO, ANTM, NCKL).
+                      Base metal settlement moves transmit directly to Indonesian metals and smelters (INCO, ANTM, NCKL, MDKA).
                     </p>
                   </div>
                   <div className="causal-rule-card">
-                    <span className="causal-rule-head font-mono">FCPO MALAYSIA → IDXNONCYC</span>
+                    <span className="causal-rule-head font-mono">CPO → IDXNONCYC &amp; AGRI</span>
                     <p className="causal-rule-desc">
-                      Kenaikan harga CPO global diterjemahkan Bullish untuk perkebunan sawit (AALI, LSIP, TAPG) dan Bearish bagi konsumen CPO (ICBP, INDF).
+                      Palm oil gains support plantation growers (AALI, LSIP, TAPG) while compressing downstream consumer margins (ICBP, INDF).
                     </p>
                   </div>
                 </div>
@@ -493,62 +522,72 @@ export default function KpiDetailModal({
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════════════════════════
-              TAB 4: HEURISTIC MEMORY & DYNAMIC RULES
-             ══════════════════════════════════════════════════════════════════════ */}
           {type === "memory" && (
             <div className="kpi-modal-content">
-              {/* Primary Stats */}
               <div className="kpi-modal-kpi-grid">
                 <div className="kpi-modal-card">
-                  <div className="modal-metric-label font-mono">VALIDATED RULES STORED</div>
+                  <div className="modal-metric-label font-mono">VALIDATED CORPUS</div>
                   <div className="modal-metric-val font-mono">{dashboard.totalLessons} Rules</div>
-                  <div className="modal-metric-sub font-mono">Passed 5-stage quality gate</div>
+                  <div className="modal-metric-sub font-mono">{activeHeuristics.length} Active · Passed 5-stage gate</div>
                 </div>
                 <div className="kpi-modal-card">
                   <div className="modal-metric-label font-mono">QUARANTINED LESSONS</div>
                   <div className="modal-metric-val font-mono text-warning" style={{ fontSize: "18px" }}>
-                    {quarantinedCount} Rejected
+                    {quarantinedCount} Blocked
                   </div>
-                  <div className="modal-metric-sub font-mono">Blocked sign/numeric/boilerplate errors</div>
+                  <div className="modal-metric-sub font-mono">Rejected for sign, numeric, or generic errors</div>
                 </div>
                 <div className="kpi-modal-card">
-                  <div className="modal-metric-label font-mono">EXECUTION INJECTION</div>
+                  <div className="modal-metric-label font-mono">PROMPT INJECTION CAP</div>
                   <div className="modal-metric-val font-mono text-matched" style={{ fontSize: "15px" }}>
-                    06:55 WIB Daily
+                    Top 5 Ranked Daily
                   </div>
-                  <div className="modal-metric-sub font-mono">agents/market_agent.py prompt</div>
+                  <div className="modal-metric-sub font-mono">Selected at 06:55 WIB by decay × regime</div>
                 </div>
               </div>
 
-              {/* Dynamic Heuristic Rules List */}
               <div className="kpi-modal-section">
-                <div className="modal-section-title font-mono">{"// "}SAMPLE VALIDATED CAUSAL RULES (ARTIFACT VAULT)</div>
+                <div className="modal-section-title font-mono">
+                  {"// "}TOP ACTIVE HEURISTIC RULES ({activeHeuristics.length > 0 ? "ACTIVE POOL" : "VALIDATED VAULT"})
+                </div>
                 <div className="memory-rules-feed">
-                  {dynamicRules.length > 0 ? (
-                    dynamicRules.map((ruleText, idx) => (
-                      <div className="memory-rule-card" key={idx}>
-                        <div className="memory-rule-top">
-                          <span className="rule-badge font-mono">RULE #{idx + 1}</span>
-                          <span className="rule-status font-mono">Active Injected</span>
+                  {sampleRules.length > 0 ? (
+                    sampleRules.map((item, idx) => {
+                      const status = String(item.status || "HYPOTHESIS").toUpperCase();
+                      const rateText =
+                        item.observed > 0 && item.validation_rate != null
+                          ? `${status} · ${Math.round(Number(item.validation_rate))}% (${item.validated}/${item.observed})`
+                          : status;
+                      return (
+                        <div className="memory-rule-card" key={item.id || idx}>
+                          <div className="memory-rule-top">
+                            <span className="rule-badge font-mono">RULE #{idx + 1}</span>
+                            <span
+                              className="rule-status font-mono"
+                              style={{
+                                color: status === "ACTIVE" ? "var(--matched-text)" : "var(--warning-text)",
+                              }}
+                            >
+                              {rateText}
+                            </span>
+                          </div>
+                          <p className="rule-body-text">{String(item.rule || "").replace(/\[|\]/g, "")}</p>
                         </div>
-                        <p className="rule-body-text">{String(ruleText || "").replace(/\[|\]/g, "")}</p>
-                      </div>
-                    ))
+                      );
+                    })
                   ) : (
                     <div className="text-secondary font-mono text-xs" style={{ padding: "16px", textAlign: "center" }}>
-                      Synchronizing with Obsidian Local REST API...
+                      No validated rules recorded in artifact vault yet.
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* Direct Link to Lessons Database */}
               <div className="memory-modal-action-box">
                 <div>
-                  <div className="font-semibold text-sm">Full Lessons &amp; Root Cause Analysis Archive</div>
+                  <div className="font-semibold text-sm">Full Lessons &amp; Hygiene Audit Database</div>
                   <div className="text-secondary text-xs" style={{ marginTop: "2px" }}>
-                    Pelajari seluruh database aturan diagnostik, blind-spot matrix, dan riwayat revisi parameter.
+                    Explore all {dashboard.totalLessons} validated rules, clustered RCA blind spots, and {quarantinedCount} quarantined entries.
                   </div>
                 </div>
                 <button

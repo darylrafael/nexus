@@ -14,8 +14,8 @@ export default function MethodologyView({ onClose, historyRescoredAt, nexusStats
 
   return (
     <div className="methodology-container" style={{ padding: "16px 20px 40px", color: "var(--text-primary)" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, borderBottom: "1px solid var(--border-subtle)", paddingBottom: 12 }}>
-        <div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap", marginBottom: 20, borderBottom: "1px solid var(--border-subtle)", paddingBottom: 12 }}>
+        <div style={{ flex: "1 1 220px", minWidth: 0 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, margin: 0, letterSpacing: "-0.01em" }}>System Methodology &amp; Audit Guide</h2>
           <span style={{ fontSize: 12, color: "var(--text-tertiary)" }}>Plain-language &amp; quantitative documentation for beginners, researchers, and institutional reviewers</span>
         </div>
@@ -129,7 +129,7 @@ export default function MethodologyView({ onClose, historyRescoredAt, nexusStats
             <strong>Sample Size:</strong> With <code>n = {n} &lt; 30</code> evaluated sessions, statistical power is not yet sufficient to conclude permanent directional alpha over naive baselines.
           </p>
           <p style={{ margin: "0 0 6px 0" }}>
-            <strong>Pre-Open Lock Provenance:</strong> Backfilled sessions from 2026-09-22 to 2026-10-19 were hashed retroactively during audit and are explicitly marked <code>lock_status = &quot;retroactive&quot;</code>. Live automated runs executed at 06:55 WIB prior to the 09:00 WIB IDX opening bell carry verified cryptographic pre-open locks (<code>lock_status = &quot;locked_pre_open&quot;</code>).
+            <strong>Pre-Open Lock Provenance:</strong> Backfilled historical sessions archived before pre-open ledger activation carry explicit <code>lock_status = &quot;retroactive&quot;</code> flags rather than claiming pre-market lock proof. Live automated runs executed prior to the 09:00 WIB IDX opening bell carry verified pre-open SHA-256 locks (<code>lock_status = &quot;locked_pre_open&quot;</code>).
           </p>
           <p style={{ margin: "0 0 6px 0" }}>
             <strong>Synthetic Index Payoff:</strong> Basis points (bps, where <code>100 bps = 1.00%</code>) capture is a theoretical index tracking calculation before brokerage commissions, borrowing costs, and execution slippage. Indonesian retail investors cannot directly short the IHSG cash index.
@@ -143,7 +143,7 @@ export default function MethodologyView({ onClose, historyRescoredAt, nexusStats
       <section style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, color: "var(--text-tertiary)" }}>
           <span>Authoritative historical corpus rescored through: <strong>{rescoredDate}</strong></span>
-          <span>Version: Nexus v2.5 Closed-Loop Architecture</span>
+          <span>Scoring Engine v2.2.0 · Dashboard v2.5</span>
         </div>
       </section>
     </div>

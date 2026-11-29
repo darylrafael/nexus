@@ -118,9 +118,9 @@ const AGENT_CATALOG = [
     name: 'market_agent',
     role: 'Pre-Market Synthesis',
     layer: '06:55 WIB Orchestrator',
-    model: 'OpenRouter (gpt-oss-120b)',
-    latency: '~115s',
-    status: 'HEALTHY',
+    model: 'Gemini / OpenRouter',
+    defaultLatency: 'Pipeline Step',
+    defaultStatus: 'STANDBY',
     desc: 'Synthesizes macro, commodities, and past heuristics into the pre-market forecast.'
   },
   {
@@ -128,17 +128,17 @@ const AGENT_CATALOG = [
     role: 'Commodity Tapes',
     layer: 'Market Data Feed',
     model: 'yfinance + Web Fallback',
-    latency: '~1.2s',
-    status: 'ACTIVE',
-    desc: 'Fetches Brent, Coal, CPO, Gold, Nickel, Tin, Copper, and USD/IDR.'
+    defaultLatency: 'Sub-module',
+    defaultStatus: 'ACTIVE',
+    desc: 'Fetches Brent, WTI, Coal, CPO, Gold, Nickel, and USD/IDR with strict target-date checks.'
   },
   {
     name: 'web_agent',
     role: 'Macro & IDX News',
     layer: 'Search Discovery',
     model: 'Tavily Search API',
-    latency: '~2.4s',
-    status: 'ACTIVE',
+    defaultLatency: 'Sub-module',
+    defaultStatus: 'ACTIVE',
     desc: 'Crawls BI policy, global macro catalysts, and IDX sector closing reports.'
   },
   {
@@ -146,8 +146,8 @@ const AGENT_CATALOG = [
     role: 'Sector Transmission',
     layer: 'Deterministic Logic',
     model: 'Rule-Based Engine',
-    latency: '<1ms',
-    status: 'ACTIVE',
+    defaultLatency: 'Sub-module',
+    defaultStatus: 'ACTIVE',
     desc: 'Maps commodity moves to IDX-IC sectors without LLM hallucination.'
   },
   {
@@ -155,17 +155,17 @@ const AGENT_CATALOG = [
     role: 'Sanity & Ticker Gate',
     layer: 'Post-LLM Verification',
     model: 'Deterministic Regex',
-    latency: '~5ms',
-    status: 'ACTIVE',
-    desc: 'Enforces directional consistency and validates IDX stock tickers.'
+    defaultLatency: 'Sub-module',
+    defaultStatus: 'ACTIVE',
+    desc: 'Enforces directional consistency, source grounding, and IDX stock tickers.'
   },
   {
     name: 'evening_reviewer',
     role: 'Post-Market Audit & RCA',
     layer: '20:00 WIB Evaluation',
-    model: 'OpenRouter + Hygiene Gate',
-    latency: '~85s',
-    status: 'STANDBY',
+    model: 'LLM + Hygiene Gate',
+    defaultLatency: 'Pipeline Step',
+    defaultStatus: 'STANDBY',
     desc: 'Grades calls against IDX closes, diagnoses variance, and filters lessons.'
   }
 ];
@@ -200,6 +200,21 @@ export default function ExecutionTelemetryView({ theme, toggleTheme }) {
 
   const stats = data?.stats || {};
   const sessions = useMemo(() => data?.sessions || [], [data?.sessions]);
+  const agentDirectory = useMemo(() => {
+    const breakdownMap = new Map((data?.agentBreakdown || []).map((row) => [row.agent, row]));
+    return AGENT_CATALOG.map((ag) => {
+      const live = breakdownMap.get(ag.name);
+      if (!live) {
+        return { ...ag, latency: ag.defaultLatency, status: ag.defaultStatus };
+      }
+      const okPct = Number(live.success_rate_pct ?? 100);
+      return {
+        ...ag,
+        latency: `${formatDuration(live.avg_duration_ms)} (${live.total_calls}x)`,
+        status: okPct >= 90 ? 'HEALTHY' : 'DEGRADED',
+      };
+    });
+  }, [data?.agentBreakdown]);
   const isAvailable = data?.isAvailable ?? true;
 
   const filteredSessions = useMemo(() => {
@@ -310,7 +325,7 @@ export default function ExecutionTelemetryView({ theme, toggleTheme }) {
             <div className="kpi-value font-mono">{stats.totalRuns}</div>
           </div>
           <div className="kpi-context">
-            <span>{stats.runsToday} executed today</span>
+            <span>{stats.runsToday ?? 0} executed today (WIB)</span>
           </div>
         </div>
 
@@ -356,7 +371,7 @@ export default function ExecutionTelemetryView({ theme, toggleTheme }) {
             </div>
             <div className="eval-pane-body" style={{ padding: 0 }}>
               <div className="mobile-cards-list">
-                {AGENT_CATALOG.map((ag) => (
+                {agentDirectory.map((ag) => (
                   <div key={ag.name} className="mobile-agent-card">
                     <div className="mobile-card-top">
                       <span className="font-mono font-bold text-xs text-primary">{ag.name}</span>
@@ -386,7 +401,7 @@ export default function ExecutionTelemetryView({ theme, toggleTheme }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {AGENT_CATALOG.map((ag) => (
+                    {agentDirectory.map((ag) => (
                       <tr key={ag.name} className="table-row">
                         <td>
                           <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -449,12 +464,12 @@ export default function ExecutionTelemetryView({ theme, toggleTheme }) {
                 <div className="rca-memory-terminal-block">
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed var(--border-subtle)', paddingBottom: '4px' }}>
-                      <span className="font-mono text-tertiary">PRIMARY LLM:</span>
-                      <span className="font-mono font-bold text-primary">OpenRouter (gpt-oss-120b)</span>
+                      <span className="font-mono text-tertiary">TIER 1 / TIER 2:</span>
+                      <span className="font-mono font-bold text-primary">Gemini Direct → OpenRouter</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed var(--border-subtle)', paddingBottom: '4px' }}>
-                      <span className="font-mono text-tertiary">FAILOVER:</span>
-                      <span className="font-mono font-bold text-matched">Gemini Fallback</span>
+                      <span className="font-mono text-tertiary">FAILOVER CHAIN:</span>
+                      <span className="font-mono font-bold text-matched">DeepInfra → OpenRouter Pool</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed var(--border-subtle)', paddingBottom: '4px' }}>
                       <span className="font-mono text-tertiary">MEMORY STORE:</span>

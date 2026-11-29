@@ -178,7 +178,7 @@ export async function GET(request) {
 
     // 3. Cluster Recurring Blind Spots into clean thematic categories
     const blindSpots = clusterBlindSpots(missedFactorCounts);
-    const rawBlindSpotsCount = Object.keys(missedFactorCounts).length;
+    const rawBlindSpotsCount = Object.values(missedFactorCounts).reduce((acc, v) => acc + (Number(v) || 1), 0);
 
     // 4. Trace Provenance & Use nexus_stats.json heuristics as Single Source of Truth
     const classifyRuleCategory = (ruleText) => {
@@ -226,14 +226,21 @@ export async function GET(request) {
         lastObserved = matchingReviews[0].date;
       }
 
-      if (originDate) {
-        const origRev = dailyReviews.find(r => r.date === originDate);
-        evidence.push({
-          date: originDate,
-          outcome: 'FORMULATED',
-          ihsg_actual: origRev?.ihsg_actual || 'Formulated',
-          ihsg_actual_pct: origRev?.ihsg_actual_pct || 0.0,
-          summary: origRev?.summary || 'Causal heuristic rule formulated from post-market root cause analysis.'
+      if (matchingReviews.length > 0) {
+        matchingReviews.forEach((rev, rIdx) => {
+          const isFormulationSession = rIdx === matchingReviews.length - 1;
+          const outcomeTag = rev.ihsg_correct === true
+            ? 'VALIDATED'
+            : (rev.ihsg_correct === false ? 'CONTRADICTED' : 'FORMULATED');
+          evidence.push({
+            date: rev.date,
+            outcome: outcomeTag,
+            ihsg_actual: rev.ihsg_actual || 'Session Logged',
+            ihsg_actual_pct: rev.ihsg_actual_pct ?? 0.0,
+            summary: isFormulationSession
+              ? `${rev.summary || 'Causal rule extracted from RCA.'} (Rule formulated)`
+              : (rev.summary || 'Rule re-observed in post-market audit.')
+          });
         });
       }
 
