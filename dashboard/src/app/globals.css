@@ -5335,6 +5335,13 @@ html, body, .sidebar, .main-viewport, .kpi-card, .eval-section, .eval-header,
   }
 }
 
+[data-theme-switching="true"],
+[data-theme-switching="true"] *,
+[data-theme-switching="true"] *::before,
+[data-theme-switching="true"] *::after {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

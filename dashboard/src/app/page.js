@@ -822,6 +822,23 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
   );
 }
 
+/**
+ * Apply light/dark theme attribute atomically in one layout/paint frame so
+ * buttons and status pills do not crossfade asynchronously over already-flipped cards.
+ */
+function applyThemeAtomically(nextTheme) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.setAttribute("data-theme-switching", "true");
+  root.setAttribute("data-theme", nextTheme);
+  window.getComputedStyle(root).getPropertyValue("color");
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      root.removeAttribute("data-theme-switching");
+    });
+  });
+}
+
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -920,7 +937,9 @@ export default function Dashboard() {
   useEffect(() => {
     const savedTheme = localStorage.getItem("nexus-theme") || "dark";
     setTheme(savedTheme);
-    document.documentElement.setAttribute("data-theme", savedTheme);
+    if (document.documentElement.getAttribute("data-theme") !== savedTheme) {
+      applyThemeAtomically(savedTheme);
+    }
 
     fetch("/api/stats")
       .then((res) => res.json())
@@ -960,7 +979,7 @@ export default function Dashboard() {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     localStorage.setItem("nexus-theme", nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
+    applyThemeAtomically(nextTheme);
   };
 
   const filteredReviews = useMemo(() => {
