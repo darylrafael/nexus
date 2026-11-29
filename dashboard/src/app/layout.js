@@ -2,9 +2,9 @@ import localFont from 'next/font/local';
 import './globals.css';
 
 const sansFont = localFont({
-  src: './fonts/nexus-sans-latin.woff2',
+  src: './fonts/plus-jakarta-sans-latin.woff2',
   variable: '--font-nexus-sans',
-  weight: '100 900',
+  weight: '200 800',
   display: 'swap',
 });
 

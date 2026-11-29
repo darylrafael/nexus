@@ -4,11 +4,11 @@ import SideSheet from '../common/SideSheet';
 import EvidenceDrawer from '../memory-heuristics/EvidenceDrawer';
 
 const DOMAIN_STYLES = {
-  'Monetary Policy': { color: 'var(--accent-cyan)', bg: 'rgba(8, 145, 178, 0.1)', border: 'rgba(8, 145, 178, 0.28)' },
+  'Monetary Policy': { color: 'var(--accent-brand)', bg: 'var(--accent-soft)', border: 'var(--accent-border)' },
   'Foreign Exchange': { color: 'var(--warning-text)', bg: 'var(--warning-bg)', border: 'var(--warning-border)' },
   'Commodities': { color: 'var(--matched-text)', bg: 'var(--matched-bg)', border: 'var(--matched-border)' },
-  'Liquidity & Flows': { color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.1)', border: 'rgba(167, 139, 250, 0.28)' },
-  'Sector Causality': { color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.1)', border: 'rgba(56, 189, 248, 0.28)' },
+  'Liquidity & Flows': { color: '#b08968', bg: 'rgba(176, 137, 104, 0.12)', border: 'rgba(176, 137, 104, 0.28)' },
+  'Sector Causality': { color: 'var(--accent-blue)', bg: 'rgba(122, 155, 184, 0.12)', border: 'rgba(122, 155, 184, 0.28)' },
   'Macro & Geopolitics': { color: 'var(--missed-text)', bg: 'var(--missed-bg)', border: 'var(--missed-border)' },
 };
 
@@ -59,7 +59,7 @@ function formatQuarantineReason(reason = '') {
   return { tag: 'HYGIENE GATE', detail: reason };
 }
 
-export default function LessonsDatabaseView({ theme, toggleTheme }) {
+export default function LessonsDatabaseView({ theme, toggleTheme, embedded = false }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -180,30 +180,32 @@ export default function LessonsDatabaseView({ theme, toggleTheme }) {
             <span className="live-dot" />
             <span>5-Stage Gate Active</span>
           </div>
-          <button
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-            aria-label="Toggle theme"
-          >
-            {theme === 'dark' ? (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="5" />
-                <line x1="12" y1="1" x2="12" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="23" />
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                <line x1="1" y1="12" x2="3" y2="12" />
-                <line x1="21" y1="12" x2="23" y2="12" />
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
-            ) : (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
-          </button>
+          {!embedded && (
+            <button
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+              ) : (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+            </button>
+          )}
         </div>
       </header>
 

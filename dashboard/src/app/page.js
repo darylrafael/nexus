@@ -11,6 +11,9 @@ import PayoffTrajectoryChart from "../components/market-intelligence/PayoffTraje
 import BenchmarkComparisonBars from "../components/market-intelligence/BenchmarkComparisonBars";
 import ConfidenceCalibrationVisual from "../components/market-intelligence/ConfidenceCalibrationVisual";
 import KpiDetailModal from "../components/market-intelligence/KpiDetailModal";
+import SessionScrubber from "../components/stage/SessionScrubber";
+import ConfrontationHero from "../components/stage/ConfrontationHero";
+import CommandPalette from "../components/stage/CommandPalette";
 
 const formatPct = (value) => {
   const num = Number(value);
@@ -42,7 +45,7 @@ const formatHeaderDate = (dateStr) => {
   try {
     const [year, month, day] = dateStr.split("-");
     if (!year || !month || !day) return dateStr;
-    const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const mIdx = parseInt(month, 10) - 1;
     return `${day} ${months[mIdx] || month} ${year}`;
   } catch (e) {
@@ -78,38 +81,38 @@ const getIdxMarketStatus = () => {
     const totalMin = hour * 60 + min;
 
     if (day === 0 || day === 6) {
-      return { isOpen: false, status: "closed", label: "IDX: CLOSED (WEEKEND)" };
+      return { isOpen: false, status: "closed", label: "IDX Closed (Weekend)" };
     }
 
     if (day >= 1 && day <= 4) {
       if (totalMin >= 540 && totalMin < 720) {
-        return { isOpen: true, status: "open", label: "IDX: OPEN (SESI 1)" };
+        return { isOpen: true, status: "open", label: "IDX Open · Session 1" };
       }
       if (totalMin >= 720 && totalMin < 810) {
-        return { isOpen: false, status: "recess", label: "IDX: BREAK" };
+        return { isOpen: false, status: "recess", label: "IDX Midday Break" };
       }
       if (totalMin >= 810 && totalMin < 960) {
-        return { isOpen: true, status: "open", label: "IDX: OPEN (SESI 2)" };
+        return { isOpen: true, status: "open", label: "IDX Open · Session 2" };
       }
-      return { isOpen: false, status: "closed", label: "IDX: CLOSED" };
+      return { isOpen: false, status: "closed", label: "IDX Closed" };
     }
 
     if (day === 5) {
       if (totalMin >= 540 && totalMin < 690) {
-        return { isOpen: true, status: "open", label: "IDX: OPEN (SESI 1)" };
+        return { isOpen: true, status: "open", label: "IDX Open · Session 1" };
       }
       if (totalMin >= 690 && totalMin < 840) {
-        return { isOpen: false, status: "recess", label: "IDX: BREAK" };
+        return { isOpen: false, status: "recess", label: "IDX Midday Break" };
       }
       if (totalMin >= 840 && totalMin < 960) {
-        return { isOpen: true, status: "open", label: "IDX: OPEN (SESI 2)" };
+        return { isOpen: true, status: "open", label: "IDX Open · Session 2" };
       }
-      return { isOpen: false, status: "closed", label: "IDX: CLOSED" };
+      return { isOpen: false, status: "closed", label: "IDX Closed" };
     }
 
-    return { isOpen: false, status: "closed", label: "IDX: CLOSED" };
+    return { isOpen: false, status: "closed", label: "IDX Closed" };
   } catch (e) {
-    return { isOpen: false, status: "closed", label: "IDX: CLOSED" };
+    return { isOpen: false, status: "closed", label: "IDX Closed" };
   }
 };
 
@@ -177,7 +180,10 @@ function RenderWithSources({ text, sources = {} }) {
           className="source-citation-pill"
           title={title ? `${title}\n${url}` : url}
         >
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
           <span>{displayLabel}</span>
           <span className="source-citation-arrow">↗</span>
         </a>
@@ -215,7 +221,7 @@ function RenderInlineRichText({ text, sources = {} }) {
 
 function RenderBriefMarkdown({ markdown = "", sources = {} }) {
   if (!markdown || typeof markdown !== "string") {
-    return <p className="text-muted font-mono text-xs">Briefing document not available for this session.</p>;
+    return <p className="text-muted text-xs">Briefing document not available for this session.</p>;
   }
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const blocks = [];
@@ -282,154 +288,56 @@ function RenderBriefMarkdown({ markdown = "", sources = {} }) {
   return <div className="brief-md-body">{blocks}</div>;
 }
 
-function PerformanceSparkline({ reviews = [] }) {
-  const evaluated = [...(reviews || [])].filter(
-    (r) => !r.isPendingReview && r.accuracy_score !== null && r.accuracy_score !== undefined && Number.isFinite(Number(r.accuracy_score))
-  );
-  if (evaluated.length === 0) return null;
-  const chronPoints = evaluated.reverse().map((r, i) => ({
-    date: r.date,
-    acc: Number(r.accuracy_score),
-    hit: r.ihsg_correct,
-    idx: i,
-  }));
-
-  const w = 136;
-  const h = 32;
-  const padX = 6;
-  const padY = 5;
-  const minVal = 10;
-  const maxVal = 100;
-
-  const getX = (i) => padX + (i / Math.max(1, chronPoints.length - 1)) * (w - 2 * padX);
-  const getY = (val) => h - padY - ((Math.max(minVal, Math.min(maxVal, val)) - minVal) / (maxVal - minVal)) * (h - 2 * padY);
-
-  const pointsD = chronPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${getX(i).toFixed(1)} ${getY(p.acc).toFixed(1)}`).join(" ");
-  const areaD = `${pointsD} L ${getX(chronPoints.length - 1).toFixed(1)} ${h} L ${getX(0).toFixed(1)} ${h} Z`;
-  const targetY = getY(60);
-
-  return (
-    <div className="sparkline-wrapper" title="Composite Accuracy Trajectory (Dashed: 60% Benchmark Target)">
-      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="sparkline-svg">
-        <defs>
-          <linearGradient id="kpiSparkGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--accent-cyan)" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="var(--accent-cyan)" stopOpacity="0.0" />
-          </linearGradient>
-        </defs>
-        <line
-          x1={padX}
-          y1={targetY}
-          x2={w - padX}
-          y2={targetY}
-          stroke="var(--border-strong)"
-          strokeDasharray="2,2"
-          strokeWidth="1"
-          opacity="0.65"
-        />
-        <path d={areaD} fill="url(#kpiSparkGrad)" />
-        <path
-          d={pointsD}
-          fill="none"
-          stroke="var(--accent-cyan)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {chronPoints.map((p, i) => (
-          <circle
-            key={i}
-            cx={getX(i)}
-            cy={getY(p.acc)}
-            r={2.5}
-            fill={p.hit === true ? "var(--matched-text)" : p.hit === false ? "var(--missed-text)" : "var(--text-tertiary)"}
-            stroke="var(--surface)"
-            strokeWidth="1"
-          />
-        ))}
-      </svg>
-    </div>
-  );
-}
-
-function StatusBadge({ correct, isPending, size = "md" }) {
-  if (isPending || correct === null || correct === undefined) {
-    return (
-      <span className={`status-pill status-pending ${size === "sm" ? "status-sm" : ""}`}>
-        <span className="status-indicator-dot" />
-        <span className="status-text">IN PROGRESS</span>
-      </span>
-    );
-  }
-  return (
-    <span className={`status-pill ${correct ? "status-matched" : "status-missed"} ${size === "sm" ? "status-sm" : ""}`}>
-      <span className="status-indicator-dot" />
-      <span className="status-text">{correct ? "MATCHED" : "MISSED"}</span>
-    </span>
-  );
-}
-
-function DirectionBadge({ direction }) {
-  const dir = (direction || "").toLowerCase();
-  let badgeClass = "dir-neutral";
-  let arrow = "—";
-  if (dir.includes("pending")) {
-    badgeClass = "dir-pending";
-    arrow = "•";
-  } else if (dir.includes("bullish") || dir.includes("up")) {
-    badgeClass = "dir-bullish";
-    arrow = "▲";
-  } else if (dir.includes("bearish") || dir.includes("down")) {
-    badgeClass = "dir-bearish";
-    arrow = "▼";
-  }
-  return (
-    <span className={`dir-badge ${badgeClass}`}>
-      <span className="dir-glyph">{arrow}</span>
-      <span>{direction ? direction.toUpperCase() : "NEUTRAL"}</span>
-    </span>
-  );
-}
-
 function SectorAttribution({ review }) {
   const sectors = review?.sector_accuracy || {};
   const entries = Object.entries(sectors);
 
-  if (entries.length === 0) return null;
+  if (entries.length === 0) {
+    return (
+      <div className="thesis-block">
+        <div className="thesis-label is-audit">Sector attribution</div>
+        <p className="thesis-prose">No verifiable closing sector attribution stored for this session.</p>
+      </div>
+    );
+  }
 
   const isPending = Boolean(review?.isPendingReview);
-  const verifiableEntries = entries.filter(([_, val]) => isPending || val === true || val === false);
-  const unverifiedNames = entries.filter(([_, val]) => !isPending && val === null).map(([sec]) => sec);
-  const matchCount = verifiableEntries.filter(([_, val]) => val === true).length;
+  const verifiableEntries = entries.filter(([, val]) => isPending || val === true || val === false);
+  const unverifiedNames = entries.filter(([, val]) => !isPending && val === null).map(([sec]) => sec);
+  const matchCount = verifiableEntries.filter(([, val]) => val === true).length;
 
   return (
-    <div className="eval-pane-section">
-      <div className="eval-pane-section-header">
-        <span className="eval-section-heading">Sector Attribution</span>
-        <span className="eval-section-tag font-mono">
+    <div className="thesis-block">
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
+        <span className="thesis-label is-audit">Sector attribution</span>
+        <span className="tnum text-xs text-tertiary">
           {isPending
-            ? "Predicted Bias"
-            : (verifiableEntries.length > 0 ? `${matchCount}/${verifiableEntries.length} Scorable Matched` : "No Verifiable Closing %")}
+            ? `${entries.length} sectors predicted`
+            : verifiableEntries.length > 0
+              ? `${matchCount} / ${verifiableEntries.length} scorable matched`
+              : "No verifiable closing %"}
         </span>
       </div>
 
       {verifiableEntries.length > 0 && (
         <div className="sector-matrix-grid">
           {verifiableEntries.map(([sector, statusOrHit]) => {
-            let label = "✗ Miss";
-            let badgeCls = "badge-missed";
+            let label = "Missed";
+            let color = "var(--missed-text)";
             if (isPending) {
-              badgeCls = statusOrHit === "BULLISH" ? "badge-matched" : (statusOrHit === "BEARISH" ? "badge-missed" : "badge-neutral");
-              label = String(statusOrHit);
+              const sStr = String(statusOrHit);
+              label = sStr.charAt(0).toUpperCase() + sStr.slice(1).toLowerCase();
+              color = sStr === "BULLISH" ? "var(--matched-text)" : sStr === "BEARISH" ? "var(--missed-text)" : "var(--text-secondary)";
             } else if (statusOrHit === true) {
-              badgeCls = "badge-matched";
-              label = "✓ Match";
+              label = "Matched";
+              color = "var(--matched-text)";
             }
             return (
               <div className="sector-grid-cell" key={sector}>
                 <span className="sector-cell-name" title={sector}>{sector}</span>
-                <span className={`sector-cell-badge font-mono ${badgeCls}`}>
-                  {label}
+                <span className="ledger-status-inline" style={{ color, fontSize: "11.5px" }}>
+                  <span className="ledger-status-dot" aria-hidden="true" />
+                  <span>{label}</span>
                 </span>
               </div>
             );
@@ -438,8 +346,8 @@ function SectorAttribution({ review }) {
       )}
 
       {unverifiedNames.length > 0 && (
-        <div style={{ marginTop: verifiableEntries.length > 0 ? "6px" : "0", fontSize: "11px", color: "var(--text-tertiary)", lineHeight: 1.4 }}>
-          <span className="font-mono" style={{ fontWeight: 600 }}>Unverified (excluded from score):</span>{" "}
+        <div style={{ fontSize: "11.5px", color: "var(--text-tertiary)", lineHeight: 1.45 }}>
+          <strong style={{ color: "var(--text-secondary)", fontWeight: 500 }}>Excluded (unverified close):</strong>{" "}
           {unverifiedNames.join(" · ")}
         </div>
       )}
@@ -453,45 +361,41 @@ function MacroPulse({ review }) {
   );
 
   const foreignPredicted = formatFlowLabel(review?.foreign_flow_predicted);
-  const foreignActual = review?.isPendingReview ? "Market Open" : formatFlowLabel(review?.foreign_flow_actual);
+  const foreignActual = review?.isPendingReview ? "Session active" : formatFlowLabel(review?.foreign_flow_actual);
   const foreignCorrect = review?.foreign_flow_correct;
   const usdidr = review?.actual_usdidr;
   const isUsdNumeric = Number.isFinite(Number(usdidr)) && Number(usdidr) > 0;
 
   return (
-    <div className="eval-pane-section">
-      <div className="eval-pane-section-header">
-        <span className="eval-section-heading">Cross-Asset &amp; Liquidity</span>
-        <span className="eval-section-tag font-mono">Close Snapshot</span>
+    <div className="thesis-block">
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+        <span className="thesis-label is-audit">Cross-asset &amp; liquidity</span>
+        <span className="text-xs text-tertiary">Close snapshot</span>
       </div>
       <div className="macro-tape-strip">
         <div className="macro-tape-row liquidity-row">
           <div className="macro-strip-cell">
             <div className="macro-cell-head">Foreign Flow (IDX)</div>
-            <div className="macro-cell-val font-mono" style={{ color: foreignActual === "Unverified" ? "var(--text-tertiary)" : "var(--text-primary)" }}>
+            <div className="macro-cell-val tnum" style={{ color: foreignActual === "Unverified" ? "var(--warning-text)" : "var(--text-primary)" }}>
               {foreignActual}
             </div>
-            <div className="macro-cell-sub font-mono">
+            <div className="macro-cell-sub">
               <span className="macro-sub-label">Exp: {foreignPredicted}</span>
-              {review?.isPendingReview ? (
-                <span className="text-secondary font-mono" style={{ fontSize: "10px" }}>
-                  (● Active)
+              {!review?.isPendingReview && foreignCorrect !== undefined && foreignCorrect !== null && (
+                <span className={`macro-match-tag ${foreignCorrect ? "is-match" : "is-miss"}`}>
+                  {foreignCorrect ? "Matched" : "Missed"}
                 </span>
-              ) : foreignCorrect !== undefined && foreignCorrect !== null ? (
-                <span className={`macro-match-tag font-mono ${foreignCorrect ? "is-match" : "is-miss"}`}>
-                  {foreignCorrect ? "✓ Match" : "✗ Miss"}
-                </span>
-              ) : null}
+              )}
             </div>
           </div>
 
           <div className="macro-strip-cell">
             <div className="macro-cell-head">USD / IDR</div>
-            <div className="macro-cell-val font-mono">
+            <div className="macro-cell-val tnum">
               {isUsdNumeric ? `Rp ${formatNumber(usdidr)}` : (usdidr && usdidr !== "Illustrative" ? String(usdidr) : "Unavailable")}
             </div>
             <div className="macro-cell-sub">
-              {review?.isPendingReview ? "Prev Close Ref" : "Session Close"}
+              {review?.isPendingReview ? "Prev close ref" : "Session close"}
             </div>
           </div>
         </div>
@@ -511,19 +415,19 @@ function MacroPulse({ review }) {
                   <div className="macro-cell-head" title={item.name}>{item.name}</div>
                   {hasPrice ? (
                     <>
-                      <div className="macro-cell-val font-mono">{formatCommodityPrice(item)}</div>
+                      <div className="macro-cell-val tnum">{formatCommodityPrice(item)}</div>
                       {hasChange && (
-                        <div className={`macro-cell-sub font-mono ${isUp ? "text-matched" : "text-missed"}`}>
+                        <div className={`macro-cell-sub tnum ${isUp ? "text-matched" : "text-missed"}`}>
                           {formatPct(item.change_pct)} 1D
                         </div>
                       )}
                     </>
                   ) : (
                     <>
-                      <div className={`macro-cell-val font-mono ${isUp ? "text-matched" : "text-missed"}`}>
+                      <div className={`macro-cell-val tnum ${isUp ? "text-matched" : "text-missed"}`}>
                         {formatPct(item.change_pct)} 1D
                       </div>
-                      <div className="macro-cell-sub font-mono">Price unavailable</div>
+                      <div className="macro-cell-sub">Price unavailable</div>
                     </>
                   )}
                 </div>
@@ -574,38 +478,38 @@ function ActionableMarketSetup({ review }) {
   });
 
   return (
-    <div className="eval-pane-section" style={{ borderBottom: "none" }}>
-      <div className="eval-pane-section-header">
-        <span className="eval-section-heading">Pre-Market Levels &amp; Watchlist</span>
-        <span className="eval-section-tag font-mono">
-          {review?.premarket_s1 ? "Morning Brief Levels" : review?.dynamic_s1 ? "14D ATR Band" : "±0.7% Est. Band"}
+    <div className="thesis-block" style={{ marginTop: "4px" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
+        <span className="thesis-label is-audit">Pre-market levels &amp; watchlist</span>
+        <span className="text-xs text-tertiary">
+          {review?.premarket_s1 ? "Morning brief levels" : review?.dynamic_s1 ? "14D ATR band" : "Estimated ±0.7% band"}
         </span>
       </div>
 
       {pivot > 0 && (
         <div className="actionable-levels-strip">
           <div className="level-box">
-            <span className="level-label font-mono">S1 SUPPORT</span>
-            <span className="level-val font-mono text-missed">{formatNumber(Math.round(s1))}</span>
+            <span className="level-label">S1 Support</span>
+            <span className="level-val tnum text-missed">{formatNumber(Math.round(s1))}</span>
           </div>
           <div className="level-box pivot-box">
-            <span className="level-label font-mono">PIVOT</span>
-            <span className="level-val font-mono text-primary">{formatNumber(Math.round(pivot))}</span>
+            <span className="level-label">Pivot</span>
+            <span className="level-val tnum text-primary">{formatNumber(Math.round(pivot))}</span>
           </div>
           <div className="level-box">
-            <span className="level-label font-mono">R1 RESISTANCE</span>
-            <span className="level-val font-mono text-matched">{formatNumber(Math.round(r1))}</span>
+            <span className="level-label">R1 Resistance</span>
+            <span className="level-val tnum text-matched">{formatNumber(Math.round(r1))}</span>
           </div>
         </div>
       )}
 
       {detailedTickers.length > 0 && (
-        <div className="focus-ticker-grid" style={{ marginTop: "8px" }}>
+        <div className="focus-ticker-grid" style={{ marginTop: "6px" }}>
           {detailedTickers.slice(0, 4).map((item) => (
             <div className="focus-ticker-cell" key={item.ticker}>
               <div className="ticker-cell-top">
-                <span className="ticker-symbol font-mono">{item.ticker}</span>
-                <span className={`ticker-bias font-mono ${item.bias === "BULLISH" ? "text-matched" : (item.bias === "DEFENSIVE" ? "text-warning" : "text-muted")}`}>
+                <span className="ticker-symbol tnum">{item.ticker}</span>
+                <span className={`ticker-bias ${item.bias === "BULLISH" ? "text-matched" : (item.bias === "DEFENSIVE" ? "text-warning" : "text-muted")}`}>
                   {item.bias}
                 </span>
               </div>
@@ -618,15 +522,15 @@ function ActionableMarketSetup({ review }) {
       )}
 
       {compactTickers.length > 0 && (
-        <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", marginTop: "8px" }}>
-          <span className="font-mono text-xs text-muted">Focus Tickers:</span>
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", marginTop: "6px" }}>
+          <span className="text-xs text-muted">Focus tickers:</span>
           {compactTickers.map((t) => (
             <span
               key={t}
-              className="font-mono text-xs"
+              className="tnum text-xs"
               style={{
                 padding: "2px 8px",
-                borderRadius: "4px",
+                borderRadius: "8px",
                 background: "var(--surface-subtle)",
                 border: "1px solid var(--border-subtle)",
                 color: "var(--text-primary)",
@@ -662,43 +566,42 @@ function HeuristicRuleItem({ lesson, index }) {
   return (
     <div
       style={{
-        padding: "10px 12px",
+        padding: "12px 14px",
         background: "var(--surface-subtle)",
         border: "1px solid var(--border-subtle)",
-        borderLeft: "3px solid var(--accent-cyan)",
-        borderRadius: "var(--radius-sm)",
+        borderLeft: "3px solid var(--accent-brand)",
+        borderRadius: "12px",
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "5px" }}>
-        <span className="font-mono text-xs font-bold" style={{ color: "var(--accent-cyan)" }}>
-          RULE #{index + 1}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px", gap: "8px" }}>
+        <span className="tnum text-xs font-semibold" style={{ color: "var(--accent-brand)" }}>
+          Extracted Rule #{index + 1}
         </span>
-        <span className="memory-injected-pill font-mono">→ Next 06:55 Brief</span>
+        <span className="text-xs" style={{ color: "var(--matched-text)", fontWeight: 500 }}>→ Candidate for 06:55 brief</span>
       </div>
 
       {trigger && impact ? (
-        <div style={{ fontSize: "12px", lineHeight: 1.45, color: "var(--text-secondary)" }}>
-          <strong style={{ color: "var(--text-primary)" }}>WHEN:</strong> {trigger}{" "}
-          <strong style={{ color: "var(--matched-text)" }}>→ THEN:</strong> {impact}
+        <div style={{ fontSize: "13px", lineHeight: 1.55, color: "var(--text-secondary)" }}>
+          <strong style={{ color: "var(--text-primary)" }}>When:</strong> {trigger}{" "}
+          <strong style={{ color: "var(--matched-text)" }}>→ Then:</strong> {impact}
         </div>
       ) : (
-        <p style={{ fontSize: "12px", lineHeight: 1.45, color: "var(--text-primary)", margin: 0 }}>{text}</p>
+        <p style={{ fontSize: "13px", lineHeight: 1.55, color: "var(--text-primary)", margin: 0 }}>{text}</p>
       )}
     </div>
   );
 }
 
-function RCAPanel({ review }) {
+function FlatAuditChapter({ review, onOpenMemory }) {
   const [showAllDrivers, setShowAllDrivers] = useState(false);
 
   const lessons = (review?.lessons || []).slice(0, 2);
   const rawDrivers = [
-    ...(review?.rca_unanticipated || []).map((text) => ({ type: "UNANTICIPATED", cls: "type-unanticipated", text: cleanNarrative(text) })),
-    ...(review?.rca_underestimated || []).map((text) => ({ type: "UNDERESTIMATED", cls: "type-underestimated", text: cleanNarrative(text) })),
-    ...(review?.rca_overestimated || []).map((text) => ({ type: "OVERWEIGHTED", cls: "type-overestimated", text: cleanNarrative(text) })),
+    ...(review?.rca_unanticipated || []).map((text) => ({ type: "Unanticipated", color: "var(--missed-text)", text: cleanNarrative(text) })),
+    ...(review?.rca_underestimated || []).map((text) => ({ type: "Underestimated", color: "var(--warning-text)", text: cleanNarrative(text) })),
+    ...(review?.rca_overestimated || []).map((text) => ({ type: "Overweighted", color: "var(--accent-brand)", text: cleanNarrative(text) })),
   ].filter((d) => d.text);
 
-  // Deduplicate drivers that repeat the same opening phrase
   const seenKeys = new Set();
   const uniqueDrivers = rawDrivers.filter((d) => {
     const norm = d.text.toLowerCase().slice(0, 36);
@@ -707,71 +610,60 @@ function RCAPanel({ review }) {
     return true;
   });
 
-  const visibleDrivers = showAllDrivers ? uniqueDrivers : uniqueDrivers.slice(0, 4);
+  const visibleDrivers = showAllDrivers ? uniqueDrivers : uniqueDrivers.slice(0, 5);
+
+  if (uniqueDrivers.length === 0 && lessons.length === 0) {
+    return (
+      <div style={{ padding: "18px 0", color: "var(--text-tertiary)", fontSize: "13px" }}>
+        {review?.isPendingReview
+          ? "Session in progress. Post-market evaluation and RCA run at 20:00 WIB."
+          : "No variance drivers or extracted rules recorded for this session."}
+      </div>
+    );
+  }
 
   return (
-    <div className="eval-pane">
-      <div className="eval-pane-header">
-        <div className="eval-pane-header-left">
-          <span className="eval-pane-title">Root Cause &amp; Learned Rules</span>
-        </div>
-        <div className="loop-active-tag font-mono">
-          <span className="live-dot" style={{ width: 6, height: 6 }}></span>
-          Self-Learning Loop
-        </div>
-      </div>
-
-      <div className="eval-pane-body">
-        {uniqueDrivers.length > 0 && (
-          <div className="rca-diagnostic-section">
-            <div className="rca-subheading">
-              <span>Variance Attribution ({uniqueDrivers.length})</span>
-            </div>
-            <div className="rca-diagnostic-list">
-              {visibleDrivers.map((item, idx) => (
-                <div key={idx} className="rca-diagnostic-item">
-                  <span className={`rca-diagnostic-type ${item.cls} font-mono`}>{item.type}</span>
-                  <span className="rca-diagnostic-text">
-                    <RenderWithSources text={item.text} sources={review?.sources} />
-                  </span>
-                </div>
-              ))}
-            </div>
-            {uniqueDrivers.length > 4 && (
+    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+      {uniqueDrivers.length > 0 && (
+        <div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+            <span className="thesis-label is-audit">Variance attribution ({uniqueDrivers.length})</span>
+            {uniqueDrivers.length > 5 && (
               <button
                 type="button"
+                className="scrubber-step-btn"
                 onClick={() => setShowAllDrivers(!showAllDrivers)}
-                className="watchlist-toggle-btn font-mono"
-                style={{ marginTop: "4px" }}
               >
-                {showAllDrivers
-                  ? "Show Top 4 Variance Drivers ▴"
-                  : `+ Show ${uniqueDrivers.length - 4} More Variance Drivers ▾`}
+                {showAllDrivers ? "Show top 5" : `Show all ${uniqueDrivers.length}`}
               </button>
             )}
           </div>
-        )}
-
-        {lessons.length > 0 && (
-          <div className="rca-lesson-section">
-            <div className="rca-subheading">
-              <span>Extracted Session Rules ({lessons.length})</span>
-              <span className="font-mono text-xs text-muted">Cap: Max 2/Session</span>
-            </div>
-            {lessons.map((lesson, idx) => (
-              <HeuristicRuleItem key={idx} lesson={lesson} index={idx} />
+          <div className="rca-flat-list">
+            {visibleDrivers.map((item, idx) => (
+              <div key={idx} className="rca-flat-row">
+                <span className="rca-flat-tag" style={{ color: item.color }}>{item.type}</span>
+                <span style={{ color: "var(--text-secondary)", flex: 1 }}>
+                  <RenderWithSources text={item.text} sources={review?.sources} />
+                </span>
+              </div>
             ))}
           </div>
-        )}
+        </div>
+      )}
 
-        {uniqueDrivers.length === 0 && lessons.length === 0 && (
-          <p className="rca-content-muted">
-            {review?.isPendingReview
-              ? "Session in progress. Post-market evaluation runs at 20:00 WIB."
-              : "No parameter revisions extracted for this session."}
-          </p>
-        )}
-      </div>
+      {lessons.length > 0 && (
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "8px", borderTop: "1px solid var(--border-subtle)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+            <span className="thesis-label is-audit">Extracted session rules ({lessons.length})</span>
+            <button type="button" className="scrubber-step-btn" onClick={onOpenMemory}>
+              Browse memory vault →
+            </button>
+          </div>
+          {lessons.map((lesson, idx) => (
+            <HeuristicRuleItem key={idx} lesson={lesson} index={idx} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -779,12 +671,12 @@ function RCAPanel({ review }) {
 function HistoryRow({ review, isSelected, onSelectSession }) {
   const [expanded, setExpanded] = useState(false);
   const isUp = Number(review.ihsg_actual_pct) >= 0;
+  const isPending = Boolean(review.isPendingReview);
   const accuracyNum = Math.min(100, Math.max(0, Number(review.accuracy_score) || 0));
-  const bpsNum = Math.round(Number(review.ihsg_actual_pct || 0) * 100);
 
   const secEntries = Object.entries(review.sector_accuracy || {});
-  const secVerifiable = secEntries.filter(([_, hit]) => hit === true || hit === false);
-  const secMatches = secVerifiable.filter(([_, hit]) => hit === true).length;
+  const secVerifiable = secEntries.filter(([, hit]) => hit === true || hit === false);
+  const secMatches = secVerifiable.filter(([, hit]) => hit === true).length;
   const secTotal = secVerifiable.length;
 
   const rowUsdIdr = Number.isFinite(Number(review.actual_usdidr))
@@ -792,14 +684,22 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
     : "—";
 
   const flowLabel = formatFlowLabel(review.foreign_flow_actual);
+  const callLower = String(review.ihsg_predicted || "").toLowerCase();
+  const callColor = callLower.includes("bull") ? "var(--matched-text)" : callLower.includes("bear") ? "var(--missed-text)" : "var(--text-secondary)";
+
+  const verdictColor = isPending
+    ? "var(--warning-text)"
+    : review.ihsg_correct
+      ? "var(--matched-text)"
+      : "var(--missed-text)";
 
   return (
     <>
       <tr
         onClick={() => setExpanded(!expanded)}
-        className={`table-row ${isSelected ? "selected-session" : ""} ${expanded ? "expanded" : ""}`}
+        className={isSelected ? "is-selected" : ""}
       >
-        <td className="font-mono text-muted text-xs">
+        <td className="tnum" style={{ whiteSpace: "nowrap", fontWeight: 500, color: "var(--text-primary)" }}>
           <svg
             className={`chevron-icon ${expanded ? "rotated" : ""}`}
             width="12"
@@ -807,92 +707,71 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
+            aria-hidden="true"
           >
             <polyline points="9 18 15 12 9 6" />
           </svg>
           {formatHeaderDate(review.date)}
         </td>
-        <td>
-          <div className="table-call-cell">
-            <DirectionBadge direction={review.ihsg_predicted} />
-            {review.ihsg_confidence && (
-              <span className="font-mono text-xs text-muted font-semibold">{review.ihsg_confidence}%</span>
-            )}
-          </div>
-        </td>
-        <td>
-          <DirectionBadge direction={review.isPendingReview ? "PENDING" : review.ihsg_actual} />
-        </td>
-        <td>
-          {review.isPendingReview ? (
-            <span className="font-mono text-xs text-muted">In Progress</span>
-          ) : (
-            <div className="delta-cell font-mono">
-              <span className={isUp ? "text-matched" : "text-missed"}>{formatPct(review.ihsg_actual_pct)}</span>
-              <span className="bps-text text-muted">({bpsNum > 0 ? `+${bpsNum}` : bpsNum} bps)</span>
-            </div>
+        <td style={{ whiteSpace: "nowrap" }}>
+          <span style={{ color: callColor, fontWeight: 600 }}>{review.ihsg_predicted || "Neutral"}</span>
+          {review.ihsg_confidence && (
+            <span className="tnum" style={{ color: "var(--text-tertiary)", marginLeft: "6px", fontSize: "12px" }}>
+              {review.ihsg_confidence}%
+            </span>
           )}
         </td>
-        <td>
-          <div className="font-mono text-xs flow-cell">
-            <span className={flowLabel === "Unverified" ? "text-muted" : ""}>{flowLabel}</span>
-            {review.foreign_flow_correct !== undefined && review.foreign_flow_correct !== null && (
-              <span className={`font-semibold ${review.foreign_flow_correct ? "text-matched" : "text-missed"}`}>
-                ({review.foreign_flow_correct ? "✓" : "✗"})
-              </span>
-            )}
-          </div>
+        <td style={{ whiteSpace: "nowrap", color: "var(--text-secondary)" }}>
+          {isPending ? "In progress" : (review.ihsg_actual || "—")}
         </td>
-        <td>
-          <span className="font-mono text-xs text-muted">
-            {review.isPendingReview
-              ? `${secEntries.length} Tracked`
-              : (secTotal > 0 ? `${secMatches}/${secTotal} (${Math.round((secMatches / secTotal) * 100)}%)` : "—")}
+        <td style={{ whiteSpace: "nowrap", color: flowLabel === "Unverified" ? "var(--warning-text)" : "var(--text-secondary)" }}>
+          {flowLabel}
+          {!isPending && review.foreign_flow_correct !== undefined && review.foreign_flow_correct !== null && (
+            <span className={review.foreign_flow_correct ? "text-matched" : "text-missed"} style={{ marginLeft: "5px", fontSize: "11px" }}>
+              ({review.foreign_flow_correct ? "Match" : "Miss"})
+            </span>
+          )}
+        </td>
+        <td className="tnum" style={{ textAlign: "right", whiteSpace: "nowrap", fontWeight: 600 }}>
+          {isPending ? (
+            <span className="text-muted">Pending</span>
+          ) : (
+            <span className={isUp ? "text-matched" : "text-missed"}>{formatPct(review.ihsg_actual_pct)}</span>
+          )}
+        </td>
+        <td className="tnum" style={{ textAlign: "right", whiteSpace: "nowrap", color: "var(--text-secondary)" }}>
+          {isPending
+            ? `${secEntries.length} tracked`
+            : (secTotal > 0 ? `${secMatches}/${secTotal} (${Math.round((secMatches / secTotal) * 100)}%)` : "—")}
+        </td>
+        <td className="tnum" style={{ textAlign: "right", whiteSpace: "nowrap", fontWeight: 600 }}>
+          {isPending ? "—" : `${formatNumber(accuracyNum)}%`}
+        </td>
+        <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
+          <span className="ledger-status-inline" style={{ color: verdictColor }}>
+            <span className="ledger-status-dot" aria-hidden="true" />
+            <span>{isPending ? "Live" : review.ihsg_correct ? "Matched" : "Missed"}</span>
           </span>
-        </td>
-        <td>
-          {review.isPendingReview ? (
-            <span className="font-mono text-xs text-muted">Pending</span>
-          ) : (
-            <div className="accuracy-cell font-mono">
-              <span className="accuracy-text">{formatNumber(review.accuracy_score)}%</span>
-              <div className="accuracy-bar-track">
-                <div className="accuracy-bar-fill" style={{ width: `${accuracyNum}%` }} />
-              </div>
-            </div>
-          )}
-        </td>
-        <td>
-          <StatusBadge correct={review.ihsg_correct} isPending={review.isPendingReview} size="sm" />
         </td>
       </tr>
       {expanded && (
         <tr className="expanded-row">
           <td colSpan="8" style={{ padding: 0 }}>
-            <div className="expanded-panel">
-              <div className="expanded-grid">
+            <div className="expanded-panel" style={{ backgroundColor: "var(--surface-subtle)" }}>
+              <div className="expanded-grid" style={{ borderRadius: "14px" }}>
                 <div className="detail-item">
                   <div className="detail-label">Foreign Flow</div>
                   <div className="detail-value">{flowLabel}</div>
-                  <div className="detail-sub font-mono">
-                    Exp: {formatFlowLabel(review.foreign_flow_predicted)}{" "}
-                    {review.isPendingReview ? (
-                      <span className="text-secondary" style={{ fontSize: "10px", marginLeft: "4px" }}>
-                        (● Active)
-                      </span>
-                    ) : review.foreign_flow_correct !== undefined && review.foreign_flow_correct !== null ? (
-                      <span className={review.foreign_flow_correct ? "text-matched" : "text-missed"}>
-                        ({review.foreign_flow_correct ? "✓ Matched" : "✗ Missed"})
-                      </span>
-                    ) : null}
+                  <div className="detail-sub">
+                    Exp: {formatFlowLabel(review.foreign_flow_predicted)}
                   </div>
                 </div>
                 <div className="detail-item">
                   <div className="detail-label">USD / IDR</div>
-                  <div className="detail-value font-mono">{rowUsdIdr}</div>
+                  <div className="detail-value tnum">{rowUsdIdr}</div>
                   <div className="detail-sub">Session close</div>
                 </div>
                 <div className="detail-item">
@@ -901,8 +780,8 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
                     {secVerifiable.length > 0 ? (
                       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginTop: "4px" }}>
                         {secVerifiable.map(([sec, hit]) => (
-                          <span key={sec} className="sector-tile" style={{ fontSize: "10px", padding: "2px 6px" }}>
-                            {sec}: <span className={hit ? "text-matched" : "text-missed"}>{hit ? "✓ MATCH" : "✗ MISS"}</span>
+                          <span key={sec} className="sector-tile" style={{ fontSize: "10.5px", padding: "2px 7px", borderRadius: "6px" }}>
+                            {sec}: <span className={hit ? "text-matched" : "text-missed"}>{hit ? "Match" : "Miss"}</span>
                           </span>
                         ))}
                       </div>
@@ -912,26 +791,26 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
                   </div>
                 </div>
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginTop: "10px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginTop: "12px", flexWrap: "wrap" }}>
                 {review.lessons && review.lessons.length > 0 ? (
-                  <div className="expanded-lesson" style={{ flex: "1 1 360px", margin: 0 }}>
+                  <div className="expanded-lesson" style={{ flex: "1 1 360px", margin: 0, borderTop: "none", paddingTop: 0 }}>
                     <div className="detail-label" style={{ marginBottom: "4px" }}>Session Extracted Lesson</div>
-                    <p className="expanded-lesson-text">“{cleanNarrative(review.lessons[0])}”</p>
+                    <p className="expanded-lesson-text">&ldquo;{cleanNarrative(review.lessons[0])}&rdquo;</p>
                   </div>
                 ) : (
-                  <span className="font-mono text-xs text-muted">No lesson recorded for this session.</span>
+                  <span className="text-xs text-muted">No lesson recorded for this session.</span>
                 )}
                 {onSelectSession && (
                   <button
                     type="button"
-                    className="table-jump-btn font-mono"
+                    className="table-jump-btn"
                     onClick={(e) => {
                       e.stopPropagation();
                       onSelectSession(review.date);
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                   >
-                    Load in Verdict ↑
+                    Load in stage ↑
                   </button>
                 )}
               </div>
@@ -940,114 +819,6 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
         </tr>
       )}
     </>
-  );
-}
-
-function Sidebar({ reviews = [], selectedDate, onSelectDate, currentView = "market", onSelectView, isStale = false }) {
-  return (
-    <aside className="sidebar">
-      <div className="sidebar-header">
-        <div className="sidebar-logo-icon">N</div>
-        <div>
-          <span className="sidebar-brand">NEXUS</span>
-          <span className="sidebar-sub-brand">MARKET INTEL</span>
-        </div>
-      </div>
-      <nav className="sidebar-nav">
-        <div className="nav-group">
-          <div className="nav-section-title">Views</div>
-          <a
-            className={`nav-item ${currentView === "market" ? "active" : ""}`}
-            onClick={(e) => { e.preventDefault(); onSelectView && onSelectView("market"); }}
-            href="#market"
-          >
-            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-              <line x1="3" y1="9" x2="21" y2="9" />
-              <line x1="9" y1="21" x2="9" y2="9" />
-            </svg>
-            Market Intelligence
-          </a>
-          <a
-            className={`nav-item ${currentView === "lessons" ? "active" : ""}`}
-            onClick={(e) => { e.preventDefault(); onSelectView && onSelectView("lessons"); }}
-            href="#lessons"
-          >
-            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-            </svg>
-            Memory &amp; Heuristics
-          </a>
-          <a
-            className={`nav-item ${currentView === "telemetry" ? "active" : ""}`}
-            onClick={(e) => { e.preventDefault(); onSelectView && onSelectView("telemetry"); }}
-            href="#telemetry"
-          >
-            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-            </svg>
-            Execution Telemetry
-          </a>
-        </div>
-      </nav>
-
-      {reviews.length > 0 && (
-        <div className="sidebar-sessions" style={{ maxHeight: "240px", overflowY: "auto" }}>
-          <div className="sidebar-session-title">Sessions ({reviews.length})</div>
-          {reviews.map((r) => {
-            const isSel = (!selectedDate && r.date === reviews[0]?.date) || selectedDate === r.date;
-            return (
-              <button
-                key={r.date}
-                className={`sidebar-session-item ${isSel ? "active" : ""}`}
-                onClick={() => {
-                  if (onSelectView) onSelectView("market");
-                  if (onSelectDate) onSelectDate(r.date);
-                }}
-              >
-                <span className="font-mono">{formatHeaderDate(r.date)}</span>
-                <span className={`font-mono ${r.isPendingReview ? "text-warning" : (r.ihsg_correct ? "text-matched" : "text-missed")}`}>
-                  {r.isPendingReview ? "• Live" : (r.ihsg_correct ? "✓ Hit" : "✗ Miss")}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      <div className="sidebar-telemetry">
-        <div className="telemetry-box-title">Daily Schedule (WIB)</div>
-        <div className="telemetry-box-row">
-          <span className="telemetry-box-label">06:55</span>
-          <span className="telemetry-box-val font-mono">Morning Brief</span>
-        </div>
-        <div className="telemetry-box-row">
-          <span className="telemetry-box-label">16:00</span>
-          <span className="telemetry-box-val font-mono">IDX Market Close</span>
-        </div>
-        <div className="telemetry-box-row">
-          <span className="telemetry-box-label">20:00</span>
-          <span className="telemetry-box-val font-mono">Audit &amp; RCA</span>
-        </div>
-      </div>
-
-      <div className="sidebar-footer">
-        <div className="vault-status">
-          <span
-            className="live-dot"
-            style={{
-              width: 6,
-              height: 6,
-              backgroundColor: isStale ? "var(--warning-text)" : "var(--matched-text)",
-              boxShadow: "none",
-            }}
-          ></span>
-          <span>{isStale ? "Feed Paused" : "Vault Synced"}</span>
-        </div>
-        <span className="system-tag font-mono">Engine v2.2</span>
-      </div>
-    </aside>
   );
 }
 
@@ -1060,7 +831,8 @@ export default function Dashboard() {
   const [historyPage, setHistoryPage] = useState(1);
   const [selectedDate, setSelectedDate] = useState(null);
   const [currentView, setCurrentView] = useState("market");
-  const [marketStatus, setMarketStatus] = useState({ isOpen: false, status: "closed", label: "IDX: CLOSED" });
+  const [storyChapter, setStoryChapter] = useState("thesis"); // 'thesis' | 'sectors' | 'audit'
+  const [marketStatus, setMarketStatus] = useState({ isOpen: false, status: "closed", label: "IDX Closed" });
   const [briefModalOpen, setBriefModalOpen] = useState(false);
   const [briefMarkdown, setBriefMarkdown] = useState("");
   const [briefSources, setBriefSources] = useState({});
@@ -1070,8 +842,58 @@ export default function Dashboard() {
   const [pipelineStatusOpen, setPipelineStatusOpen] = useState(false);
   const [activeBenchTab, setActiveBenchTab] = useState(null); // null | 'trajectory' | 'baselines' | 'calibration'
   const [activeKpiModal, setActiveKpiModal] = useState(null);
+  const [cmdOpen, setCmdOpen] = useState(false);
 
   const HISTORY_PAGE_SIZE = 8;
+
+  const dashboard = useMemo(() => {
+    if (!data) return null;
+
+    const reviews = data.reviews || [];
+    const latest = reviews[0];
+    const evaluatedReviews = reviews.filter((r) => !r.isPendingReview);
+    const wins = evaluatedReviews.filter((review) => review.ihsg_correct).length;
+    const winRate = evaluatedReviews.length ? ((wins / evaluatedReviews.length) * 100).toFixed(1) : "0.0";
+    const avgAccuracy = Number(data.stats?.avgAccuracy || 0).toFixed(1);
+
+    let totalSectorChecks = 0;
+    let totalSectorHits = 0;
+    evaluatedReviews.forEach((r) => {
+      Object.values(r.sector_accuracy || {}).forEach((hit) => {
+        if (hit === true || hit === false) {
+          totalSectorChecks += 1;
+          if (hit === true) totalSectorHits += 1;
+        }
+      });
+    });
+    const computedSectorRate = totalSectorChecks > 0 ? ((totalSectorHits / totalSectorChecks) * 100).toFixed(1) : "0.0";
+    const sectorHitRate = data.stats?.sectorAccuracy != null ? Number(data.stats.sectorAccuracy).toFixed(1) : computedSectorRate;
+    const totalLessons = data.stats?.totalLessonsCount ?? data.nexusStats?.all_lessons?.length ?? reviews.reduce((acc, r) => acc + (r.lessons?.length || 0), 0);
+    const quarantinedLessonsCount = data.stats?.quarantinedLessonsCount ?? data.nexusStats?.rejected_lessons?.length ?? 0;
+
+    return {
+      stats: data.stats || {},
+      reviews,
+      evaluatedReviews,
+      latest,
+      avgAccuracy,
+      winRate: data.stats?.directionAccuracy != null ? Number(data.stats.directionAccuracy).toFixed(1) : winRate,
+      wins: data.stats?.directionCorrectCount ?? wins,
+      evaluatedCount: data.stats?.directionScorableSessions ?? evaluatedReviews.length,
+      totalSectorChecks: data.stats?.sectorVerifiableCount ?? totalSectorChecks,
+      totalSectorHits: data.stats?.sectorCorrectCount ?? totalSectorHits,
+      sectorHitRate,
+      totalLessons,
+      quarantinedLessonsCount,
+      isDemo: Boolean(data.isDemo),
+    };
+  }, [data]);
+
+  const activeReview = useMemo(() => {
+    if (!dashboard) return null;
+    if (!selectedDate) return dashboard.latest;
+    return dashboard.reviews.find((r) => r.date === selectedDate) || dashboard.latest;
+  }, [dashboard, selectedDate]);
 
   const handleOpenBriefModal = async (date) => {
     if (!date) return;
@@ -1123,75 +945,23 @@ export default function Dashboard() {
     return () => clearInterval(statusTimer);
   }, []);
 
+  useEffect(() => {
+    const handleGlobalKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleGlobalKey);
+    return () => window.removeEventListener("keydown", handleGlobalKey);
+  }, []);
+
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     localStorage.setItem("nexus-theme", nextTheme);
     document.documentElement.setAttribute("data-theme", nextTheme);
   };
-
-  const dashboard = useMemo(() => {
-    if (!data) return null;
-
-    const reviews = data.reviews || [];
-    const latest = reviews[0];
-    const evaluatedReviews = reviews.filter((r) => !r.isPendingReview);
-    const wins = evaluatedReviews.filter((review) => review.ihsg_correct).length;
-    const winRate = evaluatedReviews.length ? ((wins / evaluatedReviews.length) * 100).toFixed(1) : "0.0";
-    const avgAccuracy = Number(data.stats?.avgAccuracy || 0).toFixed(1);
-
-    let totalSectorChecks = 0;
-    let totalSectorHits = 0;
-    evaluatedReviews.forEach((r) => {
-      Object.values(r.sector_accuracy || {}).forEach((hit) => {
-        if (hit === true || hit === false) {
-          totalSectorChecks += 1;
-          if (hit === true) totalSectorHits += 1;
-        }
-      });
-    });
-    const computedSectorRate = totalSectorChecks > 0 ? ((totalSectorHits / totalSectorChecks) * 100).toFixed(1) : "0.0";
-    const sectorHitRate = data.stats?.sectorAccuracy != null ? Number(data.stats.sectorAccuracy).toFixed(1) : computedSectorRate;
-    const totalLessons = data.stats?.totalLessonsCount ?? data.nexusStats?.all_lessons?.length ?? reviews.reduce((acc, r) => acc + (r.lessons?.length || 0), 0);
-    const quarantinedLessonsCount = data.stats?.quarantinedLessonsCount ?? data.nexusStats?.rejected_lessons?.length ?? 0;
-
-    return {
-      stats: data.stats || {},
-      reviews,
-      evaluatedReviews,
-      latest,
-      avgAccuracy,
-      winRate: data.stats?.directionAccuracy != null ? Number(data.stats.directionAccuracy).toFixed(1) : winRate,
-      wins: data.stats?.directionCorrectCount ?? wins,
-      evaluatedCount: data.stats?.directionScorableSessions ?? evaluatedReviews.length,
-      totalSectorChecks: data.stats?.sectorVerifiableCount ?? totalSectorChecks,
-      totalSectorHits: data.stats?.sectorCorrectCount ?? totalSectorHits,
-      sectorHitRate,
-      totalLessons,
-      quarantinedLessonsCount,
-      isDemo: Boolean(data.isDemo),
-    };
-  }, [data]);
-
-  const activeReview = useMemo(() => {
-    if (!dashboard) return null;
-    if (!selectedDate) return dashboard.latest;
-    return dashboard.reviews.find((r) => r.date === selectedDate) || dashboard.latest;
-  }, [dashboard, selectedDate]);
-
-  const isHistorical = Boolean(activeReview && dashboard?.latest && activeReview.date !== dashboard.latest.date);
-
-  const benchmarkValue = useMemo(() => {
-    const lat = dashboard?.latest;
-    if (!lat) return "—";
-    if (lat.ihsg_close && Number.isFinite(Number(lat.ihsg_close))) return formatNumber(lat.ihsg_close);
-    if (lat.previous_close && Number.isFinite(Number(lat.previous_close))) return formatNumber(lat.previous_close);
-    const lastEvaluated = dashboard?.reviews?.find((r) => !r.isPendingReview && r.ihsg_close);
-    if (lastEvaluated?.ihsg_close) return formatNumber(lastEvaluated.ihsg_close);
-    const summaryMatch = (lat.summary || "").match(/(?:JCI|IHSG)\s+(?:closed at\s+)?([0-9,.]+)/i);
-    if (summaryMatch && summaryMatch[1]) return summaryMatch[1];
-    return "—";
-  }, [dashboard]);
 
   const filteredReviews = useMemo(() => {
     if (!dashboard) return [];
@@ -1219,674 +989,611 @@ export default function Dashboard() {
     );
   }
 
-  const isMatched = activeReview?.ihsg_correct;
-  const isUp = Number(activeReview?.ihsg_actual_pct) >= 0;
   const toggleBenchTab = (tab) => {
     setActiveBenchTab((prev) => (prev === tab ? null : tab));
   };
 
+  const payoffStats = data?.nexusStats?.payoff || data?.stats?.payoff || {};
+  const longBps = payoffStats?.long_only_total_bps;
+  const longPayoffLabel = longBps != null
+    ? `${longBps >= 0 ? "+" : ""}${(Number(longBps) / 100).toFixed(2)}% Long`
+    : "Payoff";
+
+  const calibration = data?.nexusStats?.calibration || data?.stats?.calibration || {};
+  const ciLower = data?.stats?.directionCi95?.lower_pct ?? data?.nexusStats?.direction_ci_95?.lower_pct ?? "—";
+  const ciUpper = data?.stats?.directionCi95?.upper_pct ?? data?.nexusStats?.direction_ci_95?.upper_pct ?? "—";
+  const brierDisplay = calibration?.brier_score != null ? Number(calibration.brier_score).toFixed(4) : "—";
+
   return (
-    <div className="layout-root">
-      <Sidebar
-        reviews={dashboard.reviews}
-        selectedDate={selectedDate}
-        onSelectDate={setSelectedDate}
-        currentView={currentView}
-        onSelectView={setCurrentView}
-        isStale={Boolean(data?.pipelineHealth?.isStale)}
-      />
-
-      <main className="main-viewport">
-        {currentView === "market" && (
-        <div className="content-container">
-          <header className="page-header">
+    <div className="stage-shell">
+      {/* Unified Top Masthead (Zero redundant Context Strip / Sidebar) */}
+      <header className="stage-masthead">
+        <div className="stage-masthead-inner">
+          <div
+            className="stage-brand"
+            onClick={() => setCurrentView("market")}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter") setCurrentView("market"); }}
+          >
+            <div className="stage-brand-mark">Nx</div>
             <div>
-              <div className="breadcrumb">NEXUS · IDX Quantitative Intelligence</div>
-              <h1 className="page-title">Daily Market Evaluation</h1>
+              <div className="stage-brand-title">Nexus</div>
+              <div className="stage-brand-sub">IDX Accountability Terminal · {data?.pipelineHealth?.isStale ? "Feed Paused" : "Vault Synced"}</div>
             </div>
-            <div className="header-actions">
-              <div className={`market-status-chip is-${marketStatus.status}`}>
-                <span className={`live-dot ${marketStatus.isOpen ? "dot-open" : (marketStatus.status === "recess" ? "dot-amber" : "dot-closed")}`}></span>
-                <span>{marketStatus.label}</span>
-              </div>
-              <button
-                type="button"
-                className="header-pill-btn"
-                onClick={() => setPipelineStatusOpen(true)}
-                title="View Pipeline Telemetry"
-              >
-                Status
-              </button>
-              <button
-                type="button"
-                className="header-pill-btn"
-                onClick={() => setLineageOpen(true)}
-                title="View Quantitative Data Lineage"
-              >
-                Lineage
-              </button>
-              <button
-                type="button"
-                className="header-pill-btn"
-                onClick={() => setMethodologyOpen(true)}
-                title="View Scoring Methodology & Guide"
-              >
-                Methodology
-              </button>
-              <button
-                className="theme-toggle-btn"
-                onClick={toggleTheme}
-                title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
-                aria-label="Toggle theme"
-              >
-                {theme === "dark" ? (
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="5" />
-                    <line x1="12" y1="1" x2="12" y2="3" />
-                    <line x1="12" y1="21" x2="12" y2="23" />
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                    <line x1="1" y1="12" x2="3" y2="12" />
-                    <line x1="21" y1="12" x2="23" y2="12" />
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                  </svg>
-                ) : (
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                  </svg>
-                )}
-              </button>
-            </div>
-          </header>
+          </div>
 
-          {/* Mobile Quick Controls & Session Switcher */}
-          <div className="mobile-tools-strip">
-            <button type="button" className="header-pill-btn" onClick={() => setPipelineStatusOpen(true)}>
+          <div className="stage-masthead-actions">
+            <div className={`market-status-chip is-${marketStatus.status}`}>
+              <span className={`live-dot ${marketStatus.isOpen ? "dot-open" : (marketStatus.status === "recess" ? "dot-amber" : "dot-closed")}`} />
+              <span>{marketStatus.label}</span>
+            </div>
+
+            <button
+              type="button"
+              className="stage-pill-btn"
+              onClick={() => setCmdOpen(true)}
+              title="Search sessions and actions (Ctrl+K / Cmd+K)"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <span>Search</span>
+              <span className="stage-kbd">⌘K</span>
+            </button>
+
+            <button
+              type="button"
+              className="stage-pill-btn"
+              onClick={() => setPipelineStatusOpen(true)}
+              title="Pipeline Automation Status"
+            >
               Status
             </button>
-            <button type="button" className="header-pill-btn" onClick={() => setLineageOpen(true)}>
+
+            <button
+              type="button"
+              className="stage-pill-btn"
+              onClick={() => setLineageOpen(true)}
+              title="Cryptographic Lock & Data Lineage"
+            >
               Lineage
             </button>
-            <button type="button" className="header-pill-btn" onClick={() => setMethodologyOpen(true)}>
+
+            <button
+              type="button"
+              className="stage-pill-btn"
+              onClick={() => setMethodologyOpen(true)}
+              title="Scoring Methodology & Audit Guide"
+            >
               Guide
             </button>
-            {dashboard.reviews.length > 0 && (
-              <select
-                aria-label="Select trading session"
-                className="mobile-session-select"
-                value={activeReview?.date || dashboard.reviews[0]?.date || ""}
-                onChange={(e) => setSelectedDate(e.target.value)}
-              >
-                {dashboard.reviews.map((r) => (
-                  <option key={r.date} value={r.date}>
-                    {formatHeaderDate(r.date)} ({r.isPendingReview ? "Live" : r.ihsg_correct ? "Hit" : "Miss"})
-                  </option>
-                ))}
-              </select>
-            )}
-          </div>
 
-          {/* Compact Context Strip */}
-          <div className="system-context-strip">
-            <div className="context-item">
-              <span className="context-label font-mono">IHSG CLOSE</span>
-              <div className={`context-value font-mono font-semibold ${dashboard.latest?.isPendingReview ? "text-secondary" : (Number(dashboard.latest?.ihsg_actual_pct) >= 0 ? "text-matched" : "text-missed")}`}>
-                {benchmarkValue}{" "}
-                <span className="context-sub font-mono">
-                  ({dashboard.latest?.isPendingReview ? "Prev Close" : formatPct(dashboard.latest?.ihsg_actual_pct)})
-                </span>
-              </div>
-            </div>
-            <div className="context-divider" />
-            <div className="context-item">
-              <span className="context-label font-mono">FOREIGN FLOW</span>
-              <div className="context-value font-medium">
-                {dashboard.latest?.isPendingReview
-                  ? `Exp: ${formatFlowLabel(dashboard.latest?.foreign_flow_predicted)}`
-                  : formatFlowLabel(dashboard.latest?.foreign_flow_actual)}
-              </div>
-            </div>
-            <div className="context-divider" />
-            <div className="context-item">
-              <span className="context-label font-mono">CLOSED-LOOP CADENCE (WIB)</span>
-              <div className="context-value font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
-                06:55 Lock → 16:00 Close → 20:00 Audit
-              </div>
-            </div>
-          </div>
-
-          {/* 4 Core KPI Cards (Equal Height) */}
-          <section className="kpi-row" style={{ marginBottom: "16px" }}>
-            <div
-              className="kpi-card interactive"
-              onClick={() => setActiveKpiModal("hit_rate")}
-              title="Click to view Directional Hit Rate & Benchmark Breakdown"
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
+              aria-label="Toggle theme"
             >
-              <div className="kpi-top">
-                <span className="kpi-label font-mono">IHSG Hit Rate</span>
-                <span className="kpi-click-hint font-mono">Details ↗</span>
-              </div>
-              <div className="kpi-val-row">
-                <div className="kpi-value font-mono">{dashboard.winRate}%</div>
-                <div className="outcome-pips font-mono" style={{ flexWrap: "nowrap" }} title="Last 6 evaluated sessions (newest first)">
-                  {dashboard.reviews.slice(0, 6).map((r) => (
-                    <span
-                      key={r.date}
-                      className={`outcome-pip ${r.isPendingReview ? "pip-pending" : (r.ihsg_correct ? "pip-hit" : "pip-miss")}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedDate(r.date);
-                      }}
-                      title={`${formatHeaderDate(r.date)}: ${r.isPendingReview ? "Live" : (r.ihsg_correct ? "Hit" : "Miss")}`}
-                    >
-                      {r.isPendingReview ? "•" : (r.ihsg_correct ? "●" : "✗")}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="kpi-context">
-                <span>{dashboard.wins} / {dashboard.evaluatedCount} sessions matched direction</span>
-                <div className="kpi-mini-bar">
-                  <div
-                    className="kpi-mini-fill"
-                    style={{ width: `${Math.min(100, Math.max(0, Number(dashboard.winRate) || 0))}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="kpi-card interactive"
-              onClick={() => setActiveKpiModal("accuracy")}
-              title="Click to view 50/30/20 Attribution Formula & Calibration"
-            >
-              <div className="kpi-top">
-                <span className="kpi-label font-mono">Composite Score</span>
-                <span className="kpi-click-hint font-mono">Formula ↗</span>
-              </div>
-              <div className="kpi-val-row">
-                <div className="kpi-value font-mono">{dashboard.avgAccuracy}%</div>
-                <PerformanceSparkline reviews={dashboard.reviews} />
-              </div>
-              <div className="kpi-context">
-                <span>50% Direction · 30% Sector · 20% Flow</span>
-                <div className="kpi-mini-bar">
-                  <div
-                    className="kpi-mini-fill"
-                    style={{ width: `${Math.min(100, Math.max(0, Number(dashboard.avgAccuracy) || 0))}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="kpi-card interactive"
-              onClick={() => setActiveKpiModal("sector")}
-              title="Click to view Sector Win Rate Matrix"
-            >
-              <div className="kpi-top">
-                <span className="kpi-label font-mono">Sector Accuracy</span>
-                <span className="kpi-click-hint font-mono">Matrix ↗</span>
-              </div>
-              <div className="kpi-val-row">
-                <div className="kpi-value font-mono">{dashboard.sectorHitRate}%</div>
-                <div className="kpi-tag-visual font-mono">
-                  <span className="text-matched font-semibold">{dashboard.totalSectorHits}</span>
-                  <span className="text-muted"> / {dashboard.totalSectorChecks} Scorable</span>
-                </div>
-              </div>
-              <div className="kpi-context">
-                <span>Deterministic commodity → sector rules</span>
-                <div className="kpi-mini-bar">
-                  <div
-                    className="kpi-mini-fill"
-                    style={{ width: `${Math.min(100, Math.max(0, Number(dashboard.sectorHitRate) || 0))}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="kpi-card interactive"
-              onClick={() => setActiveKpiModal("memory")}
-              title="Click to view Validated & Quarantined Heuristic Rules"
-            >
-              <div className="kpi-top">
-                <span className="kpi-label font-mono">Learned Rules</span>
-                <span className="kpi-click-hint font-mono">Audit ↗</span>
-              </div>
-              <div className="kpi-val-row">
-                <div className="kpi-value font-mono">
-                  {dashboard.totalLessons}{" "}
-                  <span style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-secondary)" }}>Valid</span>
-                </div>
-                <span className="memory-quarantine-pill font-mono">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg>
-                  {dashboard.quarantinedLessonsCount} Blocked
-                </span>
-              </div>
-              <div className="kpi-context">
-                <span>5-stage hygiene gate → 06:55 prompt</span>
-                <div className="kpi-mini-bar">
-                  <div className="kpi-mini-fill" style={{ width: "100%" }} />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 1-Click Quantitative Benchmark Bar */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "10px",
-              padding: "8px 14px",
-              marginBottom: activeBenchTab ? "12px" : "24px",
-              background: "var(--surface)",
-              border: "1px solid var(--border-default)",
-              borderRadius: "var(--radius-md)",
-              boxShadow: "var(--shadow-card)",
-            }}
-          >
-            <span className="font-mono text-xs text-secondary">
-              Sample: <strong className="text-primary">n={dashboard.evaluatedCount}</strong> · 95% Wilson CI:{" "}
-              <strong className="text-primary">
-                [{data?.stats?.directionCi95?.lower_pct ?? data?.nexusStats?.direction_ci_95?.lower_pct ?? "—"}%,{" "}
-                {data?.stats?.directionCi95?.upper_pct ?? data?.nexusStats?.direction_ci_95?.upper_pct ?? "—"}%]
-              </strong>
-            </span>
-            <div className="filter-tabs">
-              <button
-                type="button"
-                onClick={() => toggleBenchTab("trajectory")}
-                className={`filter-tab-btn font-mono text-xs ${activeBenchTab === "trajectory" ? "active" : ""}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
-              >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              {theme === "dark" ? (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
                 </svg>
-                <span>
-                  Equity Curve ({data?.nexusStats?.payoff?.long_only_total_bps != null
-                    ? `${data.nexusStats.payoff.long_only_total_bps >= 0 ? "+" : ""}${(Number(data.nexusStats.payoff.long_only_total_bps) / 100).toFixed(2)}% Long`
-                    : data?.stats?.payoff?.long_only_total_bps != null
-                      ? `${data.stats.payoff.long_only_total_bps >= 0 ? "+" : ""}${(Number(data.stats.payoff.long_only_total_bps) / 100).toFixed(2)}% Long`
-                      : "View"})
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => toggleBenchTab("baselines")}
-                className={`filter-tab-btn font-mono text-xs ${activeBenchTab === "baselines" ? "active" : ""}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
-              >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="18" y1="20" x2="18" y2="10" />
-                  <line x1="12" y1="20" x2="12" y2="4" />
-                  <line x1="6" y1="20" x2="6" y2="14" />
+              ) : (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
-                <span>Naive Baselines</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => toggleBenchTab("calibration")}
-                className={`filter-tab-btn font-mono text-xs ${activeBenchTab === "calibration" ? "active" : ""}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
-              >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <circle cx="12" cy="12" r="4" />
-                </svg>
-                <span>Calibration &amp; Brier</span>
-              </button>
-            </div>
+              )}
+            </button>
           </div>
+        </div>
+      </header>
 
-          {activeBenchTab && (
-            <div className="bench-panel" style={{ marginTop: "0", marginBottom: "24px" }}>
-              {activeBenchTab === "trajectory" && (
-                <PayoffTrajectoryChart
-                  reviews={dashboard?.reviews || data?.reviews || []}
-                  payoffStats={data?.nexusStats?.payoff || data?.stats?.payoff || {}}
-                  onSelectDate={(d) => setSelectedDate(d)}
-                />
-              )}
-              {activeBenchTab === "baselines" && (
-                <BenchmarkComparisonBars
-                  nStats={data?.nexusStats || data?.stats || {}}
-                />
-              )}
-              {activeBenchTab === "calibration" && (
-                <ConfidenceCalibrationVisual
-                  calibration={data?.nexusStats?.calibration || data?.stats?.calibration || {}}
-                />
-              )}
-            </div>
-          )}
+      <main className="stage-container">
+        {currentView === "market" && (
+          <>
+            {/* 1. Interactive 49-Day Diverging Bar Scrubber */}
+            <SessionScrubber
+              reviews={dashboard.reviews}
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+              latestDate={dashboard.latest?.date}
+              formatHeaderDate={formatHeaderDate}
+              formatPct={formatPct}
+            />
 
-          {/* Active Session Evaluation */}
-          {activeReview && (
-            <section className="eval-section" style={{ marginBottom: "24px" }}>
-              <header className="eval-header">
-                <div className="eval-header-title">
-                  {activeReview.isPendingReview
-                    ? "Active Session — Pending 20:00 WIB Review"
-                    : (isHistorical ? "Historical Session Audit" : "Latest Session Verdict")}
-                </div>
-                <div className="eval-header-right">
-                  {isHistorical && (
+            {/* 2. Collapsible Payoff / Baseline / Calibration Analytics Drawer */}
+            {activeBenchTab && (
+              <section className="stage-card" style={{ padding: "18px 22px" }} aria-label="Quantitative performance drawer">
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "10px" }}>
+                  <div className="chapters-tabs">
                     <button
-                      className="jump-latest-btn font-mono"
-                      onClick={() => setSelectedDate(null)}
+                      type="button"
+                      className={`chapter-tab-btn ${activeBenchTab === "trajectory" ? "active" : ""}`}
+                      onClick={() => setActiveBenchTab("trajectory")}
                     >
-                      ← Latest ({formatHeaderDate(dashboard.latest?.date)})
+                      Equity Curve ({longPayoffLabel})
+                    </button>
+                    <button
+                      type="button"
+                      className={`chapter-tab-btn ${activeBenchTab === "baselines" ? "active" : ""}`}
+                      onClick={() => setActiveBenchTab("baselines")}
+                    >
+                      Naive Baselines
+                    </button>
+                    <button
+                      type="button"
+                      className={`chapter-tab-btn ${activeBenchTab === "calibration" ? "active" : ""}`}
+                      onClick={() => setActiveBenchTab("calibration")}
+                    >
+                      Calibration &amp; Brier
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="scrubber-step-btn"
+                    onClick={() => setActiveBenchTab(null)}
+                  >
+                    Hide analytics ✕
+                  </button>
+                </div>
+
+                {activeBenchTab === "trajectory" && (
+                  <PayoffTrajectoryChart
+                    reviews={dashboard.reviews}
+                    payoffStats={payoffStats}
+                  />
+                )}
+                {activeBenchTab === "baselines" && (
+                  <BenchmarkComparisonBars
+                    nStats={data?.nexusStats || data?.stats || {}}
+                  />
+                )}
+                {activeBenchTab === "calibration" && (
+                  <ConfidenceCalibrationVisual
+                    calibration={calibration}
+                  />
+                )}
+              </section>
+            )}
+
+            {/* 3. Confrontation Hero: 06:55 Locked Call vs 16:00 IDX Close */}
+            <ConfrontationHero
+              review={activeReview}
+              calibratedConfidencePct={calibration?.calibrated_confidence_pct}
+              onOpenLineage={() => setLineageOpen(true)}
+              formatHeaderDate={formatHeaderDate}
+              formatNumber={formatNumber}
+              formatPct={formatPct}
+              formatFlowLabel={formatFlowLabel}
+            />
+
+            {/* 4. 3-Chapter Story Deck */}
+            {activeReview && (
+              <section className="stage-card chapters-card" aria-label="Session analysis chapters">
+                <div className="chapters-head">
+                  <div className="chapters-tabs" role="tablist">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={storyChapter === "thesis"}
+                      className={`chapter-tab-btn ${storyChapter === "thesis" ? "active" : ""}`}
+                      onClick={() => setStoryChapter("thesis")}
+                    >
+                      01 · Thesis vs Close
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={storyChapter === "sectors"}
+                      className={`chapter-tab-btn ${storyChapter === "sectors" ? "active" : ""}`}
+                      onClick={() => setStoryChapter("sectors")}
+                    >
+                      02 · Sectors &amp; Macro
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={storyChapter === "audit"}
+                      className={`chapter-tab-btn ${storyChapter === "audit" ? "active" : ""}`}
+                      onClick={() => setStoryChapter("audit")}
+                    >
+                      03 · Audit &amp; Rules
+                    </button>
+                  </div>
+
+                  {activeReview.date && (
+                    <button
+                      type="button"
+                      className="stage-pill-btn"
+                      onClick={() => handleOpenBriefModal(activeReview.date)}
+                    >
+                      Full Morning Brief →
                     </button>
                   )}
-                  <div className="eval-date-badge font-mono">{formatHeaderDate(activeReview.date)}</div>
-                </div>
-              </header>
-
-              {/* 4-Column Variance Bridge */}
-              <div className="variance-bridge-grid">
-                <div className="bridge-cell">
-                  <div className="bridge-cell-header font-mono">06:55 PRE-MARKET CALL</div>
-                  <div className="bridge-cell-body">
-                    <DirectionBadge direction={activeReview.ihsg_predicted} />
-                    {activeReview.ihsg_confidence && (
-                      <span className="confidence-pill font-mono">{activeReview.ihsg_confidence}% Conf</span>
-                    )}
-                  </div>
-                  <div className="bridge-cell-sub">
-                    Exp. Flow: <span className="text-secondary font-medium font-mono">{formatFlowLabel(activeReview.foreign_flow_predicted)}</span>
-                  </div>
                 </div>
 
-                <div className="bridge-cell">
-                  <div className="bridge-cell-header font-mono">16:00 IDX CLOSE</div>
-                  <div className="bridge-cell-body">
-                    {activeReview.isPendingReview ? (
-                      <span className="font-mono text-xs text-warning">Trading In Progress</span>
-                    ) : (
-                      <>
-                        <DirectionBadge direction={activeReview.ihsg_actual} />
-                        <span className={`font-mono text-sm font-semibold ${isUp ? "text-matched" : "text-missed"}`}>
-                          ({formatPct(activeReview.ihsg_actual_pct)})
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <div className="bridge-cell-sub">
-                    Act. Flow: <span className="text-secondary font-medium font-mono">
-                      {activeReview.isPendingReview ? "Pending Close" : formatFlowLabel(activeReview.foreign_flow_actual)}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="bridge-cell">
-                  <div className="bridge-cell-header font-mono">SESSION RETURN</div>
-                  <div className="bridge-cell-body">
-                    {activeReview.isPendingReview ? (
-                      <span className="font-mono text-xs text-muted">Awaiting Close</span>
-                    ) : (
-                      <>
-                        <span className={`font-mono text-base font-bold ${isUp ? "text-matched" : "text-missed"}`}>
-                          {formatPct(activeReview.ihsg_actual_pct)}
-                        </span>
-                        <span className="font-mono text-xs text-muted">
-                          ({Math.round(Number(activeReview.ihsg_actual_pct || 0) * 100)} bps)
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <div className="bridge-cell-sub">
-                    <span className={`font-mono ${activeReview.isPendingReview ? "text-muted" : (isMatched ? "text-matched font-medium" : "text-missed font-medium")}`}>
-                      {activeReview.isPendingReview ? "Session Active" : (isMatched ? "Direction Aligned" : "Direction Diverged")}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="bridge-cell" style={{ borderRight: "none" }}>
-                  <div className="bridge-cell-header font-mono">VERDICT</div>
-                  <div className="bridge-cell-body">
-                    <StatusBadge correct={isMatched} isPending={activeReview.isPendingReview} />
-                  </div>
-                  <div className="bridge-cell-sub">
-                    Score: <span className="text-primary font-bold font-mono">
-                      {activeReview.isPendingReview ? "Pending" : `${formatNumber(activeReview.accuracy_score)}%`}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Twin Workbench Panes */}
-              <div className="eval-body">
-                <div className="eval-pane">
-                  <div className="eval-pane-header">
-                    <div className="eval-pane-header-left">
-                      <span className="eval-pane-title">Session Summary &amp; Signals</span>
-                    </div>
-                    {activeReview.date && (
-                      <button
-                        type="button"
-                        className="font-mono"
-                        style={{
-                          background: "var(--surface-hover)",
-                          border: "1px solid var(--border-strong)",
-                          padding: "3px 8px",
-                          borderRadius: "4px",
-                          color: "var(--accent-cyan)",
-                          cursor: "pointer",
-                          fontSize: "11px"
-                        }}
-                        onClick={() => handleOpenBriefModal(activeReview.date)}
-                      >
-                        Full Morning Brief →
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="eval-pane-body" style={{ padding: 0 }}>
-                    <div className="eval-pane-section">
-                      {activeReview.premarket_summary && !activeReview.isPendingReview && (
-                        <div style={{ marginBottom: "8px", padding: "8px 12px", background: "var(--surface-subtle)", borderRadius: "4px", borderLeft: "3px solid var(--accent-cyan)" }}>
-                          <div className="font-mono text-xs" style={{ color: "var(--accent-cyan)", fontWeight: 600, marginBottom: "2px" }}>
-                            06:55 PRE-MARKET THESIS
-                          </div>
-                          <div style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: 1.45 }}>
+                {storyChapter === "thesis" && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                    <div className="thesis-grid">
+                      <div className="thesis-block">
+                        <div className="thesis-label">06:55 Pre-market thesis</div>
+                        <p className="thesis-prose">
+                          {activeReview.isPendingReview ? (
+                            <RenderWithSources text={cleanNarrative(activeReview.summary) || "Pre-market brief sealed before IDX open."} sources={activeReview.sources} />
+                          ) : activeReview.premarket_summary ? (
                             <RenderWithSources text={cleanNarrative(activeReview.premarket_summary)} sources={activeReview.sources} />
-                          </div>
-                        </div>
-                      )}
-                      <div className="font-mono text-xs" style={{ color: "var(--text-tertiary)", fontWeight: 600, marginBottom: "4px" }}>
-                        {activeReview.isPendingReview ? "06:55 PRE-MARKET THESIS" : "20:00 POST-MARKET AUDIT"}
+                          ) : (
+                            "No stored pre-market summary for this historical session."
+                          )}
+                        </p>
                       </div>
-                      <p className="eval-summary-text" style={{ margin: 0 }}>
-                        <RenderWithSources text={cleanNarrative(activeReview.summary)} sources={activeReview.sources} />
-                        {!activeReview.summary && "No summary logged."}
-                      </p>
-                      {activeReview.key_risk && (
-                        <div style={{ marginTop: "8px", padding: "8px 12px", background: "var(--surface-hover)", borderRadius: "4px", borderLeft: "3px solid var(--missed-text)" }}>
-                          <div className="font-mono text-xs" style={{ color: "var(--missed-text)", fontWeight: 600, marginBottom: "2px" }}>KEY RISK</div>
-                          <div style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: 1.4 }}>
-                            <RenderWithSources text={cleanNarrative(activeReview.key_risk)} sources={activeReview.sources} />
-                          </div>
-                        </div>
-                      )}
+
+                      <div className="thesis-block">
+                        <div className="thesis-label is-audit">20:00 Post-market verification</div>
+                        <p className="thesis-prose is-primary">
+                          {activeReview.isPendingReview ? (
+                            "Trading day is active — post-market audit against IDX close and RCA extraction run automatically at 20:00 WIB."
+                          ) : (
+                            <>
+                              <RenderWithSources text={cleanNarrative(activeReview.summary)} sources={activeReview.sources} />
+                              {!activeReview.summary && "No summary logged."}
+                            </>
+                          )}
+                        </p>
+                      </div>
                     </div>
 
-                    <SectorAttribution review={activeReview} />
-                    <MacroPulse review={activeReview} />
+                    {activeReview.key_risk && (
+                      <div className="chapter-risk-well">
+                        <strong style={{ color: "var(--missed-text)", marginRight: "8px" }}>Key Risk Factor:</strong>
+                        <RenderWithSources text={cleanNarrative(activeReview.key_risk)} sources={activeReview.sources} />
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {storyChapter === "sectors" && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                    <div className="chapter-well-split">
+                      <SectorAttribution review={activeReview} />
+                      <MacroPulse review={activeReview} />
+                    </div>
                     <ActionableMarketSetup review={activeReview} />
                   </div>
-                </div>
+                )}
 
-                <div className="eval-column-right">
-                  <RCAPanel review={activeReview} />
+                {storyChapter === "audit" && (
+                  <FlatAuditChapter
+                    review={activeReview}
+                    onOpenMemory={() => setCurrentView("lessons")}
+                  />
+                )}
+              </section>
+            )}
+
+            {/* 5. Calm Empirical Track Record Strip */}
+            <section className="stage-card track-pulse-card" aria-label="Empirical track record summary">
+              <div className="track-pulse-grid">
+                <button
+                  type="button"
+                  className="track-pulse-item"
+                  onClick={() => setActiveKpiModal("hit_rate")}
+                  title="Inspect Directional Hit Rate vs Naive Baselines"
+                >
+                  <div className="track-pulse-label">
+                    <span>IHSG Hit Rate</span>
+                    <span style={{ color: "var(--accent-brand)" }}>Details ↗</span>
+                  </div>
+                  <div className="track-pulse-val tnum">{dashboard.winRate}%</div>
+                  <div className="track-pulse-sub tnum">{dashboard.wins} / {dashboard.evaluatedCount} sessions matched</div>
+                </button>
+
+                <button
+                  type="button"
+                  className="track-pulse-item"
+                  onClick={() => setActiveKpiModal("accuracy")}
+                  title="Inspect 50/30/20 Attribution & Brier Calibration"
+                >
+                  <div className="track-pulse-label">
+                    <span>Composite · Brier</span>
+                    <span style={{ color: "var(--accent-brand)" }}>Formula ↗</span>
+                  </div>
+                  <div className="track-pulse-val tnum">{dashboard.avgAccuracy}%</div>
+                  <div className="track-pulse-sub tnum">Brier {brierDisplay} · 50/30/20 blend</div>
+                </button>
+
+                <button
+                  type="button"
+                  className="track-pulse-item"
+                  onClick={() => setActiveKpiModal("sector")}
+                  title="Inspect IDX-IC Sector Win Matrix"
+                >
+                  <div className="track-pulse-label">
+                    <span>Sector Accuracy</span>
+                    <span style={{ color: "var(--accent-brand)" }}>Matrix ↗</span>
+                  </div>
+                  <div className="track-pulse-val tnum">{dashboard.sectorHitRate}%</div>
+                  <div className="track-pulse-sub tnum">{dashboard.totalSectorHits} / {dashboard.totalSectorChecks} scorable</div>
+                </button>
+
+                <button
+                  type="button"
+                  className="track-pulse-item"
+                  onClick={() => setActiveKpiModal("memory")}
+                  title="Inspect Learned & Quarantined Hygiene Rules"
+                >
+                  <div className="track-pulse-label">
+                    <span>Hygiene Gate</span>
+                    <span style={{ color: "var(--accent-brand)" }}>Audit ↗</span>
+                  </div>
+                  <div className="track-pulse-val tnum">{dashboard.totalLessons} valid</div>
+                  <div className="track-pulse-sub tnum" style={{ color: "var(--warning-text)" }}>
+                    {dashboard.quarantinedLessonsCount} blocked before prompt
+                  </div>
+                </button>
+              </div>
+
+              <div className="track-bench-row">
+                <span className="text-xs tnum text-secondary">
+                  Sample: <strong className="text-primary">n={dashboard.evaluatedCount}</strong> · 95% Wilson CI:{" "}
+                  <strong className="text-primary">[{ciLower}%, {ciUpper}%]</strong>
+                </span>
+
+                <div className="chapters-tabs">
+                  <button
+                    type="button"
+                    className={`chapter-tab-btn ${activeBenchTab === "trajectory" ? "active" : ""}`}
+                    onClick={() => toggleBenchTab("trajectory")}
+                  >
+                    Equity Curve ({longPayoffLabel})
+                  </button>
+                  <button
+                    type="button"
+                    className={`chapter-tab-btn ${activeBenchTab === "baselines" ? "active" : ""}`}
+                    onClick={() => toggleBenchTab("baselines")}
+                  >
+                    Naive Baselines
+                  </button>
+                  <button
+                    type="button"
+                    className={`chapter-tab-btn ${activeBenchTab === "calibration" ? "active" : ""}`}
+                    onClick={() => toggleBenchTab("calibration")}
+                  >
+                    Calibration &amp; Brier
+                  </button>
                 </div>
               </div>
             </section>
-          )}
 
-          {/* Paginated Historical Ledger */}
-          <section className="history-section">
-            <header className="history-header">
-              <div>
-                <h2 className="history-title">Session History ({dashboard.reviews.length})</h2>
-              </div>
-              <div className="filter-tabs">
-                <button
-                  className={`filter-tab-btn font-mono ${filter === "all" ? "active" : ""}`}
-                  onClick={() => { setFilter("all"); setHistoryPage(1); }}
-                >
-                  All ({dashboard.reviews.length})
-                </button>
-                <button
-                  className={`filter-tab-btn font-mono ${filter === "matched" ? "active" : ""}`}
-                  onClick={() => { setFilter("matched"); setHistoryPage(1); }}
-                >
-                  Hit ({dashboard.wins})
-                </button>
-                <button
-                  className={`filter-tab-btn font-mono ${filter === "missed" ? "active" : ""}`}
-                  onClick={() => { setFilter("missed"); setHistoryPage(1); }}
-                >
-                  Miss ({dashboard.evaluatedCount - dashboard.wins})
-                </button>
-              </div>
-            </header>
-            <div className="table-wrapper desktop-table-wrapper">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Call (06:55)</th>
-                    <th>Close (16:00)</th>
-                    <th>Return</th>
-                    <th>Foreign Flow</th>
-                    <th>Sectors (Scorable)</th>
-                    <th>Score</th>
-                    <th>Verdict</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {paginatedReviews.map((review) => (
-                    <HistoryRow
-                      key={review.date}
-                      review={review}
-                      isSelected={activeReview?.date === review.date}
-                      onSelectSession={(d) => setSelectedDate(d)}
-                    />
-                  ))}
-                  {paginatedReviews.length === 0 && (
-                    <tr>
-                      <td colSpan="8" className="text-muted" style={{ textAlign: "center", padding: "24px 0" }}>
-                        No sessions match the selected filter.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mobile-cards-list">
-              {paginatedReviews.map((review) => (
-                <div
-                  key={review.date}
-                  className={`mobile-history-card ${activeReview?.date === review.date ? "selected-session" : ""}`}
-                  onClick={() => setSelectedDate(review.date)}
-                >
-                  <div className="mobile-card-top">
-                    <span className="font-mono text-xs font-bold">{formatHeaderDate(review.date)}</span>
-                    <StatusBadge correct={review.ihsg_correct} isPending={review.isPendingReview} size="sm" />
-                  </div>
-                  <div className="mobile-card-comparison">
-                    <div className="mobile-card-col">
-                      <span className="mobile-card-label font-mono">CALL:</span>
-                      <DirectionBadge direction={review.ihsg_predicted} />
-                      {review.ihsg_confidence && <span className="font-mono text-xs text-muted">({review.ihsg_confidence}%)</span>}
-                    </div>
-                    <div className="mobile-card-arrow">──►</div>
-                    <div className="mobile-card-col">
-                      <span className="mobile-card-label font-mono">ACTUAL:</span>
-                      <DirectionBadge direction={review.isPendingReview ? "PENDING" : review.ihsg_actual} />
-                      {!review.isPendingReview && (
-                        <span className={`font-mono text-xs font-semibold ${Number(review.ihsg_actual_pct) >= 0 ? "text-matched" : "text-missed"}`}>
-                          {formatPct(review.ihsg_actual_pct)}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="mobile-card-bottom font-mono text-xs">
-                    <span>Flow: {formatFlowLabel(review.foreign_flow_actual)}</span>
-                    <span>Score: {formatNumber(review.accuracy_score)}%</span>
-                  </div>
+            {/* 6. Airy Borderless Session Ledger */}
+            <section className="stage-card ledger-card" aria-label="Session evaluation ledger">
+              <header className="ledger-head">
+                <div>
+                  <h2 className="text-base font-semibold text-primary">Session ledger ({dashboard.reviews.length})</h2>
+                  <p className="text-xs text-tertiary">Verified trading sessions · click row for details or load into stage</p>
                 </div>
-              ))}
-              {paginatedReviews.length === 0 && (
-                <div className="font-mono text-xs text-muted text-center py-4">
-                  No sessions match the selected filter.
+                <div className="chapters-tabs">
+                  <button
+                    type="button"
+                    className={`chapter-tab-btn ${filter === "all" ? "active" : ""}`}
+                    onClick={() => { setFilter("all"); setHistoryPage(1); }}
+                  >
+                    All ({dashboard.reviews.length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`chapter-tab-btn ${filter === "matched" ? "active" : ""}`}
+                    onClick={() => { setFilter("matched"); setHistoryPage(1); }}
+                  >
+                    Matched ({dashboard.wins})
+                  </button>
+                  <button
+                    type="button"
+                    className={`chapter-tab-btn ${filter === "missed" ? "active" : ""}`}
+                    onClick={() => { setFilter("missed"); setHistoryPage(1); }}
+                  >
+                    Missed ({dashboard.evaluatedCount - dashboard.wins})
+                  </button>
+                </div>
+              </header>
+
+              <div className="desktop-table-wrapper" style={{ overflowX: "auto" }}>
+                <table className="ledger-table">
+                  <thead>
+                    <tr>
+                      <th style={{ textAlign: "left" }}>Date</th>
+                      <th style={{ textAlign: "left" }}>06:55 Call</th>
+                      <th style={{ textAlign: "left" }}>16:00 Close</th>
+                      <th style={{ textAlign: "left" }}>Foreign Flow</th>
+                      <th style={{ textAlign: "right" }}>Return</th>
+                      <th style={{ textAlign: "right" }}>Sectors</th>
+                      <th style={{ textAlign: "right" }}>Score</th>
+                      <th style={{ textAlign: "right" }}>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {paginatedReviews.map((review) => (
+                      <HistoryRow
+                        key={review.date}
+                        review={review}
+                        isSelected={activeReview?.date === review.date}
+                        onSelectSession={(d) => setSelectedDate(d)}
+                      />
+                    ))}
+                    {paginatedReviews.length === 0 && (
+                      <tr>
+                        <td colSpan="8" className="text-muted" style={{ textAlign: "center", padding: "24px 0" }}>
+                          No sessions match the selected filter.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mobile-cards-list">
+                {paginatedReviews.map((review) => {
+                  const isPending = Boolean(review.isPendingReview);
+                  const vc = isPending ? "var(--warning-text)" : review.ihsg_correct ? "var(--matched-text)" : "var(--missed-text)";
+                  return (
+                    <div
+                      key={review.date}
+                      className={`mobile-history-card ${activeReview?.date === review.date ? "selected-session" : ""}`}
+                      style={{ borderRadius: "14px" }}
+                      onClick={() => {
+                        setSelectedDate(review.date);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                    >
+                      <div className="mobile-card-top">
+                        <span className="tnum text-xs font-semibold">{formatHeaderDate(review.date)}</span>
+                        <span className="ledger-status-inline" style={{ color: vc }}>
+                          <span className="ledger-status-dot" aria-hidden="true" />
+                          <span>{isPending ? "Live" : review.ihsg_correct ? "Matched" : "Missed"}</span>
+                        </span>
+                      </div>
+                      <div className="mobile-card-comparison" style={{ borderRadius: "10px" }}>
+                        <div className="mobile-card-col">
+                          <span className="text-xs text-tertiary">Call:</span>
+                          <strong style={{ fontSize: "12.5px" }}>{review.ihsg_predicted || "Neutral"}</strong>
+                          {review.ihsg_confidence && <span className="tnum text-xs text-muted">{review.ihsg_confidence}%</span>}
+                        </div>
+                        <div className="mobile-card-col">
+                          <span className="text-xs text-tertiary">Close:</span>
+                          <strong style={{ fontSize: "12.5px" }}>{isPending ? "Pending" : review.ihsg_actual}</strong>
+                          {!isPending && (
+                            <span className={`tnum text-xs font-semibold ${Number(review.ihsg_actual_pct) >= 0 ? "text-matched" : "text-missed"}`}>
+                              {formatPct(review.ihsg_actual_pct)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="mobile-card-bottom tnum text-xs">
+                        <span>Flow: {formatFlowLabel(review.foreign_flow_actual)}</span>
+                        <span>Score: {formatNumber(review.accuracy_score)}%</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {filteredReviews.length > HISTORY_PAGE_SIZE && (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    paddingTop: "10px",
+                    flexWrap: "wrap",
+                    gap: "10px",
+                  }}
+                >
+                  <span className="tnum text-xs text-secondary">
+                    Showing {(safeHistoryPage - 1) * HISTORY_PAGE_SIZE + 1}–{Math.min(safeHistoryPage * HISTORY_PAGE_SIZE, filteredReviews.length)} of {filteredReviews.length} sessions
+                  </span>
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <button
+                      type="button"
+                      className="scrubber-step-btn"
+                      disabled={safeHistoryPage <= 1}
+                      onClick={() => setHistoryPage((p) => Math.max(1, p - 1))}
+                    >
+                      ← Prev
+                    </button>
+                    <span className="tnum text-xs text-primary">
+                      Page {safeHistoryPage} of {totalHistoryPages}
+                    </span>
+                    <button
+                      type="button"
+                      className="scrubber-step-btn"
+                      disabled={safeHistoryPage >= totalHistoryPages}
+                      onClick={() => setHistoryPage((p) => Math.min(totalHistoryPages, p + 1))}
+                    >
+                      Next →
+                    </button>
+                  </div>
                 </div>
               )}
-            </div>
-
-            {filteredReviews.length > HISTORY_PAGE_SIZE && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  padding: "12px 16px",
-                  borderTop: "1px solid var(--border-subtle)",
-                  background: "var(--surface-subtle)",
-                  flexWrap: "wrap",
-                  gap: "10px",
-                }}
-              >
-                <span className="font-mono text-xs text-secondary">
-                  Showing {(safeHistoryPage - 1) * HISTORY_PAGE_SIZE + 1}–{Math.min(safeHistoryPage * HISTORY_PAGE_SIZE, filteredReviews.length)} of {filteredReviews.length} sessions
-                </span>
-                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                  <button
-                    type="button"
-                    className="filter-tab-btn font-mono"
-                    disabled={safeHistoryPage <= 1}
-                    onClick={() => setHistoryPage((p) => Math.max(1, p - 1))}
-                    style={{ opacity: safeHistoryPage <= 1 ? 0.45 : 1, cursor: safeHistoryPage <= 1 ? "default" : "pointer" }}
-                  >
-                    ← Prev
-                  </button>
-                  <span className="font-mono text-xs text-primary" style={{ padding: "0 8px" }}>
-                    Page {safeHistoryPage} of {totalHistoryPages}
-                  </span>
-                  <button
-                    type="button"
-                    className="filter-tab-btn font-mono"
-                    disabled={safeHistoryPage >= totalHistoryPages}
-                    onClick={() => setHistoryPage((p) => Math.min(totalHistoryPages, p + 1))}
-                    style={{ opacity: safeHistoryPage >= totalHistoryPages ? 0.45 : 1, cursor: safeHistoryPage >= totalHistoryPages ? "default" : "pointer" }}
-                  >
-                    Next →
-                  </button>
-                </div>
-              </div>
-            )}
-          </section>
-        </div>
+            </section>
+          </>
         )}
 
         {currentView === "lessons" && (
-          <LessonsDatabaseView theme={theme} toggleTheme={toggleTheme} />
+          <LessonsDatabaseView theme={theme} toggleTheme={toggleTheme} embedded={true} />
         )}
 
         {currentView === "telemetry" && (
-          <ExecutionTelemetryView theme={theme} toggleTheme={toggleTheme} />
+          <ExecutionTelemetryView theme={theme} toggleTheme={toggleTheme} embedded={true} />
         )}
       </main>
 
+      {/* Floating Glass Bottom Dock (Fey / Arc Style) */}
+      <div className="floating-dock-wrap">
+        <nav className="floating-dock" aria-label="Primary Workspace Dock">
+          <button
+            type="button"
+            className={`dock-btn ${currentView === "market" && activeBenchTab !== "trajectory" ? "active" : ""}`}
+            onClick={() => {
+              setCurrentView("market");
+              setActiveBenchTab(null);
+            }}
+          >
+            Stage
+          </button>
+
+          <button
+            type="button"
+            className={`dock-btn tnum ${currentView === "market" && activeBenchTab === "trajectory" ? "active" : ""}`}
+            onClick={() => {
+              setCurrentView("market");
+              setActiveBenchTab((prev) => (prev === "trajectory" ? null : "trajectory"));
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
+            Payoff<span className="dock-extra"> ({longPayoffLabel})</span>
+          </button>
+
+          <button
+            type="button"
+            className={`dock-btn tnum ${currentView === "lessons" ? "active" : ""}`}
+            onClick={() => setCurrentView("lessons")}
+          >
+            Memory<span className="dock-extra"> · {dashboard.totalLessons}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`dock-btn ${currentView === "telemetry" ? "active" : ""}`}
+            onClick={() => setCurrentView("telemetry")}
+          >
+            Telemetry
+          </button>
+
+          <button
+            type="button"
+            className="dock-btn mono"
+            onClick={() => setCmdOpen(true)}
+            aria-label="Open command search"
+            title="Quick Jump (Ctrl+K / Cmd+K)"
+          >
+            ⌘K
+          </button>
+        </nav>
+      </div>
+
+      {/* Slide-out Sheets & Modals */}
       <SideSheet
         isOpen={briefModalOpen}
         onClose={() => setBriefModalOpen(false)}
@@ -1896,11 +1603,11 @@ export default function Dashboard() {
         maxWidth="760px"
       >
         {briefLoading ? (
-          <div style={{ padding: "32px", textAlign: "center", color: "var(--text-secondary)", fontFamily: "monospace" }}>
+          <div style={{ padding: "32px", textAlign: "center", color: "var(--text-secondary)" }}>
             Loading morning brief...
           </div>
         ) : (
-          <article className="markdown-document-body" style={{ lineHeight: 1.6, fontSize: "13px", padding: "16px 20px" }}>
+          <article className="markdown-document-body" style={{ lineHeight: 1.6, fontSize: "13.5px", padding: "16px 20px" }}>
             <RenderBriefMarkdown markdown={briefMarkdown} sources={briefSources} />
           </article>
         )}
@@ -1971,41 +1678,29 @@ export default function Dashboard() {
         }}
       />
 
-      <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
-        <button
-          type="button"
-          className={`mobile-nav-item ${currentView === "market" ? "active" : ""}`}
-          onClick={() => setCurrentView("market")}
-        >
-          <svg className="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-            <line x1="3" y1="9" x2="21" y2="9" />
-            <line x1="9" y1="21" x2="9" y2="9" />
-          </svg>
-          <span>Market</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-nav-item ${currentView === "lessons" ? "active" : ""}`}
-          onClick={() => setCurrentView("lessons")}
-        >
-          <svg className="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-          </svg>
-          <span>Memory</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-nav-item ${currentView === "telemetry" ? "active" : ""}`}
-          onClick={() => setCurrentView("telemetry")}
-        >
-          <svg className="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-          </svg>
-          <span>Telemetry</span>
-        </button>
-      </nav>
+      <CommandPalette
+        isOpen={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        reviews={dashboard.reviews}
+        onSelectSession={(date) => {
+          setCurrentView("market");
+          setSelectedDate(date);
+        }}
+        onSelectView={(view) => setCurrentView(view)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenPayoff={() => {
+          setCurrentView("market");
+          setActiveBenchTab("trajectory");
+        }}
+        onOpenDrawer={(kind) => {
+          if (kind === "lineage") setLineageOpen(true);
+          else if (kind === "status") setPipelineStatusOpen(true);
+          else if (kind === "methodology") setMethodologyOpen(true);
+        }}
+        formatHeaderDate={formatHeaderDate}
+        formatPct={formatPct}
+      />
     </div>
   );
 }
