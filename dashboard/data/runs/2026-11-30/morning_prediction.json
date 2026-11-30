@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-30",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 63,
+  "foreign_flow_signal": "Accumulation",
+  "foreign_flow_net": "Net Buy Rp 1.01 Triliun (total market), with Net Buy Rp 769.18 Miliar in the regular market (src_ea8a34256a, src_d6c2441353).",
+  "sector_bullish": [
+    "Basic Materials",
+    "Energy",
+    "Financials (Banking)",
+    "Utilities & Fertilizers"
+  ],
+  "sector_bearish": [
+    "Technology",
+    "Aviation",
+    "Pharmaceutical",
+    "Property",
+    "Nickel Mining",
+    "Gas Upstream"
+  ],
+  "sector_neutral": [
+    "Consumer Non-Cyclicals"
+  ],
+  "recommended_tickers": [
+    "BBCA",
+    "GOTO",
+    "ICBP",
+    "AMMN",
+    "BRMS",
+    "BRPT",
+    "DGIK",
+    "TPIA"
+  ],
+  "key_risk": "",
+  "commodities_predicted": {
+    "Oil": "bullish",
+    "Coal": "bullish",
+    "Nickel": "bearish",
+    "Natural Gas": "bearish"
+  },
+  "evidence_ids": [
+    "src_09db52cdc2",
+    "src_170bf820e5",
+    "src_1c349924dc",
+    "src_2768d80cb8",
+    "src_4ad1d115cf",
+    "src_4b40afb308",
+    "src_872d598f6f",
+    "src_b38db05ecd",
+    "src_b9833e8a04",
+    "src_d6c2441353",
+    "src_ea8a34256a",
+    "src_f356904292"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 38.8,
+  "lock_hash": "e8431f6ea2dee028",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-11-30",
+  "created_at": "2026-11-30T07:32:41+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-11-30T07:32:41+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
