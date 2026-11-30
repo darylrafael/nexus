@@ -6,8 +6,8 @@
   "ihsg_actual_pct": 1.84,
   "ihsg_correct": false,
   "foreign_flow_predicted": "Distribution",
-  "foreign_flow_actual": "Unknown",
-  "foreign_flow_correct": null,
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": false,
   "sector_accuracy": {
     "Energy (Oil & Gas Upstream)": true,
     "Basic Materials (Gas Upstream)": true,
@@ -21,8 +21,8 @@
     "Consumer Goods (Poultry & Animal Feed)": null,
     "Infrastructure (Toll Road)": null
   },
-  "error_rate_pct": 63,
-  "accuracy_score": 37,
+  "error_rate_pct": 70,
+  "accuracy_score": 30,
   "rca_unanticipated": [
     "IHSG closed significantly bullish (+1.84%) despite a bearish prediction.",
     "Sektor jasa akademik dan pendidikan menguat 2.33%, tidak disebutkan dalam brief.",
@@ -136,9 +136,9 @@
   "market_regime": "BULLISH_TREND",
   "data_quality": {
     "overall_valid": true,
-    "ohlc_valid": false,
-    "flow_verified": false,
-    "flow_reason": "date_mismatch_rejected",
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
     "fx_reliable": false,
     "spot_usdidr_change_pct": -0.273,
     "stored_usdidr_change_pct": 0.285,

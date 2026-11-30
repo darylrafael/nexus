@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-30",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 63,
+  "ihsg_actual": "Bullish",
+  "ihsg_actual_pct": 1.05,
+  "ihsg_correct": false,
+  "foreign_flow_predicted": "Accumulation",
+  "foreign_flow_actual": "Accumulation",
+  "foreign_flow_correct": true,
+  "sector_accuracy": {
+    "Basic Materials": null,
+    "Energy": null,
+    "Financials (Banking)": null,
+    "Utilities & Fertilizers": null,
+    "Technology": null,
+    "Aviation": null,
+    "Pharmaceutical": true,
+    "Property": null,
+    "Nickel Mining": null,
+    "Gas Upstream": null,
+    "Consumer Non-Cyclicals": null
+  },
+  "error_rate_pct": 50,
+  "accuracy_score": 50,
+  "rca_unanticipated": [
+    "Strong performance of the Infrastructure sector (+2.69%), which was not mentioned in the brief's sector predictions.",
+    "Positive global news regarding India's economy expanding 7.9% in Q2, which was not mentioned in the brief."
+  ],
+  "rca_overestimated": [
+    "The overall bearish signal for IHSG (predicted with 63% confidence) was overestimated, as IHSG closed bullish (+1.05%).",
+    "The negative market impact of a weakened Rupiah was overestimated, as IHSG closed bullish despite Rupiah weakening by +3.823%."
+  ],
+  "rca_underestimated": [
+    "The significant bullish momentum from key sectors like Infrastructure (+2.69%), Energy (+2.67%), and Basic Materials (+1.94%) was underestimated.",
+    "The impact of strong foreign accumulation (Net Buy Rp 769.18 Miliar in the regular market) in driving the IHSG higher was underestimated.",
+    "The strong rallies of individual large-cap stocks such as MDKA (+10.22%), WIFI (+9.88%), and PWON (+8.33%) were underestimated."
+  ],
+  "rca_info_delay": [
+    "News regarding India's economy expanding 7.9% in Q2 was published at 10:37:34 GMT, after the morning brief would have been finalized.",
+    "Detailed sector performance and top mover data, such as the Kontan.co.id article at 09:08:33 GMT, became available after market open."
+  ],
+  "rca_inverse_correlation": [
+    "The morning brief predicted a 'Bearish' market impact due to a 'Weakened Rupiah'. However, despite the Rupiah weakening by +3.823%, the IHSG closed 'Bullish' (+1.05%), indicating that the expected negative correlation was offset by other positive market drivers."
+  ],
+  "lessons": [
+    "Ketika Rupiah melemah secara signifikan (+3.823%), tetapi sektor-sektor kunci seperti Infrastruktur (+2.69%), Energi (+2.67%), dan Barang Baku (+1.94%) menunjukkan penguatan yang kuat, maka IHSG dapat tetap ditutup bullish (+1.05%).",
+    "Ketika sinyal IHSG diprediksi bearish (63% confidence), tetapi terjadi akumulasi asing yang kuat (Net Buy Rp 769.18 Miliar di pasar reguler) dan reli saham-saham berkapitalisasi besar seperti MDKA (+10.22%), maka IHSG dapat berbalik arah menjadi bullish (+1.05%)."
+  ],
+  "summary": "Despite a morning prediction of a bearish IHSG and a significantly weakened Rupiah, the market closed bullish (+1.05%) driven by strong foreign accumulation and rallies in key sectors like Infrastructure, Energy, and Basic Materials, offsetting the expected negative impact of currency depreciation.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18385.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 83.74,
+      "previous_close": 83.08,
+      "change_pct": 0.79,
+      "signal": "Up",
+      "retrieved_at": "2026-11-30T20:00:57+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-11-30"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 88.89,
+      "previous_close": 95.44,
+      "change_pct": -6.86,
+      "signal": "Down",
+      "retrieved_at": "2026-11-30T20:00:57+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-11-30"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.41,
+      "previous_close": 3.49,
+      "change_pct": -2.35,
+      "signal": "Down",
+      "retrieved_at": "2026-11-30T20:00:57+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-11-30"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-11-30T20:01:01+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-11-30 | 0d ago | TRUSTED] Surplus Neraca Dagang RI Diproyeksi Susut Jadi US$ 587 Juta per Oktober 2026\nUS$ 587 Juta per Oktober 2026 Senin, 30 November 2026 … minyak kelapa sawit mentah (crude palm oil/CPO) dan logam (metals).\nSource: https://nasional.kontan.co.id/news/surplus-neraca-dagang-ri-diproyeksi-susut-jadi-us-587-juta-per-oktober-2026\nSource ID: src_55ebaa0b8c\n\n[Mon, 30 Nov 2026 04:00:00 GMT | freshness: unknown | TRUSTED] OCE BRI Proyeksi Ekonomi RI Tumbuh Maksimal 5,28% di 2027 - Bisnis.com\nmentah (crude palm oil/CPO). harga minyak dunia berisiko kembali menembus US$100 per ba\nSource IDs: src_55ebaa0b8c, src_fc7ed99cce, src_02277eb682, src_a9519914df",
+      "source_ids": [
+        "src_55ebaa0b8c",
+        "src_fc7ed99cce",
+        "src_02277eb682",
+        "src_a9519914df"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-11-30T20:01:03+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-11-30 | 0d ago | TRUSTED] Copper Price Drops to US$5.63 /Pound (Monday, 30 November 2026)\nAmid rising nickel and aluminium prices in November 2026, benchmark copper prices instead underwent a downward correction. as reported by Katadata \"benchmark copper and gold prices recorded declines in the second half of this month.\"\n\nThe global copper market is projected to face a significant deficit starting 2028. This condition may affect the price movement of this commodity. as reported by Katadata \"Copper will face a large long-term supply deficit starting 2028,\" [...] #### What is Copper and W\nSource IDs: src_f9e43d39f3, src_c3db251953, src_abe284c4aa, src_1302b39b16",
+      "source_ids": [
+        "src_f9e43d39f3",
+        "src_c3db251953",
+        "src_abe284c4aa",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-11-30T20:01:05+07:00"
+    }
+  },
+  "market_regime": "BULLISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
+    "fx_reliable": false,
+    "spot_usdidr_change_pct": 0.492,
+    "stored_usdidr_change_pct": 3.823,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": 3.823,
+  "rupiah_signal": "Weakened"
+}

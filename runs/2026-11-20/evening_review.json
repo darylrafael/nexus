@@ -130,7 +130,7 @@
   "market_regime": "BEARISH_TREND",
   "data_quality": {
     "overall_valid": true,
-    "ohlc_valid": false,
+    "ohlc_valid": true,
     "flow_verified": true,
     "flow_reason": "classified_successfully",
     "fx_reliable": false,

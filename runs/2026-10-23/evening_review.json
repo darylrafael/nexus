@@ -6,8 +6,8 @@
   "ihsg_actual_pct": 0.95,
   "ihsg_correct": false,
   "foreign_flow_predicted": "Distribution",
-  "foreign_flow_actual": "Unknown",
-  "foreign_flow_correct": null,
+  "foreign_flow_actual": "Distribution",
+  "foreign_flow_correct": true,
   "sector_accuracy": {
     "Energy": true,
     "Transportation & Logistics": null,
@@ -20,8 +20,8 @@
     "Properti": null,
     "Industri": false
   },
-  "error_rate_pct": 88,
-  "accuracy_score": 12,
+  "error_rate_pct": 70,
+  "accuracy_score": 30,
   "rca_unanticipated": [
     "BI Perpanjang DP 0 Persen Kredit Mobil dan Motor Sampai 2027",
     "Pemprov Jateng Gandeng TNI Polri untuk Kawal Investasi",
@@ -135,9 +135,9 @@
   "market_regime": "BULLISH_TREND",
   "data_quality": {
     "overall_valid": true,
-    "ohlc_valid": false,
-    "flow_verified": false,
-    "flow_reason": "date_mismatch_rejected",
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
     "fx_reliable": true,
     "spot_usdidr_change_pct": 0.0,
     "stored_usdidr_change_pct": -0.017,

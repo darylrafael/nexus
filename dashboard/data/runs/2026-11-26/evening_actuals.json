@@ -180,9 +180,9 @@
   "divergence_alert": null,
   "data_quality": {
     "overall_valid": true,
-    "ohlc_valid": false,
+    "ohlc_valid": true,
     "flow_verified": false,
-    "flow_reason": "no_flow_figure_found",
+    "flow_reason": "no_matching_date",
     "fx_reliable": false,
     "spot_usdidr_change_pct": 0.191,
     "stored_usdidr_change_pct": 0.719,

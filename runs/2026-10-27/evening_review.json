@@ -6,8 +6,8 @@
   "ihsg_actual_pct": -1.99,
   "ihsg_correct": true,
   "foreign_flow_predicted": "Accumulation",
-  "foreign_flow_actual": "Unknown",
-  "foreign_flow_correct": null,
+  "foreign_flow_actual": "Distribution",
+  "foreign_flow_correct": false,
   "sector_accuracy": {
     "Energy": false,
     "Banking": null,
@@ -15,8 +15,8 @@
     "Petrochemical": null,
     "Airlines & Shipping": null
   },
-  "error_rate_pct": 38,
-  "accuracy_score": 62,
+  "error_rate_pct": 50,
+  "accuracy_score": 50,
   "rca_unanticipated": [
     "Unjuk Rasa Aliansi Lampung Melawan"
   ],
@@ -133,9 +133,9 @@
   "market_regime": "BEARISH_TREND",
   "data_quality": {
     "overall_valid": true,
-    "ohlc_valid": false,
-    "flow_verified": false,
-    "flow_reason": "date_mismatch_rejected",
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
     "fx_reliable": true,
     "spot_usdidr_change_pct": -0.497,
     "stored_usdidr_change_pct": -0.31,

@@ -6,8 +6,8 @@
   "ihsg_actual_pct": -3.78,
   "ihsg_correct": true,
   "foreign_flow_predicted": "Distribution",
-  "foreign_flow_actual": "Unknown",
-  "foreign_flow_correct": null,
+  "foreign_flow_actual": "Distribution",
+  "foreign_flow_correct": true,
   "sector_accuracy": {
     "Plantation": null,
     "Mining (Nickel)": true,
@@ -135,9 +135,9 @@
   "market_regime": "BEARISH_TREND",
   "data_quality": {
     "overall_valid": true,
-    "ohlc_valid": false,
-    "flow_verified": false,
-    "flow_reason": "date_mismatch_rejected",
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
     "fx_reliable": true,
     "spot_usdidr_change_pct": -0.028,
     "stored_usdidr_change_pct": 0.144,

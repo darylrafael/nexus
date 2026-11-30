@@ -137,7 +137,7 @@
   "market_regime": "BULLISH_TREND",
   "data_quality": {
     "overall_valid": true,
-    "ohlc_valid": false,
+    "ohlc_valid": true,
     "flow_verified": false,
     "flow_reason": "no_flow_figure_found",
     "fx_reliable": true,

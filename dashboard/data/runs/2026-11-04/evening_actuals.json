@@ -166,9 +166,9 @@
   "divergence_alert": null,
   "data_quality": {
     "overall_valid": true,
-    "ohlc_valid": false,
+    "ohlc_valid": true,
     "flow_verified": false,
-    "flow_reason": "date_mismatch_rejected",
+    "flow_reason": "no_flow_figure_found",
     "fx_reliable": false,
     "spot_usdidr_change_pct": 0.083,
     "stored_usdidr_change_pct": 3.909,
