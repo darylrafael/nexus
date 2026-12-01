@@ -136,11 +136,11 @@ export default function ConfrontationHero({
           <div className="duel-date-chip tnum">{formatHeaderDate(review.date)}</div>
         </div>
 
-        {/* Right Wing: 16:00 IDX Market Close */}
+        {/* Right Wing: 16:00 IDX Market Close (or Prior Close Reference while session active) */}
         <div className="duel-wing duel-wing-right">
           <div className="duel-eyebrow">
-            <span>16:00 WIB · Closing auction</span>
-            <span className="duel-dot" style={{ backgroundColor: 'var(--text-tertiary)' }} aria-hidden="true" />
+            <span>{isPending ? 'Prior close reference' : '16:00 WIB · Closing auction'}</span>
+            <span className="duel-dot" style={{ backgroundColor: isPending ? 'var(--warning-text)' : 'var(--text-tertiary)' }} aria-hidden="true" />
           </div>
 
           <div className="duel-index-display tnum">
@@ -155,7 +155,9 @@ export default function ConfrontationHero({
             }}
           >
             {isPending
-              ? 'Awaiting 16:00 close & 20:00 audit'
+              ? (review.previous_close_date
+                ? `Prior close (${formatHeaderDate(review.previous_close_date)}) · Awaiting 20:00 WIB audit`
+                : 'Prior close · Awaiting 20:00 WIB audit')
               : hasPct
                 ? `${actualRaw} · ${formatPct(pctNum)} (${bpsNum > 0 ? `+${bpsNum}` : bpsNum} bps)`
                 : actualRaw}

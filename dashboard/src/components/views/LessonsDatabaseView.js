@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import SideSheet from '../common/SideSheet';
 import EvidenceDrawer from '../memory-heuristics/EvidenceDrawer';
+import { InlineStageLoader } from '../stage/StageLoader';
 
 const DOMAIN_STYLES = {
   'Monetary Policy': { color: 'var(--accent-brand)', bg: 'var(--accent-soft)', border: 'var(--accent-border)' },
@@ -140,7 +141,11 @@ export default function LessonsDatabaseView({ theme, toggleTheme, embedded = fal
   };
 
   if (loading) {
-    return <main className="center-state">Loading memory &amp; heuristics...</main>;
+    return (
+      <main className="center-state">
+        <InlineStageLoader label="Syncing memory &amp; heuristics vault..." />
+      </main>
+    );
   }
 
   if (error) {

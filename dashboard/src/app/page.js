@@ -14,6 +14,7 @@ import KpiDetailModal from "../components/market-intelligence/KpiDetailModal";
 import SessionScrubber from "../components/stage/SessionScrubber";
 import ConfrontationHero from "../components/stage/ConfrontationHero";
 import CommandPalette from "../components/stage/CommandPalette";
+import StageLoader, { InlineStageLoader } from "../components/stage/StageLoader";
 
 const formatPct = (value) => {
   const num = Number(value);
@@ -370,7 +371,7 @@ function MacroPulse({ review }) {
     <div className="thesis-block">
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
         <span className="thesis-label is-audit">Cross-asset &amp; liquidity</span>
-        <span className="text-xs text-tertiary">Close snapshot</span>
+        <span className="text-xs text-tertiary">{review?.isPendingReview ? "Prior close snapshot" : "Close snapshot"}</span>
       </div>
       <div className="macro-tape-strip">
         <div className="macro-tape-row liquidity-row">
@@ -394,8 +395,12 @@ function MacroPulse({ review }) {
             <div className="macro-cell-val tnum">
               {isUsdNumeric ? `Rp ${formatNumber(usdidr)}` : (usdidr && usdidr !== "Illustrative" ? String(usdidr) : "Unavailable")}
             </div>
-            <div className="macro-cell-sub">
-              {review?.isPendingReview ? "Prev close ref" : "Session close"}
+            <div className="macro-cell-sub tnum">
+              {review?.isPendingReview
+                ? (review?.previous_close_date ? `Prior close (${formatHeaderDate(review.previous_close_date)})` : "Prior close ref")
+                : (Number.isFinite(Number(review?.usdidr_change_pct)) && Math.abs(Number(review.usdidr_change_pct)) <= 2.5
+                    ? `${formatPct(review.usdidr_change_pct)} 1D · ${review?.usdidr_change_source === "consecutive_spot_close" ? "Spot close" : "Session close"}`
+                    : "Session close")}
             </div>
           </div>
         </div>
@@ -1008,7 +1013,7 @@ export default function Dashboard() {
   }, [filteredReviews, safeHistoryPage]);
 
   if (loading) {
-    return <main className="center-state">Loading market intelligence...</main>;
+    return <StageLoader label="Syncing IDX accountability ledger..." />;
   }
 
   if (error || !dashboard) {
@@ -1637,8 +1642,8 @@ export default function Dashboard() {
         maxWidth="760px"
       >
         {briefLoading ? (
-          <div style={{ padding: "32px", textAlign: "center", color: "var(--text-secondary)" }}>
-            Loading morning brief...
+          <div style={{ padding: "24px 16px" }}>
+            <InlineStageLoader label="Retrieving 06:55 WIB morning brief..." />
           </div>
         ) : (
           <article className="markdown-document-body" style={{ lineHeight: 1.6, fontSize: "13.5px", padding: "16px 20px" }}>

@@ -147,3 +147,35 @@ def test_collect_actual_data_foreign_flow_date_mismatch_rejected(monkeypatch):
     assert actuals["foreign_flow_signal"] == "Unknown"
     assert actuals["foreign_flow"].get("reason") in ("no_matching_date", "date_mismatch_rejected")
 
+
+def test_parse_commodity_web_summary_rejects_deltas_earnings_and_wrong_metal():
+    """Reject price deltas ('turun US$1,8'), earnings/YTD percentages, and Lithium rows for Nickel."""
+    coal_delta = _parse_commodity_web_summary(
+        "Coal (Newcastle)",
+        "Harga batu bara Newcastle turun US$1,8 menjadi US$143,15 per ton hari ini.",
+        ["src_c1"],
+    )
+    assert coal_delta["price"] == 143.15
+
+    coal_ytd = _parse_commodity_web_summary(
+        "Coal (Newcastle)",
+        "Newcastle Coal Price 2026: Up 40% This Year at US$150 a Tonne.",
+        ["src_c2"],
+    )
+    assert coal_ytd["change_pct"] is None
+
+    cpo_patami = _parse_commodity_web_summary(
+        "CPO",
+        "TH Plantations 3Q2026 PATAMI Jumps 47.6% to RM35.8 Million on Stronger CPO Prices.",
+        ["src_c3"],
+    )
+    assert cpo_patami["change_pct"] is None
+
+    nickel_lithium = _parse_commodity_web_summary(
+        "Nickel (LME)",
+        "| Industrial-Grade Lithium Carbonate | 13,390.85USD/tonne | -2.53% |",
+        ["src_n1"],
+    )
+    assert nickel_lithium["price"] is None
+    assert nickel_lithium["change_pct"] is None
+

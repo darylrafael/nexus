@@ -89,3 +89,22 @@ def test_wrapper_header_does_not_mask_stale_body_date():
     res = classify_foreign_flow(text, target_date_str="2026-10-15", strict=True)
     assert res["signal"] == "Unknown"
     assert res["reason"] == "date_mismatch_rejected"
+
+
+def test_rejects_midday_sesi1_and_gross_turnover_figures():
+    """Midday Sesi I articles and gross turnover/buy figures must never become Accumulation."""
+    sesi1_text = (
+        "Published 30 Nov 2026: IHSG Sesi I Ditutup Menguat 0,97%. "
+        "Nilai transaksi mencapai Rp6,14 triliun hingga siang hari. "
+        "Investor asing mencatatkan pembelian bersih (net foreign buy) Rp243,17 miliar di seluruh pasar."
+    )
+    res_strict = classify_foreign_flow(sesi1_text, target_date_str="2026-11-30", strict=True)
+    assert res_strict["signal"] == "Unknown"
+    assert res_strict["reason"] == "midday_session_rejected"
+
+    gross_buy_only = (
+        "Published 09 Nov 2026: Total pembelian asing mencapai Rp1,72 triliun, "
+        "sementara penjualan asing Rp1,62 triliun."
+    )
+    res_gross = classify_foreign_flow(gross_buy_only, target_date_str="2026-11-09", strict=True)
+    assert res_gross["signal"] == "Unknown"

@@ -13,56 +13,111 @@ function enrichCommodityMap(commodities) {
   };
   const downWords = /(?:turun|melemah|terkoreksi|merosot|anjlok|terpukul|jatuh|drop|dropped|fell|falls|down|decline|declined|slump|plunge|minus|decrease)/i;
   const upWords = /(?:naik|menguat|melonjak|terangkat|rebound|rose|rises|surge|surged|up|gain|gained|rally|increase)/i;
+  const deltaPrefix = /(?:turun|naik|terkoreksi|merosot|jatuh|fell|rose|dropped|gained|down|up|by)\s*$/i;
+  const nonDailyMarkers = /\b(ytd|year[- ]to[- ]date|this year|yoy|year[- ]on[- ]year|qoq|mom|month[- ]on[- ]month|52[- ]week|annual|monthly|yearly|sepekan|mingguan|patami|laba|profit|revenue|3q\d{2,4}|q[1-4]\d{2,4}|sepanjang tahun|kuartal|bulanan|tahunan|dari awal tahun)\b/i;
+
+  const isPriceInBounds = (val, lowerKey) => {
+    if (!Number.isFinite(val) || val <= 0) return false;
+    if (lowerKey.includes('coal')) return val >= 40 && val <= 500;
+    if (lowerKey.includes('cpo')) return val >= 1500 && val <= 10000;
+    if (lowerKey.includes('nickel')) return val >= 8000 && val <= 50000;
+    if (lowerKey.includes('gas') || lowerKey === 'ng=f') return val >= 1 && val <= 20;
+    if (lowerKey.includes('oil') || lowerKey.includes('wti') || lowerKey.includes('brent')) return val >= 20 && val <= 250;
+    if (lowerKey.includes('gold')) return val >= 800 && val <= 6000;
+    return val <= 100000;
+  };
 
   for (const [key, item] of Object.entries(commodities)) {
     if (!item) continue;
     let name = item.name || key;
+    const lowerKey = (name || key).toLowerCase();
+    const isWebSource = item.source === 'tavily_web' || item.source === 'web' || item.ticker === 'WEB_SEARCH' || !item.ticker;
     let price = item.price;
     let changePct = item.change_pct;
     let signal = item.signal;
     const raw = typeof item.raw === 'string' ? item.raw : '';
 
+    // Always validate pre-stored price bounds (rejects $1.00 Coal, RM 1.3 CPO, $15.5 / $700 Nickel)
+    if (price != null && !isPriceInBounds(Number(price), lowerKey)) {
+      price = null;
+    }
+
+    // Reject Nickel web prices pulled from Lithium Carbonate / Cobalt rows or non-daily corporate earnings pct
+    if (isWebSource) {
+      if (lowerKey.includes('nickel') && raw && /lithium\s+carbonate/i.test(raw)) {
+        const pEsc = price != null ? String(price).replace('.', '\\.') : '';
+        if (!pEsc || new RegExp(`lithium\\s+carbonate[^\\n]{0,45}${pEsc}`, 'i').test(raw) || /13,?390\.85/.test(String(price))) {
+          price = null;
+          changePct = null;
+        }
+      }
+
+      if (changePct != null) {
+        const pctAbs = Math.abs(Number(changePct));
+        if (!Number.isFinite(pctAbs) || pctAbs > 15) {
+          changePct = null;
+        } else if (raw) {
+          const pctStr = String(pctAbs).replace('.', '[.,]');
+          const rawSentences = raw.split(/(?:[!\?\r\n]|(?<!\d)\.(?!\d))+/);
+          const matchingSents = rawSentences.filter((s) => new RegExp(`${pctStr}\\s*%`).test(s));
+          if (matchingSents.some((s) => nonDailyMarkers.test(s.toLowerCase()))) {
+            changePct = null;
+          }
+        }
+      }
+    }
+
     if (raw && !raw.startsWith('Data unavailable:')) {
-      const lowerKey = (name || key).toLowerCase();
       let keywords = [];
       if (lowerKey.includes('coal')) keywords = kwMap.coal;
       else if (lowerKey.includes('cpo')) keywords = kwMap.cpo;
       else if (lowerKey.includes('nickel')) keywords = kwMap.nickel;
 
-      const nonDailyMarkers = /\b(ytd|year[- ]to[- ]date|yoy|year[- ]on[- ]year|qoq|mom|month[- ]on[- ]month|52[- ]week|annual|monthly|yearly|sepanjang tahun|kuartal|bulanan|tahunan|dari awal tahun)\b/i;
-      const isPriceInBounds = (val) => {
-        if (!Number.isFinite(val) || val <= 0) return false;
-        if (lowerKey.includes('coal')) return val >= 20 && val <= 600;
-        if (lowerKey.includes('cpo')) return val >= 1500 && val <= 15000;
-        if (lowerKey.includes('nickel')) return val >= 5000 && val <= 60000;
-        if (lowerKey.includes('oil') || lowerKey.includes('wti') || lowerKey.includes('brent')) return val >= 15 && val <= 250;
-        if (lowerKey.includes('gold')) return val >= 800 && val <= 6000;
-        return val <= 100000;
-      };
-
       const sentences = raw.split(/(?:[!\?\r\n]|(?<!\d)\.(?!\d))+/);
+
+      const parseWebNum = (rawNum) => {
+        let s = String(rawNum || '').trim();
+        if (s.includes(',') && s.includes('.')) {
+          s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+        } else if (/^\d+(?:,\d{1,2})$/.test(s)) {
+          s = s.replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+        const n = parseFloat(s);
+        return Number.isFinite(n) ? n : null;
+      };
 
       if (price == null) {
         for (const sent of sentences) {
           const sentLower = sent.toLowerCase();
           if (nonDailyMarkers.test(sentLower)) continue;
+          if (lowerKey.includes('nickel') && /(?:lithium\s+carbonate|cobalt)/i.test(sentLower)) continue;
           if (keywords.length > 0 && !keywords.some(k => sentLower.includes(k))) continue;
-          const mUsd = sent.match(/(?:USD|\$)\s*([0-9]{1,4}(?:,[0-9]{3})*(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?)/i);
-          if (mUsd) {
-            const candidate = parseFloat(mUsd[1].replace(/,/g, ''));
-            if (isPriceInBounds(candidate)) {
+
+          for (const mUsd of sent.matchAll(/(?:USD|\$)\s*([0-9]{1,4}(?:[.,][0-9]{3})*(?:[.,][0-9]+)?|[0-9]+(?:[.,][0-9]+)?)/gi)) {
+            const idx = mUsd.index ?? 0;
+            const prefix = sent.slice(Math.max(0, idx - 24), idx);
+            if (deltaPrefix.test(prefix)) continue;
+            const candidate = parseWebNum(mUsd[1]);
+            if (candidate != null && isPriceInBounds(candidate, lowerKey)) {
               price = candidate;
               break;
             }
           }
-          const mTon = sent.match(/([0-9]{2,4}(?:\.[0-9]+)?)\s*(?:\/ton|\/MT|USD)/i);
-          if (mTon) {
-            const candidate = parseFloat(mTon[1]);
-            if (isPriceInBounds(candidate)) {
+          if (price != null) break;
+
+          for (const mTon of sent.matchAll(/([0-9]{2,4}(?:[.,][0-9]+)?)\s*(?:\/ton|\/MT|MYR|RM|USD)/gi)) {
+            const idx = mTon.index ?? 0;
+            const prefix = sent.slice(Math.max(0, idx - 24), idx);
+            if (deltaPrefix.test(prefix)) continue;
+            const candidate = parseWebNum(mTon[1]);
+            if (candidate != null && isPriceInBounds(candidate, lowerKey)) {
               price = candidate;
               break;
             }
           }
+          if (price != null) break;
         }
       }
 
@@ -70,11 +125,12 @@ function enrichCommodityMap(commodities) {
         for (const sent of sentences) {
           const sentLower = sent.toLowerCase();
           if (nonDailyMarkers.test(sentLower)) continue;
+          if (lowerKey.includes('nickel') && /(?:lithium\s+carbonate|cobalt)/i.test(sentLower)) continue;
           if (keywords.length > 0 && !keywords.some(k => sentLower.includes(k))) continue;
-          const mPct = sent.match(/([+-]?[0-9]+(?:\.[0-9]+)?)\s*%/);
+          const mPct = sent.match(/([+-]?[0-9]+(?:[.,][0-9]+)?)\s*%/);
           if (mPct) {
             const num = parseFloat(mPct[1].replace(',', '.'));
-            if (!Number.isFinite(num) || Math.abs(num) > 25) continue;
+            if (!Number.isFinite(num) || Math.abs(num) > 15) continue;
             const isExplicit = mPct[1].startsWith('+') || mPct[1].startsWith('-');
             const isDown = downWords.test(sentLower);
             const isUp = upWords.test(sentLower);
@@ -90,15 +146,16 @@ function enrichCommodityMap(commodities) {
           }
         }
       }
+    }
 
-      if (!signal && changePct != null) {
-        signal = changePct > 0 ? 'Up' : (changePct < 0 ? 'Down' : 'Flat');
-      }
+    if (changePct == null && isWebSource) {
+      signal = null;
+    } else if (!signal && changePct != null) {
+      signal = changePct > 0 ? 'Up' : (changePct < 0 ? 'Down' : 'Flat');
     }
 
     let benchmarkLabel = null;
     const nameLower = name.toLowerCase();
-    const isWebSource = item.source === 'tavily_web' || item.source === 'web' || !item.ticker;
     if (nameLower.includes('coal')) {
       benchmarkLabel = isWebSource ? 'Newcastle Thermal Coal (Web Ref)' : 'ICE Newcastle Coal Futures';
     } else if (nameLower.includes('cpo')) {
@@ -303,6 +360,30 @@ export async function GET(request) {
                 if (!data.actual_commodities && actData.commodities) data.actual_commodities = actData.commodities;
                 if (actData.data_quality) data.data_quality = actData.data_quality;
 
+                const effectiveDq = actData.data_quality || data.data_quality;
+                if (
+                  effectiveDq?.fx_reliable === false &&
+                  effectiveDq?.spot_usdidr_change_pct != null &&
+                  Number.isFinite(Number(effectiveDq.spot_usdidr_change_pct))
+                ) {
+                  data.usdidr_change_pct = Number(effectiveDq.spot_usdidr_change_pct);
+                  data.usdidr_change_source = 'consecutive_spot_close';
+                }
+
+                const ffObj = actData.foreign_flow;
+                if (
+                  ffObj &&
+                  typeof ffObj === 'object' &&
+                  ffObj.is_all_market === true &&
+                  typeof ffObj.net_trillion === 'number' &&
+                  typeof ffObj.all_market_net_trillion === 'number' &&
+                  Math.abs(ffObj.net_trillion - ffObj.all_market_net_trillion) > 0.5
+                ) {
+                  data.foreign_flow_actual = 'Unknown';
+                  data.foreign_flow_correct = null;
+                  data.foreign_flow_audit_note = 'Midday / gross turnover figure rejected; closing BEI net flow unverified';
+                }
+
                 if (data.ihsg_atr14 == null) {
                   if (actData.ihsg_atr14 != null) {
                     data.ihsg_atr14 = actData.ihsg_atr14;
@@ -499,6 +580,7 @@ export async function GET(request) {
               foreign_flow_correct: null,
               ihsg_close: previousClose,
               previous_close: previousClose,
+              previous_close_date: sortedPastDates[0] || null,
               ihsg_atr14: yesterdayAtr,
               is_true_atr14: isTrueAtr,
               volatility_label: volatilityLabel,

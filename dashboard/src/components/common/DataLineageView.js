@@ -116,11 +116,13 @@ export default function DataLineageView({ review: reviewProp, activeReview }) {
         : "PENDING";
 
   const fxValidity =
-    dq.fx_consistent === false || dq.fx_reliable === false
-      ? "INVALID"
-      : usdidrDisplay !== "Unavailable"
-        ? "VALID"
-        : "UNAVAILABLE";
+    review.usdidr_change_source === "consecutive_spot_close" && usdidrDisplay !== "Unavailable"
+      ? "VALID"
+      : dq.fx_consistent === false || dq.fx_reliable === false
+        ? "INVALID"
+        : usdidrDisplay !== "Unavailable"
+          ? "VALID"
+          : "UNAVAILABLE";
 
   const sectorValidity =
     dq.sector_data_is_close === false
@@ -153,7 +155,10 @@ export default function DataLineageView({ review: reviewProp, activeReview }) {
       date: review.date,
       retrievalTime: review.isPendingReview ? "Prev Close Ref" : "20:00 WIB",
       validityFlag: fxValidity,
-      note: "Cross-checked against consecutive spot closes; prevents multi-day FX deltas from distorting daily attribution.",
+      note:
+        review.usdidr_change_source === "consecutive_spot_close"
+          ? "Closing spot rate verified; stored single-candle daily % anomaly was normalized against consecutive spot closes."
+          : "Cross-checked against consecutive spot closes; prevents multi-day FX deltas from distorting daily attribution.",
     },
     {
       metric: "Foreign Net Flow (Regular Market)",
@@ -162,11 +167,13 @@ export default function DataLineageView({ review: reviewProp, activeReview }) {
       date: review.date,
       retrievalTime: review.isPendingReview ? "Pending 20:00 WIB" : "20:00 WIB",
       validityFlag: flowValidity,
-      note: dq.flow_reason
-        ? `Verification check returned '${dq.flow_reason}'; metric kept as Unverified and excluded from scoring denominator.`
-        : typeof rawFlowMatch === "string"
-          ? `Calendar check (${rawFlowMatch}). Strict Indonesian D/M/Y calendar matching enforced.`
-          : "Strict Indonesian D/M/Y date verification on Regular Market flow; unverified reports are excluded rather than guessed.",
+      note: review.foreign_flow_audit_note
+        ? review.foreign_flow_audit_note
+        : dq.flow_reason
+          ? `Verification check returned '${dq.flow_reason}'; metric kept as Unverified and excluded from scoring denominator.`
+          : typeof rawFlowMatch === "string"
+            ? `Calendar check (${rawFlowMatch}). Strict Indonesian D/M/Y calendar matching enforced.`
+            : "Strict Indonesian D/M/Y date verification on Regular Market flow; unverified reports are excluded rather than guessed.",
     },
     {
       metric: "Sector Breakdown (11 IDX-IC Indices)",

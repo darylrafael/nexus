@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
 import RunDetailDrawer from '../execution-telemetry/RunDetailDrawer';
+import { InlineStageLoader } from '../stage/StageLoader';
 
 function formatDuration(ms) {
   if (ms === null || ms === undefined) return '—';
@@ -231,7 +232,11 @@ export default function ExecutionTelemetryView({ theme, toggleTheme, embedded = 
   }, [filteredSessions, safePage]);
 
   if (loading) {
-    return <main className="center-state">Loading execution telemetry...</main>;
+    return (
+      <main className="center-state">
+        <InlineStageLoader label="Loading execution telemetry..." />
+      </main>
+    );
   }
 
   if (error) {

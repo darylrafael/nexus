@@ -187,9 +187,29 @@ def _classify_single_foreign_flow(
             "target_date": target_date_str,
         }
 
+    # Reject midday / Sesi I snapshots when strict closing attribution is required
+    midday_re = re.compile(
+        r"\b(?:sesi\s*(?:i|1|pertama)|jeda\s+siang|hingga\s+siang|tengah\s+hari|siang\s+hari|paruh\s+pertama)\b",
+        re.IGNORECASE,
+    )
+    if strict and midday_re.search(text):
+        return {
+            "signal": "Unknown",
+            "net_trillion": None,
+            "raw_figure": None,
+            "reason": "midday_session_rejected",
+            "matched_date": matched_date,
+            "target_date": target_date_str,
+        }
+
+    dir_alts = (
+        r"net\s+foreign\s+buy|net\s+foreign\s+sell|"
+        r"net\s+buy|beli\s+bersih|pembelian\s+bersih|inflow|akumulasi|"
+        r"net\s+sell|jual\s+bersih|penjualan\s+bersih|outflow|distribusi"
+    )
     pattern = (
-        r"(?P<direction>net\s+buy|beli\s+bersih|inflow|akumulasi|net\s+sell|jual\s+bersih|outflow|distribusi)?"
-        r"[^\d\n\r]{0,30}?"
+        rf"(?P<direction>{dir_alts})"
+        r"[^\d\n\r]{0,35}?"
         r"(?:rp\.?|idr)\s*(?P<amount>\d+(?:[.,]\d+)*)\s*(?P<unit>triliun|trillion|miliar|milyar|billion|[tmb])\b"
     )
 
@@ -198,9 +218,18 @@ def _classify_single_foreign_flow(
         pattern_rev = (
             r"(?:rp\.?|idr)\s*(?P<amount>\d+(?:[.,]\d+)*)\s*(?P<unit>triliun|trillion|miliar|milyar|billion|[tmb])\b"
             r"[^\n\r]{0,30}?"
-            r"(?P<direction>net\s+buy|beli\s+bersih|inflow|akumulasi|net\s+sell|jual\s+bersih|outflow|distribusi)"
+            rf"(?P<direction>{dir_alts})"
         )
         matches = list(re.finditer(pattern_rev, text, re.IGNORECASE))
+
+    gross_turnover_re = re.compile(
+        r"(?:nilai\s+transaksi|total\s+transaksi|total\s+pembelian|total\s+penjualan|volume\s+transaksi|kapitalisasi|market\s+cap)\s*(?:mencapai|sebesar|tercatat|asing)?\s*$",
+        re.IGNORECASE,
+    )
+    matches = [
+        m for m in matches
+        if not gross_turnover_re.search(text[max(0, m.start() - 45):m.start()])
+    ]
 
     if not matches:
         return {

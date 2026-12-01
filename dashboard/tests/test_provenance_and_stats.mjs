@@ -352,3 +352,51 @@ test('/api/memory rawBlindSpotsCount equals sum of cluster counts and /api/telem
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test('Factual integrity guards sanitize stored commodity outliers, Yahoo FX glitch pct, and midday turnover flow', async () => {
+  const res = await GET(new Request('http://localhost:3002/api/stats'));
+  const json = await res.json();
+  assert.equal(json.success, true);
+
+  const byDate = new Map((json.reviews || []).map((r) => [r.date, r]));
+
+  // Out-of-bounds / wrong-metal / non-daily web commodity noise must not leak to UI
+  const rNov19 = byDate.get('2026-11-19');
+  if (rNov19?.actual_commodities?.['Coal (Newcastle)']) {
+    const p = rNov19.actual_commodities['Coal (Newcastle)'].price;
+    assert.ok(p === null || p >= 40, `Expected Coal price null or >=40 on 2026-11-19, got ${p}`);
+  }
+  const rNov16 = byDate.get('2026-11-16');
+  if (rNov16?.actual_commodities?.CPO) {
+    assert.equal(rNov16.actual_commodities.CPO.price, null);
+  }
+  const rNov24 = byDate.get('2026-11-24');
+  if (rNov24?.actual_commodities?.CPO) {
+    assert.equal(rNov24.actual_commodities.CPO.change_pct, null);
+  }
+  const rNov03 = byDate.get('2026-11-03');
+  if (rNov03?.actual_commodities?.['Coal (Newcastle)']) {
+    assert.equal(rNov03.actual_commodities['Coal (Newcastle)'].change_pct, null);
+  }
+  const rNov04 = byDate.get('2026-11-04');
+  if (rNov04?.actual_commodities?.['Nickel (LME)']) {
+    assert.equal(rNov04.actual_commodities['Nickel (LME)'].price, null);
+  }
+
+  // 2026-11-30: normalized FX spot move (0.492 instead of Yahoo 3.823 glitch) & midday 6.14T flow rejected
+  const rNov30 = byDate.get('2026-11-30');
+  assert.ok(rNov30);
+  assert.equal(rNov30.usdidr_change_pct, 0.492);
+  assert.equal(rNov30.usdidr_change_source, 'consecutive_spot_close');
+  assert.equal(rNov30.foreign_flow_actual, 'Unknown');
+
+  const rNov09 = byDate.get('2026-11-09');
+  assert.ok(rNov09);
+  assert.equal(rNov09.foreign_flow_actual, 'Unknown');
+
+  // Pending session must cite its prior close reference date explicitly
+  const pendingRow = (json.reviews || []).find((r) => r.isPendingReview);
+  if (pendingRow) {
+    assert.ok(pendingRow.previous_close_date, 'Pending review must specify previous_close_date');
+  }
+});

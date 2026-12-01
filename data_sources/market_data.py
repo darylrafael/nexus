@@ -594,10 +594,20 @@ def fetch_usdidr_snapshot(target_date: str | None = None) -> dict[str, Any]:
                             candle_date, rate = valid_pairs[pick_idx]
                             if pick_idx > 0:
                                 prev_rate = valid_pairs[pick_idx - 1][1]
+                                if prev_rate and abs(((rate - prev_rate) / prev_rate) * 100) > 2.5:
+                                    if pick_idx >= 2 and abs(((rate - valid_pairs[pick_idx - 2][1]) / valid_pairs[pick_idx - 2][1]) * 100) <= 2.5:
+                                        prev_rate = valid_pairs[pick_idx - 2][1]
+                                    else:
+                                        prev_rate = None
                     elif valid_pairs:
                         candle_date, rate = valid_pairs[-1]
                         if len(valid_pairs) >= 2:
                             prev_rate = valid_pairs[-2][1]
+                            if prev_rate and abs(((rate - prev_rate) / prev_rate) * 100) > 2.5:
+                                if len(valid_pairs) >= 3 and abs(((rate - valid_pairs[-3][1]) / valid_pairs[-3][1]) * 100) <= 2.5:
+                                    prev_rate = valid_pairs[-3][1]
+                                else:
+                                    prev_rate = None
                 else:
                     if len(valid_closes) >= 2:
                         rate = valid_closes[-1]
@@ -966,40 +976,65 @@ def _parse_commodity_web_summary(name: str, raw_text: str, source_ids: list[str]
 
     if raw_text and not raw_text.startswith("Data unavailable:"):
         keywords = _COMMODITY_KEYWORDS.get(name, [name.lower()])
-        non_daily_markers = ("yoy", "y-o-y", "year-on-year", "tahunan", "kuartal", "qoq", "royalti", "pajak", "dividen", "pangsa", "tkdn")
-        price_bounds = {"Coal (Newcastle)": (30.0, 600.0), "CPO": (1000.0, 10000.0), "Nickel (LME)": (5000.0, 80000.0)}.get(name)
+        non_daily_markers = (
+            "yoy", "y-o-y", "year-on-year", "ytd", "year-to-date", "this year",
+            "tahunan", "kuartal", "qoq", "sepekan", "mingguan", "monthly", "bulanan",
+            "patami", "laba", "profit", "revenue", "3q20", "q1", "q2", "q3", "q4",
+            "royalti", "pajak", "dividen", "pangsa", "tkdn",
+        )
+        price_bounds = {"Coal (Newcastle)": (40.0, 500.0), "CPO": (1500.0, 10000.0), "Nickel (LME)": (8000.0, 50000.0)}.get(name)
+        delta_prefix_re = re.compile(r"(?:turun|naik|terkoreksi|merosot|jatuh|fell|rose|dropped|gained|down|up|by)\s*$", re.IGNORECASE)
         sentences = re.split(r"(?<=[.!?\n])\s+", raw_text)
 
         best_change = None
         best_price = None
 
+        def _parse_web_num(raw_num: str) -> float | None:
+            s = raw_num.strip()
+            if "," in s and "." in s:
+                if s.rfind(",") > s.rfind("."):
+                    s = s.replace(".", "").replace(",", ".")
+                else:
+                    s = s.replace(",", "")
+            elif re.fullmatch(r"\d+(?:,\d{1,2})", s):
+                s = s.replace(",", ".")
+            else:
+                s = s.replace(",", "")
+            try:
+                return float(s)
+            except ValueError:
+                return None
+
         for sentence in sentences:
             s_lower = sentence.lower()
+            if any(marker in s_lower for marker in non_daily_markers):
+                continue
+            if name == "Nickel (LME)" and ("lithium carbonate" in s_lower or "cobalt" in s_lower):
+                continue
             # Must contain at least one commodity keyword
             if not any(kw in s_lower for kw in keywords):
                 continue
 
-            # Look for price in sentence
+            # Look for price in sentence (ignoring delta amounts like "turun US$1,8")
             if best_price is None:
-                p_match = re.search(r"\$\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?)", sentence)
-                if p_match:
-                    try:
-                        best_price = float(p_match.group(1).replace(",", ""))
-                    except ValueError:
-                        pass
-                else:
-                    alt_price = re.search(r"([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?)\s*(?:USD|MYR|USD/t)", sentence, re.IGNORECASE)
-                    if alt_price:
-                        try:
-                            best_price = float(alt_price.group(1).replace(",", ""))
-                        except ValueError:
-                            pass
+                for p_match in re.finditer(r"(?:USD|\$)\s*([0-9]{1,3}(?:[.,][0-9]{3})*(?:[.,][0-9]+)?|[0-9]+(?:[.,][0-9]+)?)", sentence, re.IGNORECASE):
+                    prefix = sentence[max(0, p_match.start() - 24):p_match.start()]
+                    if delta_prefix_re.search(prefix):
+                        continue
+                    candidate = _parse_web_num(p_match.group(1))
+                    if candidate is not None and (not price_bounds or price_bounds[0] <= candidate <= price_bounds[1]):
+                        best_price = candidate
+                        break
+                if best_price is None:
+                    for alt_price in re.finditer(r"([0-9]{1,3}(?:[.,][0-9]{3})*(?:[.,][0-9]+)?|[0-9]+(?:[.,][0-9]+)?)\s*(?:MYR|RM|USD/t|USD/tonne|/ton)", sentence, re.IGNORECASE):
+                        prefix = sentence[max(0, alt_price.start() - 24):alt_price.start()]
+                        if delta_prefix_re.search(prefix):
+                            continue
+                        candidate = _parse_web_num(alt_price.group(1))
+                        if candidate is not None and (not price_bounds or price_bounds[0] <= candidate <= price_bounds[1]):
+                            best_price = candidate
+                            break
 
-            # Look for percentage in sentence
-            if price_bounds and best_price is not None and not (price_bounds[0] <= best_price <= price_bounds[1]):
-                best_price = None
-            if any(marker in s_lower for marker in non_daily_markers):
-                continue
             pct_matches = list(re.finditer(r"([+-]?[0-9]+(?:[.,][0-9]+)?)\s*%", sentence))
             for m in pct_matches:
                 raw_pct_str = m.group(1).replace(",", ".")
@@ -1023,7 +1058,7 @@ def _parse_commodity_web_summary(name: str, raw_text: str, source_ids: list[str]
                     # Ambiguous sign or unsigned without clear directional term
                     signed_val = None
 
-                if signed_val is not None and abs(signed_val) <= 25.0:
+                if signed_val is not None and abs(signed_val) <= 15.0:
                     best_change = signed_val
                     parse_confidence = "high"
                     break
