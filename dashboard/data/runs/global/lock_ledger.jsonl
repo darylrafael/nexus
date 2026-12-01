@@ -25,3 +25,4 @@
 {"date": "2026-11-26", "lock_hash": "49da0c7946dd4e2b", "timestamp": "2026-11-26T07:31:58+07:00", "lock_status": "locked_pre_open", "prev_hash": "5a9b213b5206571b", "entry_hash": "389232276ccbb4ba"}
 {"date": "2026-11-27", "lock_hash": "e7fd5abc7d0447d2", "timestamp": "2026-11-27T07:31:38+07:00", "lock_status": "locked_pre_open", "prev_hash": "389232276ccbb4ba", "entry_hash": "0d028bf2a0c244e2"}
 {"date": "2026-11-30", "lock_hash": "e8431f6ea2dee028", "lock_hash_version": 2, "timestamp": "2026-11-30T07:32:41+07:00", "lock_status": "locked_pre_open", "prev_hash": "0d028bf2a0c244e2", "entry_hash": "4f35f53a48616b7e"}
+{"date": "2026-12-01", "lock_hash": "8fd9a4136d89646a", "lock_hash_version": 2, "timestamp": "2026-12-01T07:32:14+07:00", "lock_status": "locked_pre_open", "prev_hash": "4f35f53a48616b7e", "entry_hash": "c6c8fc3d80570602"}
