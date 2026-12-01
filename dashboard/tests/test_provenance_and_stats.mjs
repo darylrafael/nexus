@@ -315,8 +315,40 @@ test('/api/memory rawBlindSpotsCount equals sum of cluster counts and /api/telem
   const telRes = await GET_TELEMETRY();
   const telJson = await telRes.json();
   assert.equal(telJson.success, true);
-  assert.equal(telJson.stats.runsToday, 0);
+  const todayWib = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+  const expectedLiveRunsToday = (telJson.sessions || []).filter((s) =>
+    String(s.timestamp || '').startsWith(todayWib)
+  ).length;
+  assert.equal(telJson.stats.runsToday, expectedLiveRunsToday);
   for (const s of telJson.sessions || []) {
     assert.ok(s.query && s.query.trim().length > 0);
+  }
+
+  // Verify /api/telemetry recomputes runsToday dynamically for Asia/Jakarta rather than trusting stale JSON stats
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'nexus-telemetry-test-'));
+  const origRunsDir = process.env.NEXUS_RUNS_DIR;
+  try {
+    const globalDir = path.join(tmpRoot, 'global');
+    fs.mkdirSync(globalDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(globalDir, 'telemetry.json'),
+      JSON.stringify({
+        stats: { totalRuns: 2, successfulRuns: 2, failedRuns: 0, successRate: '100.0', avgDurationMs: 1200, runsToday: 99 },
+        agentBreakdown: [],
+        sessions: [
+          { id: 'r1', agent: 'market_agent', timestamp: `${todayWib}T07:00:00+07:00`, status: 'success' },
+          { id: 'r2', agent: 'evening_reviewer', timestamp: '2026-01-01T20:00:00+07:00', status: 'success' },
+        ],
+      })
+    );
+    process.env.NEXUS_RUNS_DIR = tmpRoot;
+    const fixtureRes = await GET_TELEMETRY();
+    const fixtureJson = await fixtureRes.json();
+    assert.equal(fixtureJson.success, true);
+    assert.equal(fixtureJson.stats.runsToday, 1);
+  } finally {
+    if (origRunsDir === undefined) delete process.env.NEXUS_RUNS_DIR;
+    else process.env.NEXUS_RUNS_DIR = origRunsDir;
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
