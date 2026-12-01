@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-01",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 61,
+  "ihsg_actual": "Bullish",
+  "ihsg_actual_pct": 1.52,
+  "ihsg_correct": false,
+  "foreign_flow_predicted": "Accumulation",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": false,
+  "sector_accuracy": {
+    "Basic Materials": null,
+    "Energy": null,
+    "Transportation & Logistics": null,
+    "Technology": null,
+    "Oil & Gas Upstream": null,
+    "Gas Upstream": null,
+    "Electricity-intensive manufacturers": null,
+    "EV battery and stainless steel manufacturers": null,
+    "Consumer Goods & Pharmaceuticals": null,
+    "Financials": null
+  },
+  "error_rate_pct": 100,
+  "accuracy_score": 0,
+  "rca_unanticipated": [
+    "Bill Ackman's prediction of a 'bull run' to end 2026, driving positive global market sentiment.",
+    "Bitcoin crashing 25% and Gold posting its third monthly loss, indicating global market volatility.",
+    "Peringatan 1 Desember Mahasiswa Papua di Makassar Berujung Bentrok, signaling social unrest."
+  ],
+  "rca_overestimated": [
+    "The bearish sentiment from Rupiah weakening and anticipation of inflation data/BI rate hike, as IHSG closed bullish (+1.52%).",
+    "The prediction of foreign flow accumulation, as actual foreign flow was stagnant with a net sell of Rp 823.90 miliar."
+  ],
+  "rca_underestimated": [
+    "The strong positive trend in global and regional stock markets, significantly influenced by positive sentiment from figures like Bill Ackman.",
+    "The positive sentiment driving specific sectors like energy and infrastructure, which contributed to IHSG's significant gain."
+  ],
+  "rca_info_delay": [],
+  "rca_inverse_correlation": [
+    "The morning brief anticipated that a weakening Rupiah would contribute to a bearish IHSG. However, despite Rupiah weakening by +0.082%, IHSG closed bullish with a gain of +1.52%. This suggests that strong positive global market sentiment and sector-specific drivers outweighed the negative impact of the currency depreciation."
+  ],
+  "lessons": [
+    "Ketika sentimen pelemahan Rupiah dan antisipasi data inflasi menjadi fokus pagi hari, tetapi sentimen positif dari pasar global dan regional muncul, maka IHSG dapat menguat signifikan sebesar +1.52%.",
+    "Ketika prediksi foreign flow adalah akumulasi, tetapi terjadi net sell jumbo sebesar Rp 823.90 miliar, maka prediksi foreign flow dapat meleset dan IHSG tetap dapat menguat sebesar +1.52% didorong faktor lain."
+  ],
+  "summary": "Despite a morning prediction of a bearish IHSG and foreign accumulation, the market closed bullish with a 1.52% gain, driven by positive global sentiment and sector performance, while foreign flow was stagnant with net sell.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18365.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 83.61,
+      "previous_close": 82.4,
+      "change_pct": 1.47,
+      "signal": "Up",
+      "retrieved_at": "2026-12-01T19:24:08+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-01"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 89.64,
+      "previous_close": 95.66,
+      "change_pct": -6.29,
+      "signal": "Down",
+      "retrieved_at": "2026-12-01T19:24:08+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-01"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.45,
+      "previous_close": 3.38,
+      "change_pct": 1.89,
+      "signal": "Up",
+      "retrieved_at": "2026-12-01T19:24:08+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-01"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-01 | 0d ago | STANDARD] Gold Price Today on December 01, 2026 - USA Today\n# Gold Price Today on December 01, 2026. ## How much is gold per ounce today? As of Dec. 1, 2026, at 6:00 a.m. ET, the spot price of gold was **$3,653.17** per ounce, according to the latest market data. That's up 0.92%, a gain of $33.17 from the previous close of $3,620.00. One year ago, gold traded at $4,227.51 per ounce, meaning prices have fallen 13.59% over the past 12 months. Gold is trading 33.80% below its 52-week high. ## What is the historical price of gold? A week ago, gold traded at $3,551.21 per oun\nSource IDs: src_8eb1cca2b9, src_73cea1be00, src_30cd749902, src_27562a955e, src_0e6b8fdede, src_2fe692db84, src_1b7c8175de",
+      "source_ids": [
+        "src_8eb1cca2b9",
+        "src_73cea1be00",
+        "src_30cd749902",
+        "src_27562a955e",
+        "src_0e6b8fdede",
+        "src_2fe692db84",
+        "src_1b7c8175de"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-01T19:24:12+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Tue, 01 Dec 2026 08:00:00 GMT | freshness: unknown | TRUSTED] Ekspor Komoditas Sawit Indonesia Agustus 2026: Volume Turun, Nilai Naik - Databoks\nAngka ini mencakup ekspor lima kelompok komoditas kelapa sawit, yaitu crude palm oil (CPO), turunan CPO, kernel palm oil (KPO), turunan KPO, dan lainnya.\nSource: https://databoks.katadata.co.id/datapublish/2026/12/01/ekspor-komoditas-sawit-indonesia-agustus-2026-volume-turun-nilai-naik\nSource ID: src_b0f3004b81\n\n[Tue, 01 Dec 2026 05:00:00 GMT | freshness: unknown | STANDARD] China Palm Oil Buyers Cancel Up to 100000 Tonnes of Palm Olein Contracts as\nSource IDs: src_b0f3004b81, src_93a2719424",
+      "source_ids": [
+        "src_b0f3004b81",
+        "src_93a2719424"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-01T19:24:15+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[date unknown | freshness: unknown | STANDARD] LifeMed Group\n# LifeMed Group\nID: 0PCymdf0Zuve\nWebsite: www.lifemed-group.com\nLegal name: Life Medical Equipment\nHeadquarters: Al Hosn, Abu Dhabi, United Arab Emirates\nLinkedIn: www.linkedin.com/company/life-medical-equipment · 11,048 followers\nIndustry: Medical Equipment Manufacturing\nIndustry codes: SIC 50, 504, NAICS 42, 423\nCompany type: Self-Owned\nFounded: 2005\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.crunchbase.com/organization/life-medical-equipment [...] Products: Cardiac Rhythm Management Devices, Heart Failure Treatment Devices,\nSource IDs: src_1302b39b16",
+      "source_ids": [
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-01T19:24:17+07:00"
+    }
+  },
+  "market_regime": "BULLISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-01, target=2026-12-01",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-01, target=2026-12-01",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-01",
+        "retrieved_at": "2026-12-01T19:24:08+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-01",
+        "retrieved_at": "2026-12-01T19:24:08+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-01",
+        "retrieved_at": "2026-12-01T19:24:25+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-01",
+        "retrieved_at": "2026-12-01T19:24:25+07:00",
+        "valid": true
+      }
+    }
+  },
+  "divergence_alert": null,
+  "schema_version": 1
+}

@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-01",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_8eb1cca2b9",
+    "src_73cea1be00",
+    "src_30cd749902",
+    "src_27562a955e",
+    "src_0e6b8fdede",
+    "src_2fe692db84",
+    "src_1b7c8175de",
+    "src_b0f3004b81",
+    "src_93a2719424",
+    "src_1302b39b16",
+    "src_addf7f1b9d",
+    "src_1b1abbce5f",
+    "src_9d92e653bb",
+    "src_3a8ab5271b",
+    "src_c1e0172c33",
+    "src_4a37eed82d",
+    "src_c4cdf61071",
+    "src_5e755243d6"
+  ],
+  "target_date": "2026-12-01",
+  "ihsg": {
+    "status": "ok",
+    "close": 5476.18,
+    "prev": 5394.3,
+    "change_pct": 1.52,
+    "change_pts": 81.88,
+    "signal": "Bullish",
+    "open": 5405.46,
+    "high": 5476.18,
+    "low": 5377.68,
+    "volume": 0,
+    "candle_date": "2026-12-01",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-01T19:24:08+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18365.0,
+    "prev": 18350.0,
+    "change_pct": 0.082,
+    "signal": "Weakened",
+    "candle_date": "2026-12-01",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-01T19:24:08+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5476.18,
+  "ihsg_prev": 5394.3,
+  "ihsg_change_pct": 1.52,
+  "ihsg_change_pts": 81.88,
+  "ihsg_signal": "Bullish",
+  "ihsg_open": 5405.46,
+  "ihsg_high": 5476.18,
+  "ihsg_low": 5377.68,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 111.66,
+  "dynamic_s1": 5364.52,
+  "dynamic_r1": 5587.84,
+  "dynamic_s2": 5252.86,
+  "dynamic_r2": 5699.5,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-01T19:24:08+07:00",
+  "usdidr_rate": 18365.0,
+  "usdidr_prev": 18350.0,
+  "usdidr_change_pct": 0.082,
+  "rupiah_signal": "Weakened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-01T19:24:08+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 83.61,
+      "previous_close": 82.4,
+      "change_pct": 1.47,
+      "signal": "Up",
+      "retrieved_at": "2026-12-01T19:24:08+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-01"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 89.64,
+      "previous_close": 95.66,
+      "change_pct": -6.29,
+      "signal": "Down",
+      "retrieved_at": "2026-12-01T19:24:08+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-01"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.45,
+      "previous_close": 3.38,
+      "change_pct": 1.89,
+      "signal": "Up",
+      "retrieved_at": "2026-12-01T19:24:08+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-01"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-01 | 0d ago | STANDARD] Gold Price Today on December 01, 2026 - USA Today\n# Gold Price Today on December 01, 2026. ## How much is gold per ounce today? As of Dec. 1, 2026, at 6:00 a.m. ET, the spot price of gold was **$3,653.17** per ounce, according to the latest market data. That's up 0.92%, a gain of $33.17 from the previous close of $3,620.00. One year ago, gold traded at $4,227.51 per ounce, meaning prices have fallen 13.59% over the past 12 months. Gold is trading 33.80% below its 52-week high. ## What is the historical price of gold? A week ago, gold traded at $3,551.21 per oun\nSource IDs: src_8eb1cca2b9, src_73cea1be00, src_30cd749902, src_27562a955e, src_0e6b8fdede, src_2fe692db84, src_1b7c8175de",
+      "source_ids": [
+        "src_8eb1cca2b9",
+        "src_73cea1be00",
+        "src_30cd749902",
+        "src_27562a955e",
+        "src_0e6b8fdede",
+        "src_2fe692db84",
+        "src_1b7c8175de"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-01T19:24:12+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Tue, 01 Dec 2026 08:00:00 GMT | freshness: unknown | TRUSTED] Ekspor Komoditas Sawit Indonesia Agustus 2026: Volume Turun, Nilai Naik - Databoks\nAngka ini mencakup ekspor lima kelompok komoditas kelapa sawit, yaitu crude palm oil (CPO), turunan CPO, kernel palm oil (KPO), turunan KPO, dan lainnya.\nSource: https://databoks.katadata.co.id/datapublish/2026/12/01/ekspor-komoditas-sawit-indonesia-agustus-2026-volume-turun-nilai-naik\nSource ID: src_b0f3004b81\n\n[Tue, 01 Dec 2026 05:00:00 GMT | freshness: unknown | STANDARD] China Palm Oil Buyers Cancel Up to 100000 Tonnes of Palm Olein Contracts as\nSource IDs: src_b0f3004b81, src_93a2719424",
+      "source_ids": [
+        "src_b0f3004b81",
+        "src_93a2719424"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-01T19:24:15+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[date unknown | freshness: unknown | STANDARD] LifeMed Group\n# LifeMed Group\nID: 0PCymdf0Zuve\nWebsite: www.lifemed-group.com\nLegal name: Life Medical Equipment\nHeadquarters: Al Hosn, Abu Dhabi, United Arab Emirates\nLinkedIn: www.linkedin.com/company/life-medical-equipment · 11,048 followers\nIndustry: Medical Equipment Manufacturing\nIndustry codes: SIC 50, 504, NAICS 42, 423\nCompany type: Self-Owned\nFounded: 2005\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.crunchbase.com/organization/life-medical-equipment [...] Products: Cardiac Rhythm Management Devices, Heart Failure Treatment Devices,\nSource IDs: src_1302b39b16",
+      "source_ids": [
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-01T19:24:17+07:00"
+    }
+  },
+  "top_movers": "[2026-12-01 | 0d ago | TRUSTED] 10 Sektor Saham Menguat, Industri Teratas (Selasa, 1 Desember 2026)\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) naik 1,52% ke level 5.476,18 pada penutupan perdagangan Selasa (1/12/2026).\nSource: https://databoks.katadata.co.id/datapublish/2026/12/01/10-sektor-saham-menguat-industri-teratas-selasa-1-desember-2026\nSource ID: src_addf7f1b9d\n\n[Tue, 01 Dec 2026 09:00:00 GMT | freshness: unknown | TRUSTED] Tren Penguatan IHSG Berlanjut, Kini Tembus 5.400 (Selasa ... - Databoks\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) naik 1,52% ke level 5.476,18 pada penutupan perdagangan Selasa (1/12/2026).\nSource: https://databoks.katadata.co.id/datapublish/2026/12/01/tren-penguatan-ihsg-berlanjut-kini-tembus-5400-selasa-1-desember-2026\nSource ID: src_1b1abbce5f\n\nSource IDs: src_addf7f1b9d, src_1b1abbce5f",
+  "sector_performance": "[2026-12-01 | 0d ago | TRUSTED] Ringkasan Saham\n01 Desember 2026|07:00 WIB. Data Pasar · Produk & Layanan · Perusahaan Tercatat · IDX Syariah · Anggota Bursa & Partisipan · Berita · Peraturan · Investor\nSource: https://www.idx.co.id/id/data-pasar/ringkasan-perdagangan/ringkasan-saham\nSource ID: src_9d92e653bb\n\n[Tue, 01 Dec 2026 00:05:08 GMT | freshness: unknown | TRUSTED] Waspadai Aksi Ambil Untung, Cermati Proyeksi IHSG dan Saham Rekomendasi Analis\nSentimen MSCI dan Aksi Ambil Untung, Simak Rekomendasi Saham Hari Ini\n\nReporter: Diaz Fatkhur Rohman | Editor: Noverius Laoli\n\nKONTAN.CO.ID - JAKARTA. Indeks Harga Saham Gabungan (IHSG) menguat 1,05% ke level 5.215,85 pada penutupan perdagangan Senin (30/11/2026).\n\nPenguatan ini sejalan dengan tren positif bursa saham global dan regional, serta ditopang sentimen positif dari sektor energi dan infrastruktur. [...] Meski demikian, Herditya memperkirakan IHSG berisiko mengalami koreksi pada perdagangan Selasa (1/12). Pergerakan indeks diproyeksikan berada di area support 5.302 dan resistance 5.455.\n\n\"Berpotensi terjadi aksi ambil untung bersamaan dengan rilis data inflasi Indonesia,\" ujar Herditya, Senin (30/11/2026).\n\nSementara itu, VP Equity Retail Kiwoom Sekuritas Indonesia Oktavianus Audi memperkirakan IHSG bergerak bervariasi dengan kecenderungan menguat. [...] Ia memproyeksikan indeks bergerak dalam rentang support 5.330 dan resistance 5.480. Indikator teknikal MACD yang menunjukkan penguatan tren menjadi salah satu penopang proyeksi tersebut.\n\nDari dalam negeri, pelaku pasar akan mencermati sejumlah data ekonomi, terutama inflasi Indonesia periode Oktober 2026 yang diperkirakan mencapai 3,3% secara tahunan (YoY).\n\nBaca Juga: Window Dressing Desember 2026 Berpeluang Terjadi, Ini Proyeksi IHSG dan Strateginya\nSource: https://investasi.kontan.co.id/news/waspadai-aksi-ambil-untung-cermati-proyeksi-ihsg-dan-saham-rekomendasi-analis\nSource ID: src_3a8ab5271b\n\n[2026-12-01 | 0d ago | STANDARD] IHSG Hari Ini Berpeluang Melejit, Cek Rekomendasi Saham 1 Desember 2026\nLiputan6.com, Jakarta - Laju Indeks Harga Saham Gabungan (IHSG) berpeluang menguat pada perdagangan saham Selasa, (1/12/2026). IHSG hari ini berpotensi naik ke 5.445-5.684. Lalu bagaimana strategi rekomendasi saham-nya?\n\nIHSG melanjutkan kenaikan 1,05% ke 5.394, dengan volume beli yang masih mendominasi meski mulai mengecil dan menembus level resistance terdekat yang pernah diperkirakan sebelumnya pada Senin, 30 November 2026, [...] “Kami memperkirakan, p\nSource IDs: src_9d92e653bb, src_3a8ab5271b, src_c1e0172c33",
+  "foreign_flow_raw": "[Tue, 01 Dec 2026 00:23:46 GMT | freshness: unknown | TRUSTED] IHSG Melonjak 1,05% ke 5.394, Cermati Saham Net Buy Terbesar Asing, Senin (30/11)\nKendati IHSG menguat, tapi investor asing membukukan net sell jumbo sebesar Rp 823,90 miliar di seluruh pasar.\n\nNamun di tengah kenaikan IHSG, asing juga banyak mengoleksi saham-saham ini.\n\nBaca Juga: Simak Rekomendasi Saham Pilihan untuk Pekan Ini, IHSG Menanti Data Ekonomi Domestik\n\nBerikut 10 saham net buy terbesar pada perdagangan Senin: [...] BBCA Teratas, Cermati Saham Net Buy Terbesar Asing Pekan Terakhir November 2026\n\nReporter: Noverius Laoli | Editor: Noverius Laoli\n\nKONTAN.CO.ID - JAKARTA. Indeks Harga Saham Gabungan (IHSG) melanjutkan reli tiga hari berturut-turut pada perdagangan akhir bulan November 2026 kemarin.\n\nMengutip data Bursa Efek Indonesia (BEI) via RTI Business, IHSG melesat 1,05% ke level 5.394,29 pada penutupan perdagangan, Senin (30/11/2026). [...] Cek Berita dan Artikel yang lain di Google News\nSource: https://investasi.kontan.co.id/news/ihsg-melonjak-105-ke-5394-cermati-saham-net-buy-terbesar-asing-senin-3011\nSource ID: src_4a37eed82d\n\n[Tue, 01 Dec 2026 01:49:51 GMT | freshness: unknown | TRUSTED] Ada Peluang Cuan! Simak 5 Saham Rekomendasi Hari Ini\nInvestor asing membukukan penjualan bersih (net sell) sebesar Rp151,91 miliar di pasar reguler dan Rp823,90 miliar di seluruh pasar. Secara sektoral, sembilan dari 11 sektor ditutup di zona positif. Sektor infrastruktur memimpin penguatan sebesar 2,69%, sedang",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": -0.1519,
+    "raw_figure": "151.91 miliar",
+    "direction": "Sell",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": -0.1519,
+    "all_market_net_trillion": null,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-01",
+    "target_date": "2026-12-01",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-01, target=2026-12-01",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-01, target=2026-12-01",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-01",
+        "retrieved_at": "2026-12-01T19:24:08+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-01",
+        "retrieved_at": "2026-12-01T19:24:08+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-01",
+        "retrieved_at": "2026-12-01T19:24:25+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-01",
+        "retrieved_at": "2026-12-01T19:24:25+07:00",
+        "valid": true
+      }
+    }
+  }
+}
