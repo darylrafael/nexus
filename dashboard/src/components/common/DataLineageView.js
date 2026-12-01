@@ -57,21 +57,22 @@ export default function DataLineageView({ review: reviewProp, activeReview }) {
   const dq = review.data_quality || {};
   const dqChecks = dq.checks || {};
 
-  // Flow validity must respect flow_verified boolean, flow_date_matched, and missing/Unknown actuals
+  // Flow validity must respect audit rejections, missing/Unknown actuals, flow_verified boolean, and date matching
   const flowVal = review.foreign_flow_actual;
   const flowKnown = Boolean(flowVal && flowVal !== "Unknown" && flowVal !== "Not reviewed");
   const rawFlowMatch = dq.flow_date_matched !== undefined ? dq.flow_date_matched : dqChecks.flow_date_matched;
+  const hasRejectionReason = Boolean(dq.flow_reason && dq.flow_reason !== "classified_successfully");
   let flowValidity = "UNVERIFIED";
-  if (dq.flow_verified === true) {
-    flowValidity = "VALID";
-  } else if (dq.flow_verified === false || dq.flow_reason) {
+  if (review.foreign_flow_audit_note || !flowKnown || dq.flow_verified === false || hasRejectionReason) {
     flowValidity = "UNVERIFIED";
+  } else if (dq.flow_verified === true) {
+    flowValidity = "VALID";
   } else if (typeof rawFlowMatch === "string") {
     flowValidity =
       rawFlowMatch.includes("matched=") && !rawFlowMatch.includes("matched=none") && !rawFlowMatch.includes("matched=mismatch")
-        ? (flowKnown ? "VALID" : "UNVERIFIED")
+        ? "VALID"
         : "UNVERIFIED";
-  } else if (rawFlowMatch === true && flowKnown) {
+  } else if (rawFlowMatch === true) {
     flowValidity = "VALID";
   }
 
@@ -169,11 +170,13 @@ export default function DataLineageView({ review: reviewProp, activeReview }) {
       validityFlag: flowValidity,
       note: review.foreign_flow_audit_note
         ? review.foreign_flow_audit_note
-        : dq.flow_reason
+        : hasRejectionReason
           ? `Verification check returned '${dq.flow_reason}'; metric kept as Unverified and excluded from scoring denominator.`
-          : typeof rawFlowMatch === "string"
-            ? `Calendar check (${rawFlowMatch}). Strict Indonesian D/M/Y calendar matching enforced.`
-            : "Strict Indonesian D/M/Y date verification on Regular Market flow; unverified reports are excluded rather than guessed.",
+          : dq.flow_verified === true && flowKnown
+            ? "Verified closing BEI regular-market foreign flow with strict Indonesian D/M/Y date matching."
+            : typeof rawFlowMatch === "string"
+              ? `Calendar check (${rawFlowMatch}). Strict Indonesian D/M/Y calendar matching enforced.`
+              : "Strict Indonesian D/M/Y date verification on Regular Market flow; unverified reports are excluded rather than guessed.",
     },
     {
       metric: "Sector Breakdown (11 IDX-IC Indices)",

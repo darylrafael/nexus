@@ -362,10 +362,8 @@ test('Factual integrity guards sanitize stored commodity outliers, Yahoo FX glit
 
   // Out-of-bounds / wrong-metal / non-daily web commodity noise must not leak to UI
   const rNov19 = byDate.get('2026-11-19');
-  if (rNov19?.actual_commodities?.['Coal (Newcastle)']) {
-    const p = rNov19.actual_commodities['Coal (Newcastle)'].price;
-    assert.ok(p === null || p >= 40, `Expected Coal price null or >=40 on 2026-11-19, got ${p}`);
-  }
+  assert.ok(rNov19?.actual_commodities?.['Coal (Newcastle)']);
+  assert.equal(rNov19.actual_commodities['Coal (Newcastle)'].price, 143.15);
   const rNov16 = byDate.get('2026-11-16');
   if (rNov16?.actual_commodities?.CPO) {
     assert.equal(rNov16.actual_commodities.CPO.price, null);
@@ -389,10 +387,12 @@ test('Factual integrity guards sanitize stored commodity outliers, Yahoo FX glit
   assert.equal(rNov30.usdidr_change_pct, 0.492);
   assert.equal(rNov30.usdidr_change_source, 'consecutive_spot_close');
   assert.equal(rNov30.foreign_flow_actual, 'Unknown');
+  assert.equal(rNov30.data_quality?.flow_verified, false);
 
   const rNov09 = byDate.get('2026-11-09');
   assert.ok(rNov09);
   assert.equal(rNov09.foreign_flow_actual, 'Unknown');
+  assert.equal(rNov09.data_quality?.flow_verified, false);
 
   // Pending session must cite its prior close reference date explicitly
   const pendingRow = (json.reviews || []).find((r) => r.isPendingReview);

@@ -382,6 +382,11 @@ export async function GET(request) {
                   data.foreign_flow_actual = 'Unknown';
                   data.foreign_flow_correct = null;
                   data.foreign_flow_audit_note = 'Midday / gross turnover figure rejected; closing BEI net flow unverified';
+                  data.data_quality = {
+                    ...(effectiveDq || {}),
+                    flow_verified: false,
+                    flow_reason: 'midday_or_gross_turnover_rejected',
+                  };
                 }
 
                 if (data.ihsg_atr14 == null) {
