@@ -6,8 +6,8 @@
   "ihsg_actual_pct": 0.46,
   "ihsg_correct": false,
   "foreign_flow_predicted": "Accumulation",
-  "foreign_flow_actual": "Accumulation",
-  "foreign_flow_correct": true,
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
   "sector_accuracy": {
     "Airlines, Shipping, Petrochemicals": true,
     "Importers": null,
@@ -20,8 +20,8 @@
     "Banking": null,
     "Gas Upstream": null
   },
-  "error_rate_pct": 50,
-  "accuracy_score": 50,
+  "error_rate_pct": 63,
+  "accuracy_score": 37,
   "rca_unanticipated": [
     "Indeks Keyakinan Konsumen (IKK) Indonesia naik signifikan ke 119,9 pada Oktober 2026, tertinggi dalam lima bulan, yang menjadi sentimen positif pendorong IHSG.",
     "Pertumbuhan ekonomi Indonesia pada kuartal III 2026 tercatat solid di level 5,47% yoy, melampaui ekspektasi pasar.",
@@ -141,8 +141,8 @@
   "data_quality": {
     "overall_valid": true,
     "ohlc_valid": true,
-    "flow_verified": true,
-    "flow_reason": "classified_successfully",
+    "flow_verified": false,
+    "flow_reason": "midday_session_rejected",
     "fx_reliable": false,
     "spot_usdidr_change_pct": -0.127,
     "stored_usdidr_change_pct": 3.438,

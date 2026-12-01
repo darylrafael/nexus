@@ -160,57 +160,23 @@
   "sector_performance": "[2026-12-01 | 0d ago | TRUSTED] Ringkasan Saham\n01 Desember 2026|07:00 WIB. Data Pasar · Produk & Layanan · Perusahaan Tercatat · IDX Syariah · Anggota Bursa & Partisipan · Berita · Peraturan · Investor\nSource: https://www.idx.co.id/id/data-pasar/ringkasan-perdagangan/ringkasan-saham\nSource ID: src_9d92e653bb\n\n[Tue, 01 Dec 2026 00:05:08 GMT | freshness: unknown | TRUSTED] Waspadai Aksi Ambil Untung, Cermati Proyeksi IHSG dan Saham Rekomendasi Analis\nSentimen MSCI dan Aksi Ambil Untung, Simak Rekomendasi Saham Hari Ini\n\nReporter: Diaz Fatkhur Rohman | Editor: Noverius Laoli\n\nKONTAN.CO.ID - JAKARTA. Indeks Harga Saham Gabungan (IHSG) menguat 1,05% ke level 5.215,85 pada penutupan perdagangan Senin (30/11/2026).\n\nPenguatan ini sejalan dengan tren positif bursa saham global dan regional, serta ditopang sentimen positif dari sektor energi dan infrastruktur. [...] Meski demikian, Herditya memperkirakan IHSG berisiko mengalami koreksi pada perdagangan Selasa (1/12). Pergerakan indeks diproyeksikan berada di area support 5.302 dan resistance 5.455.\n\n\"Berpotensi terjadi aksi ambil untung bersamaan dengan rilis data inflasi Indonesia,\" ujar Herditya, Senin (30/11/2026).\n\nSementara itu, VP Equity Retail Kiwoom Sekuritas Indonesia Oktavianus Audi memperkirakan IHSG bergerak bervariasi dengan kecenderungan menguat. [...] Ia memproyeksikan indeks bergerak dalam rentang support 5.330 dan resistance 5.480. Indikator teknikal MACD yang menunjukkan penguatan tren menjadi salah satu penopang proyeksi tersebut.\n\nDari dalam negeri, pelaku pasar akan mencermati sejumlah data ekonomi, terutama inflasi Indonesia periode Oktober 2026 yang diperkirakan mencapai 3,3% secara tahunan (YoY).\n\nBaca Juga: Window Dressing Desember 2026 Berpeluang Terjadi, Ini Proyeksi IHSG dan Strateginya\nSource: https://investasi.kontan.co.id/news/waspadai-aksi-ambil-untung-cermati-proyeksi-ihsg-dan-saham-rekomendasi-analis\nSource ID: src_3a8ab5271b\n\n[2026-12-01 | 0d ago | STANDARD] IHSG Hari Ini Berpeluang Melejit, Cek Rekomendasi Saham 1 Desember 2026\nLiputan6.com, Jakarta - Laju Indeks Harga Saham Gabungan (IHSG) berpeluang menguat pada perdagangan saham Selasa, (1/12/2026). IHSG hari ini berpotensi naik ke 5.445-5.684. Lalu bagaimana strategi rekomendasi saham-nya?\n\nIHSG melanjutkan kenaikan 1,05% ke 5.394, dengan volume beli yang masih mendominasi meski mulai mengecil dan menembus level resistance terdekat yang pernah diperkirakan sebelumnya pada Senin, 30 November 2026, [...] “Kami memperkirakan, p\nSource IDs: src_9d92e653bb, src_3a8ab5271b, src_c1e0172c33",
   "foreign_flow_raw": "[Tue, 01 Dec 2026 00:23:46 GMT | freshness: unknown | TRUSTED] IHSG Melonjak 1,05% ke 5.394, Cermati Saham Net Buy Terbesar Asing, Senin (30/11)\nKendati IHSG menguat, tapi investor asing membukukan net sell jumbo sebesar Rp 823,90 miliar di seluruh pasar.\n\nNamun di tengah kenaikan IHSG, asing juga banyak mengoleksi saham-saham ini.\n\nBaca Juga: Simak Rekomendasi Saham Pilihan untuk Pekan Ini, IHSG Menanti Data Ekonomi Domestik\n\nBerikut 10 saham net buy terbesar pada perdagangan Senin: [...] BBCA Teratas, Cermati Saham Net Buy Terbesar Asing Pekan Terakhir November 2026\n\nReporter: Noverius Laoli | Editor: Noverius Laoli\n\nKONTAN.CO.ID - JAKARTA. Indeks Harga Saham Gabungan (IHSG) melanjutkan reli tiga hari berturut-turut pada perdagangan akhir bulan November 2026 kemarin.\n\nMengutip data Bursa Efek Indonesia (BEI) via RTI Business, IHSG melesat 1,05% ke level 5.394,29 pada penutupan perdagangan, Senin (30/11/2026). [...] Cek Berita dan Artikel yang lain di Google News\nSource: https://investasi.kontan.co.id/news/ihsg-melonjak-105-ke-5394-cermati-saham-net-buy-terbesar-asing-senin-3011\nSource ID: src_4a37eed82d\n\n[Tue, 01 Dec 2026 01:49:51 GMT | freshness: unknown | TRUSTED] Ada Peluang Cuan! Simak 5 Saham Rekomendasi Hari Ini\nInvestor asing membukukan penjualan bersih (net sell) sebesar Rp151,91 miliar di pasar reguler dan Rp823,90 miliar di seluruh pasar. Secara sektoral, sembilan dari 11 sektor ditutup di zona positif. Sektor infrastruktur memimpin penguatan sebesar 2,69%, sedang",
   "foreign_flow": {
-    "signal": "Stagnant",
-    "net_trillion": -0.1519,
-    "raw_figure": "151.91 miliar",
-    "direction": "Sell",
-    "market_scope": "regular",
-    "is_all_market": false,
-    "regular_net_trillion": -0.1519,
-    "all_market_net_trillion": null,
-    "divergence_alert": null,
-    "reason": "classified_successfully",
-    "matched_date": "2026-12-01",
-    "target_date": "2026-12-01",
-    "status": "ok"
+    "signal": "Unknown",
+    "net_trillion": null,
+    "raw_figure": null,
+    "reason": "date_mismatch_rejected",
+    "matched_date": "2026-11-30",
+    "target_date": "2026-12-01"
   },
-  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_signal": "Unknown",
   "divergence_alert": null,
   "data_quality": {
     "overall_valid": true,
-    "flow_date_matched": "matched=2026-12-01, target=2026-12-01",
-    "checks": {
-      "ohlc_valid": true,
-      "fx_consistent": true,
-      "flow_date_matched": "matched=2026-12-01, target=2026-12-01",
-      "sector_data_is_close": true
-    },
-    "fields": {
-      "ihsg": {
-        "source": "yahoo_direct:^JKSE",
-        "date": "2026-12-01",
-        "retrieved_at": "2026-12-01T19:24:08+07:00",
-        "valid": true
-      },
-      "usdidr": {
-        "source": "yahoo_direct:USDIDR=X",
-        "date": "2026-12-01",
-        "retrieved_at": "2026-12-01T19:24:08+07:00",
-        "valid": true
-      },
-      "foreign_flow": {
-        "source": "news_search",
-        "date": "2026-12-01",
-        "retrieved_at": "2026-12-01T19:24:25+07:00",
-        "valid": true,
-        "scope": "regular"
-      },
-      "sectors": {
-        "source": "news_search",
-        "date": "2026-12-01",
-        "retrieved_at": "2026-12-01T19:24:25+07:00",
-        "valid": true
-      }
-    }
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "date_mismatch_rejected",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": -0.109,
+    "stored_usdidr_change_pct": 0.082,
+    "rescored_at": "2026-10-15"
   }
 }

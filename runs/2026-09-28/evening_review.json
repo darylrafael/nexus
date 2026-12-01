@@ -6,15 +6,15 @@
   "ihsg_actual_pct": -1.51,
   "ihsg_correct": true,
   "foreign_flow_predicted": "Stagnant",
-  "foreign_flow_actual": "Accumulation",
-  "foreign_flow_correct": false,
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
   "sector_accuracy": {
     "Energy": true,
     "Transport & Aviation": false,
     "Financials": null
   },
-  "error_rate_pct": 35,
-  "accuracy_score": 65,
+  "error_rate_pct": 19,
+  "accuracy_score": 81,
   "rca_unanticipated": [
     "Resilience of the global economy in the face of significant negative shocks, including rising U.S. tariffs and trade wars.",
     "Continued geopolitical instability in the Middle East impacting capital markets."
@@ -82,8 +82,8 @@
   "data_quality": {
     "overall_valid": true,
     "ohlc_valid": true,
-    "flow_verified": true,
-    "flow_reason": "classified_successfully",
+    "flow_verified": false,
+    "flow_reason": "no_flow_figure_found",
     "fx_reliable": false,
     "spot_usdidr_change_pct": 0.268,
     "stored_usdidr_change_pct": 0.871,

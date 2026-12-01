@@ -6,8 +6,8 @@
   "ihsg_actual_pct": -1.88,
   "ihsg_correct": false,
   "foreign_flow_predicted": "Stagnant",
-  "foreign_flow_actual": "Stagnant",
-  "foreign_flow_correct": true,
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
   "sector_accuracy": {
     "Transportation and Logistics": null,
     "Technology": null,
@@ -16,8 +16,8 @@
     "Financials": null,
     "Property & Real Estate": null
   },
-  "error_rate_pct": 71,
-  "accuracy_score": 29,
+  "error_rate_pct": 100,
+  "accuracy_score": 0,
   "rca_unanticipated": [
     "Lonjakan harga komoditas energi global (Brent +4,56%, WTI +3,37%, dan batu bara Newcastle mencapai US$ 150/ton) bertentangan dengan proyeksi bearish komoditas",
     "Tekanan jual masif pasca-libur bursa yang mendorong indeks menyentuh level terendah harian di 6.031,28"
@@ -86,8 +86,8 @@
   "data_quality": {
     "overall_valid": true,
     "ohlc_valid": true,
-    "flow_verified": true,
-    "flow_reason": "classified_successfully",
+    "flow_verified": false,
+    "flow_reason": "midday_session_rejected",
     "fx_reliable": true,
     "spot_usdidr_change_pct": 0.056,
     "stored_usdidr_change_pct": -0.155,

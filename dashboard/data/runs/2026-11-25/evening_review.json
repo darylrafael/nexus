@@ -6,8 +6,8 @@
   "ihsg_actual_pct": -0.84,
   "ihsg_correct": false,
   "foreign_flow_predicted": "Stagnant",
-  "foreign_flow_actual": "Accumulation",
-  "foreign_flow_correct": false,
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
   "sector_accuracy": {
     "Barang Baku": false,
     "Energi": false,
@@ -22,8 +22,8 @@
     "Teknologi": null,
     "Toll Road": null
   },
-  "error_rate_pct": 88,
-  "accuracy_score": 12,
+  "error_rate_pct": 85,
+  "accuracy_score": 15,
   "rca_unanticipated": [
     "BI-Rate unexpectedly increased by 25 Bps to 6% in November 2026",
     "Geopolitical tensions escalated in the Strait of Hormuz"
@@ -131,8 +131,8 @@
   "data_quality": {
     "overall_valid": true,
     "ohlc_valid": true,
-    "flow_verified": true,
-    "flow_reason": "classified_successfully",
+    "flow_verified": false,
+    "flow_reason": "midday_session_rejected",
     "fx_reliable": true,
     "spot_usdidr_change_pct": 0.837,
     "stored_usdidr_change_pct": 0.704,

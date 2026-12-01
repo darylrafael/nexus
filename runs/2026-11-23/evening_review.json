@@ -6,8 +6,8 @@
   "ihsg_actual_pct": 1.35,
   "ihsg_correct": false,
   "foreign_flow_predicted": "Distribution",
-  "foreign_flow_actual": "Stagnant",
-  "foreign_flow_correct": false,
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
   "sector_accuracy": {
     "Healthcare": null,
     "Consumer Non-Cyclicals": null,
@@ -138,8 +138,8 @@
   "data_quality": {
     "overall_valid": true,
     "ohlc_valid": true,
-    "flow_verified": true,
-    "flow_reason": "classified_successfully",
+    "flow_verified": false,
+    "flow_reason": "midday_session_rejected",
     "fx_reliable": true,
     "spot_usdidr_change_pct": -0.356,
     "stored_usdidr_change_pct": -0.323,

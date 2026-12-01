@@ -6,8 +6,8 @@
   "ihsg_actual_pct": -1.22,
   "ihsg_correct": true,
   "foreign_flow_predicted": "Distribution",
-  "foreign_flow_actual": "Accumulation",
-  "foreign_flow_correct": false,
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
   "sector_accuracy": {
     "Energy": null,
     "Consumer Non-Primer": null,
@@ -15,8 +15,8 @@
     "Basic Materials (Petrochemicals)": null,
     "Consumer Goods": null
   },
-  "error_rate_pct": 20,
-  "accuracy_score": 80,
+  "error_rate_pct": 0,
+  "accuracy_score": 100,
   "rca_unanticipated": [
     "Global market shock regarding US Dollar strength and increased odds of a Fed rate hike in December.",
     "Widespread decline across all sectors, including those predicted bullish, indicating a broader bearish sentiment than anticipated."
@@ -136,8 +136,8 @@
   "data_quality": {
     "overall_valid": true,
     "ohlc_valid": true,
-    "flow_verified": true,
-    "flow_reason": "classified_successfully",
+    "flow_verified": false,
+    "flow_reason": "midday_session_rejected",
     "fx_reliable": true,
     "spot_usdidr_change_pct": 0.36,
     "stored_usdidr_change_pct": 0.343,

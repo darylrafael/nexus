@@ -6,8 +6,8 @@
   "ihsg_actual_pct": 1.05,
   "ihsg_correct": false,
   "foreign_flow_predicted": "Accumulation",
-  "foreign_flow_actual": "Accumulation",
-  "foreign_flow_correct": true,
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
   "sector_accuracy": {
     "Basic Materials": null,
     "Energy": null,
@@ -21,8 +21,8 @@
     "Gas Upstream": null,
     "Consumer Non-Cyclicals": null
   },
-  "error_rate_pct": 50,
-  "accuracy_score": 50,
+  "error_rate_pct": 63,
+  "accuracy_score": 37,
   "rca_unanticipated": [
     "Strong performance of the Infrastructure sector (+2.69%), which was not mentioned in the brief's sector predictions.",
     "Positive global news regarding India's economy expanding 7.9% in Q2, which was not mentioned in the brief."
@@ -136,8 +136,8 @@
   "data_quality": {
     "overall_valid": true,
     "ohlc_valid": true,
-    "flow_verified": true,
-    "flow_reason": "classified_successfully",
+    "flow_verified": false,
+    "flow_reason": "date_mismatch_rejected",
     "fx_reliable": false,
     "spot_usdidr_change_pct": 0.492,
     "stored_usdidr_change_pct": 3.823,
