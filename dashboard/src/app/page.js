@@ -966,9 +966,20 @@ export default function Dashboard() {
 
   useEffect(() => {
     const handleGlobalKey = (e) => {
+      const target = e.target;
+      const isEditable =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setCmdOpen((prev) => !prev);
+      } else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !isEditable) {
+        e.preventDefault();
+        setCmdOpen(true);
       }
     };
     window.addEventListener("keydown", handleGlobalKey);
@@ -1052,14 +1063,14 @@ export default function Dashboard() {
               type="button"
               className="stage-pill-btn"
               onClick={() => setCmdOpen(true)}
-              title="Search sessions and actions (Ctrl+K / Cmd+K)"
+              aria-label="Search sessions and actions"
+              title="Search sessions and actions"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
               <span>Search</span>
-              <span className="stage-kbd">⌘K</span>
             </button>
 
             <button
@@ -1602,12 +1613,16 @@ export default function Dashboard() {
 
           <button
             type="button"
-            className="dock-btn mono"
+            className="dock-btn dock-search-btn"
             onClick={() => setCmdOpen(true)}
-            aria-label="Open command search"
-            title="Quick Jump (Ctrl+K / Cmd+K)"
+            aria-label="Search sessions and actions"
+            title="Search sessions and actions"
           >
-            ⌘K
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span className="dock-extra">Search</span>
           </button>
         </nav>
       </div>

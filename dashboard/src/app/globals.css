@@ -4519,16 +4519,6 @@ html, body, .sidebar, .main-viewport, .kpi-card, .eval-section, .eval-header,
   color: var(--accent-brand);
 }
 
-.stage-kbd {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  padding: 1px 6px;
-  border-radius: 6px;
-  border: 1px solid var(--border-default);
-  background-color: var(--surface-subtle);
-  color: var(--text-tertiary);
-}
-
 .stage-container {
   max-width: 1200px;
   width: 100%;
@@ -5223,6 +5213,36 @@ html, body, .sidebar, .main-viewport, .kpi-card, .eval-section, .eval-header,
   color: var(--text-tertiary);
 }
 
+.cmd-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.cmd-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.cmd-close-btn:hover {
+  background: var(--surface-well);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.cmd-chevron {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
 .cmd-list {
   max-height: 320px;
   overflow-y: auto;
@@ -5318,6 +5338,19 @@ html, body, .sidebar, .main-viewport, .kpi-card, .eval-section, .eval-header,
     padding: 7px 11px;
     font-size: 12px;
   }
+  .cmd-overlay {
+    padding: 16px 12px;
+  }
+  .cmd-input {
+    font-size: 16px;
+  }
+  .cmd-list {
+    max-height: min(320px, 50dvh);
+  }
+  .cmd-item {
+    min-height: 48px;
+    padding: 11px 12px;
+  }
 }
 
 @media (max-width: 540px) {
@@ -5332,6 +5365,9 @@ html, body, .sidebar, .main-viewport, .kpi-card, .eval-section, .eval-header,
     padding: 6px 10px;
     font-size: 11.5px;
     min-height: 32px;
+  }
+  .dock-search-btn {
+    padding: 6px 10px;
   }
 }
 

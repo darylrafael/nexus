@@ -127,7 +127,7 @@ export default function CommandPalette({
   if (!isOpen) return null;
 
   return (
-    <div className="cmd-overlay" onClick={handleClose} role="dialog" aria-modal="true" aria-label="Quick command search">
+    <div className="cmd-overlay" onClick={handleClose} role="dialog" aria-modal="true" aria-label="Search sessions and actions">
       <div className="cmd-dialog" onClick={(e) => e.stopPropagation()}>
         <div className="cmd-input-row">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} aria-hidden="true">
@@ -136,27 +136,38 @@ export default function CommandPalette({
           </svg>
           <input
             ref={inputRef}
-            type="text"
+            type="search"
+            inputMode="search"
+            enterKeyHint="go"
             className="cmd-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to trading session (e.g. 20 Nov, Matched) or action..."
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.nativeEvent?.isComposing && items.length > 0) {
+                e.preventDefault();
+                items[0].run();
+                handleClose();
+              }
+            }}
+            placeholder="Search trading session (e.g. 20 Nov, Matched) or action..."
           />
           <button
             type="button"
-            className="stage-kbd"
-            style={{ cursor: 'pointer' }}
+            className="cmd-close-btn"
             onClick={handleClose}
-            aria-label="Close command palette"
+            aria-label="Close search"
           >
-            Esc
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
           </button>
         </div>
 
         <div className="cmd-list">
           {items.length === 0 ? (
             <div style={{ padding: '24px 12px', textAlign: 'center', fontSize: '12.5px', color: 'var(--text-tertiary)' }}>
-              No sessions or commands matched &ldquo;{query}&rdquo;
+              No matching sessions or actions for &ldquo;{query}&rdquo;
             </div>
           ) : (
             items.map((item) => (
@@ -173,7 +184,9 @@ export default function CommandPalette({
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)' }}>{item.title}</div>
                   <div style={{ fontSize: '11.5px', color: 'var(--text-tertiary)', marginTop: '2px' }}>{item.subtitle}</div>
                 </div>
-                <span className="stage-kbd">↵</span>
+                <svg className="cmd-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
               </button>
             ))
           )}
