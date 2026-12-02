@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "ihsg_signal": "Neutral",
+  "ihsg_confidence": 50,
+  "foreign_flow_signal": "Accumulation",
+  "foreign_flow_net": "Net Buy Rp618,89 miliar di seluruh pasar [src_7704fa28d2].",
+  "sector_bullish": [
+    "Energi & Pertambangan"
+  ],
+  "sector_bearish": [
+    "Infrastruktur & Barang Baku"
+  ],
+  "sector_neutral": [
+    "Perbankan"
+  ],
+  "recommended_tickers": [
+    "BBCA",
+    "BBRI",
+    "BMRI",
+    "TINS",
+    "TLKM",
+    "UNTR",
+    "ANTM",
+    "ASII",
+    "BBNI",
+    "BRPT"
+  ],
+  "key_risk": "Potensi berlanjutnya tekanan pelemahan nilai tukar Rupiah dan volatilitas aliran dana asing di tengah penantian arah kebijakan suku bunga The Fed.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_114b2c90b9",
+    "src_30a209361b",
+    "src_727e1cb760",
+    "src_7704fa28d2",
+    "src_7d89933c73",
+    "src_94c81fd485",
+    "src_bf9bd0b719",
+    "src_d42145c30b"
+  ],
+  "raw_ihsg_signal": "Mixed",
+  "calibrated_confidence": 38.5,
+  "lock_hash": "9fb96c7ab4e86c87",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-03",
+  "created_at": "2026-12-03T01:37:10+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-03T01:37:10+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
