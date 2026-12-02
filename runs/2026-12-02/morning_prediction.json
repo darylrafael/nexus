@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 60,
+  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_net": "Investor asing mencatat net sell atau jual bersih Rp 823.90 miliar di seluruh pasar. Net sell asing di pasar reguler sebesar Rp 151.91 miliar (src_3b4a16d6f9).",
+  "sector_bullish": [
+    "Banking",
+    "Energy (Upstream Oil & Gas, Coal, Gas)",
+    "Basic Materials (Palm Oil Plantations)"
+  ],
+  "sector_bearish": [
+    "Technology",
+    "Industrials",
+    "Airlines & Shipping",
+    "Petrochemicals, Fertilizer, Utilities",
+    "Consumer Goods & Food Manufacturers"
+  ],
+  "sector_neutral": [
+    "Infrastructure",
+    "Consumer Non-Primer"
+  ],
+  "recommended_tickers": [
+    "BMRI",
+    "PTRO",
+    "ASII",
+    "BRMS",
+    "BRPT"
+  ],
+  "key_risk": "",
+  "commodities_predicted": {
+    "Oil": "bullish",
+    "Coal": "bullish",
+    "CPO": "bullish",
+    "Natural Gas": "bullish"
+  },
+  "evidence_ids": [
+    "src_14b3e110b0",
+    "src_224fa11c06",
+    "src_2b120e3da9",
+    "src_3b4a16d6f9",
+    "src_406037decc",
+    "src_6e59b62441",
+    "src_9808137469",
+    "src_99f71fdcd7",
+    "src_9c050a8b26",
+    "src_ae3a8586b9",
+    "src_b9833e8a04",
+    "src_c05bf31b40",
+    "src_d0ff160e42",
+    "src_d42145c30b",
+    "src_e3e4d53d28"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 37.3,
+  "lock_hash": "ce486a8fe1cbac62",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-02",
+  "created_at": "2026-12-02T07:32:03+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-02T07:32:03+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
