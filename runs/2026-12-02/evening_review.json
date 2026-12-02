@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-02",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 60,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -0.76,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Stagnant",
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
+  "sector_accuracy": {
+    "Banking": null,
+    "Energy": null,
+    "Basic Materials": false,
+    "Technology": null,
+    "Industrials": null,
+    "Airlines & Shipping": null,
+    "Petrochemicals": null,
+    "Fertilizer": null,
+    "Utilities": null,
+    "Consumer Goods & Food Manufacturers": null,
+    "Infrastructure": null,
+    "Consumer Non-Primer": null
+  },
+  "error_rate_pct": 38,
+  "accuracy_score": 62,
+  "rca_unanticipated": [
+    "Rupiah weakened further to 18,395.0 (+0.800%)",
+    "Barang Baku (Basic Materials) became the worst-performing sector"
+  ],
+  "rca_overestimated": [
+    "Short-term positive momentum from previous 4-day winning streak"
+  ],
+  "rca_underestimated": [
+    "Continued foreign capital outflow pressures and persistent currency depreciation"
+  ],
+  "rca_info_delay": [
+    "Real-time intraday shift in investor sentiment leading to a reversal from the prior day's close"
+  ],
+  "rca_inverse_correlation": [
+    "Brief expected certain commodity-linked sectors to hold ground, but macroeconomic pressure and currency weakness drove IHSG down by 0.76% to 5434.58"
+  ],
+  "lessons": [
+    "Ketika sektor Basic Materials diprediksi bullish, tetapi aksi jual domestik dan asing mendominasi pasar, maka sektor Barang Baku justru jatuh ke posisi paling bawah."
+  ],
+  "summary": "Morning predictions accurately forecasted a Bearish IHSG movement (-0.76% to 5434.58) and stagnant foreign flows, despite ongoing currency depreciation to 18,395.0 USD/IDR.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18395.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 87.39,
+      "previous_close": 86.41,
+      "change_pct": 1.13,
+      "signal": "Up",
+      "retrieved_at": "2026-12-02T18:34:19+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-02"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 95.93,
+      "previous_close": 94.79,
+      "change_pct": 1.2,
+      "signal": "Up",
+      "retrieved_at": "2026-12-02T18:34:19+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-02"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.52,
+      "previous_close": 3.48,
+      "change_pct": 1.12,
+      "signal": "Up",
+      "retrieved_at": "2026-12-02T18:34:19+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-02"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-02T18:34:20+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-02 | 0d ago | STANDARD] Agricultural Products Industries Bulk Commodity Intelligence (December 2, 2026) - Sunsirs\nAccording to incomplete statistics as of December 1, a total of 43 sugar mills in Guangxi have begun crushing for the 2026/2027 season—an increase of 5 mills compared to the same period last year. 3. [Sugar] On November 30, three sugar mills in Yunnan began crushing—an increase of 10 mills compared to the same period last year. 4. [Sugar] Due to a reduction in sugarcane planting area and the potential for drought linked to the El Niño phenomenon, Thailand’s sugar productio\nSource IDs: src_ff87d1b9d4, src_9311b75c60, src_6bacbc89e1, src_c16ec4adf5, src_5e58960047, src_dfe657ad2e",
+      "source_ids": [
+        "src_ff87d1b9d4",
+        "src_9311b75c60",
+        "src_6bacbc89e1",
+        "src_c16ec4adf5",
+        "src_5e58960047",
+        "src_dfe657ad2e"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-02T18:34:25+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Wed, 02 Dec 2026 02:32:23 GMT | freshness: unknown | STANDARD] SMM Perluas Cakupan Harga Acuan Mineral dan Data Pasar Komoditas Indonesi - Media Nikel Indonesia\n1. SMM Perluas Cakupan Harga Acuan Mineral dan Data Pasar Komoditas Indonesi sedang Anda baca\n2. HMA Nikel Naik US$118,21 Jadi US$15.596 per Ton pada November Paruh Kedua 2026\n3. Analis SMM: Kebijakan RKAB, Kesenjangan HPM, dan Kadar Bijih Jadi Penentu Pasar Nikel Indonesia pada 2027\n4. HMA Nikel Periode I November 2026 Turun US$369/wmt, Seluruh Harga HPM Bijih Ikut Melemah\n\n### Istilah di artikel ini\n\nLME\n\nLondon Metal Exchange\n\nKamu\nSource IDs: src_47889e1a37, src_1302b39b16",
+      "source_ids": [
+        "src_47889e1a37",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-02T18:34:27+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "date_mismatch_rejected",
+    "fx_reliable": false,
+    "spot_usdidr_change_pct": 0.163,
+    "stored_usdidr_change_pct": 0.8,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": 0.8,
+  "rupiah_signal": "Weakened"
+}

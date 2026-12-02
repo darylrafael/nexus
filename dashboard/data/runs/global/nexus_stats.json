@@ -1,5 +1,5 @@
 {
-  "total_sessions": 51,
+  "total_sessions": 52,
   "processed_dates": [
     "2026-09-22",
     "2026-09-23",
@@ -51,50 +51,51 @@
     "2026-11-26",
     "2026-11-27",
     "2026-11-30",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02"
   ],
   "is_sample_sufficient": true,
-  "sample_size_n": 51,
+  "sample_size_n": 52,
   "sample_warning": null,
-  "direction_accuracy_pct": 37.3,
-  "direction_correct_count": 19,
-  "direction_scorable_sessions": 51,
+  "direction_accuracy_pct": 38.5,
+  "direction_correct_count": 20,
+  "direction_scorable_sessions": 52,
   "direction_info": {
-    "pct": 37.3,
-    "n": 51,
-    "correct": 19,
-    "label": "n = 51",
+    "pct": 38.5,
+    "n": 52,
+    "correct": 20,
+    "label": "n = 52",
     "is_sufficient": true
   },
   "direction_ci_95": {
-    "lower_pct": 25.3,
-    "upper_pct": 51.0,
+    "lower_pct": 26.5,
+    "upper_pct": 52.0,
     "confidence_level": 0.95
   },
   "baselines": {
-    "always_bearish_pct": 49.0,
-    "always_bearish_count": 25,
-    "always_bearish_total": 51,
-    "always_bullish_pct": 49.0,
+    "always_bearish_pct": 50.0,
+    "always_bearish_count": 26,
+    "always_bearish_total": 52,
+    "always_bullish_pct": 48.1,
     "always_bullish_count": 25,
-    "always_bullish_total": 51,
-    "majority_class_pct": 49.0,
-    "persistence_pct": 56.0,
+    "always_bullish_total": 52,
+    "majority_class_pct": 50.0,
+    "persistence_pct": 54.9,
     "persistence_correct_count": 28,
-    "persistence_scorable_sessions": 50
+    "persistence_scorable_sessions": 51
   },
   "calibration": {
-    "average_stated_confidence_pct": 70.6,
-    "calibrated_confidence_pct": 37.3,
-    "sample_size_n": 51,
+    "average_stated_confidence_pct": 70.4,
+    "calibrated_confidence_pct": 38.5,
+    "sample_size_n": 52,
     "prior_pct": 55.0,
     "prior_strength_n0": 30,
     "empirical_weight": 1.0,
-    "realized_hit_rate_pct": 37.3,
+    "realized_hit_rate_pct": 38.5,
     "status_label": "calibrated",
-    "brier_score": 0.3529,
+    "brier_score": 0.3492,
     "brier_interpretation": "Brier score measures probabilistic error (0.0 is perfect, 0.25 is random coin flip).",
-    "confidence_label": "Calibrated confidence (37.3%, n = 51)",
+    "confidence_label": "Calibrated confidence (38.5%, n = 52)",
     "formula": "w * (k / n * 100) + (1 - w) * min(stated_conf, 55.0), where w = min(n / 30, 1.0)"
   },
   "payoff": {
@@ -102,11 +103,11 @@
     "long_only_total_bps": -469.0,
     "long_only_avg_bps": -67.0,
     "long_only_trades": 7,
-    "short_only_total_bps": 1110.0,
-    "short_only_avg_bps": 27.8,
-    "short_only_trades": 40,
+    "short_only_total_bps": 1186.0,
+    "short_only_avg_bps": 28.9,
+    "short_only_trades": 41,
     "short_side_note": "theoretical, not retail-tradable",
-    "long_short_total_bps": 641.0,
+    "long_short_total_bps": 717.0,
     "note": "Theoretical index performance before commissions, financing, borrow fees, and execution slippage. Not retail trading returns."
   },
   "flow_accuracy_pct": 71.4,
@@ -119,18 +120,18 @@
     "label": "n = 14, sample too small",
     "is_sufficient": false
   },
-  "sector_accuracy_pct": 43.7,
+  "sector_accuracy_pct": 43.4,
   "sector_correct_count": 69,
-  "sector_verifiable_count": 158,
+  "sector_verifiable_count": 159,
   "sector_info": {
-    "pct": 43.7,
-    "n": 158,
+    "pct": 43.4,
+    "n": 159,
     "correct": 69,
-    "label": "n = 158",
+    "label": "n = 159",
     "is_sufficient": true
   },
-  "rolling_avg_accuracy": 37.9,
-  "rolling_20_accuracy": 36.5,
+  "rolling_avg_accuracy": 38.4,
+  "rolling_20_accuracy": 39.6,
   "all_lessons": [
     "Ketika IHSG diproyeksikan bearish dengan sentimen outflow, tetapi probabilitas kenaikan suku bunga The Fed melonjak ke 71%-72%, maka IHSG tertekan turun -1.69% ke level 6277.04.",
     "Ketika rupiah melemah menembus level kritis dengan USD/IDR di 17878.0 (+0.393%), maka sebanyak 533 saham ditutup melemah di tengah aksi jual institusional domestik.",
@@ -213,7 +214,8 @@
     "Ketika Rupiah melemah secara signifikan (+3.823%), tetapi sektor-sektor kunci seperti Infrastruktur (+2.69%), Energi (+2.67%), dan Barang Baku (+1.94%) menunjukkan penguatan yang kuat, maka IHSG dapat tetap ditutup bullish (+1.05%).",
     "Ketika sinyal IHSG diprediksi bearish (63% confidence), tetapi terjadi akumulasi asing yang kuat (Net Buy Rp 769.18 Miliar di pasar reguler) dan reli saham-saham berkapitalisasi besar seperti MDKA (+10.22%), maka IHSG dapat berbalik arah menjadi bullish (+1.05%).",
     "Ketika sentimen pelemahan Rupiah dan antisipasi data inflasi menjadi fokus pagi hari, tetapi sentimen positif dari pasar global dan regional muncul, maka IHSG dapat menguat signifikan sebesar +1.52%.",
-    "Ketika prediksi foreign flow adalah akumulasi, tetapi terjadi net sell jumbo sebesar Rp 823.90 miliar, maka prediksi foreign flow dapat meleset dan IHSG tetap dapat menguat sebesar +1.52% didorong faktor lain."
+    "Ketika prediksi foreign flow adalah akumulasi, tetapi terjadi net sell jumbo sebesar Rp 823.90 miliar, maka prediksi foreign flow dapat meleset dan IHSG tetap dapat menguat sebesar +1.52% didorong faktor lain.",
+    "Ketika sektor Basic Materials diprediksi bullish, tetapi aksi jual domestik dan asing mendominasi pasar, maka sektor Barang Baku justru jatuh ke posisi paling bawah."
   ],
   "missed_factor_counts": {
     "The Fed rate hike probability surge to 71%-72% driven by producer inflation and Brent crude spikes": 1,
@@ -460,12 +462,15 @@
     "Bitcoin crashing 25% and Gold posting its third monthly loss, indicating global market volatility.": 1,
     "Peringatan 1 Desember Mahasiswa Papua di Makassar Berujung Bentrok, signaling social unrest.": 1,
     "The strong positive trend in global and regional stock markets, significantly influenced by positive sentiment from figures like Bill Ackman.": 1,
-    "The positive sentiment driving specific sectors like energy and infrastructure, which contributed to IHSG's significant gain.": 1
+    "The positive sentiment driving specific sectors like energy and infrastructure, which contributed to IHSG's significant gain.": 1,
+    "Rupiah weakened further to 18,395.0 (+0.800%)": 1,
+    "Barang Baku (Basic Materials) became the worst-performing sector": 1,
+    "Continued foreign capital outflow pressures and persistent currency depreciation": 1
   },
-  "last_updated": "2026-12-01",
+  "last_updated": "2026-12-02",
   "scoring_version": "2.2.0",
-  "history_rescored_at": "2026-12-01",
-  "history_rescore_note": "Rescored across 51 genuine sessions (2026-09-22 to 2026-12-01) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
+  "history_rescored_at": "2026-12-02",
+  "history_rescore_note": "Rescored across 52 genuine sessions (2026-09-22 to 2026-12-02) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1724,14 +1729,27 @@
         "BULLISH_TREND"
       ],
       "last_observed": "2026-12-01"
+    },
+    {
+      "id": "rule-83",
+      "rule": "Ketika sektor Basic Materials diprediksi bullish, tetapi aksi jual domestik dan asing mendominasi pasar, maka sektor Barang Baku justru jatuh ke posisi paling bawah.",
+      "status": "ACTIVE",
+      "observed": 1,
+      "validated": 1,
+      "contradicted": 0,
+      "validation_rate": 100.0,
+      "regimes": [
+        "BEARISH_TREND"
+      ],
+      "last_observed": "2026-12-02"
     }
   ],
-  "active_heuristics_count": 29,
+  "active_heuristics_count": 30,
   "superseded_heuristics_count": 0,
   "hypothesis_heuristics_count": 53,
-  "ihsg_accuracy_pct": 37.3,
-  "ihsg_correct_count": 19,
+  "ihsg_accuracy_pct": 38.5,
+  "ihsg_correct_count": 20,
   "ff_accuracy_pct": 71.4,
   "ff_correct_count": 10,
-  "total_accuracy_sum": 1934.0
+  "total_accuracy_sum": 1996.0
 }
