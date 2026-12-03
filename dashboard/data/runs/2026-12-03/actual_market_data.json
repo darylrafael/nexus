@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-03",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_c1a6d78a44",
+    "src_f47c798700",
+    "src_c07950be2a",
+    "src_93aeabe1ac",
+    "src_3f71ca2173",
+    "src_27bec8d563",
+    "src_487811a827",
+    "src_65aa867681",
+    "src_94c36bcf5e",
+    "src_aaf6c27eff",
+    "src_56d71a86b4",
+    "src_2752a6f551",
+    "src_1361078a45",
+    "src_ea5608d273",
+    "src_718a60ff2d",
+    "src_366e0fd864",
+    "src_0ce62a85d3",
+    "src_6320f284bf",
+    "src_972fb7b6bd",
+    "src_f099cd79b5",
+    "src_9359aeff31",
+    "src_7f9572917b",
+    "src_63cd0155da",
+    "src_e160b566c5",
+    "src_aac867f98d",
+    "src_5bb397a6bc",
+    "src_a6a8e77d84",
+    "src_043a256d64",
+    "src_fe9d67f6ce",
+    "src_f099cd79b5"
+  ],
+  "target_date": "2026-12-03",
+  "ihsg": {
+    "status": "ok",
+    "close": 5413.14,
+    "prev": 5434.58,
+    "change_pct": -0.39,
+    "change_pts": -21.45,
+    "signal": "Bearish",
+    "open": 5438.73,
+    "high": 5467.24,
+    "low": 5397.35,
+    "volume": 0,
+    "candle_date": "2026-12-03",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-03T20:00:57+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18410.0,
+    "prev": 18249.0,
+    "change_pct": 0.882,
+    "signal": "Weakened",
+    "candle_date": "2026-12-03",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-03T20:00:57+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5413.14,
+  "ihsg_prev": 5434.58,
+  "ihsg_change_pct": -0.39,
+  "ihsg_change_pts": -21.45,
+  "ihsg_signal": "Bearish",
+  "ihsg_open": 5438.73,
+  "ihsg_high": 5467.24,
+  "ihsg_low": 5397.35,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 103.07,
+  "dynamic_s1": 5310.07,
+  "dynamic_r1": 5516.21,
+  "dynamic_s2": 5207.0,
+  "dynamic_r2": 5619.28,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-03T20:00:57+07:00",
+  "usdidr_rate": 18410.0,
+  "usdidr_prev": 18249.0,
+  "usdidr_change_pct": 0.882,
+  "rupiah_signal": "Weakened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-03T20:00:57+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 85.42,
+      "previous_close": 86.99,
+      "change_pct": -1.8,
+      "signal": "Down",
+      "retrieved_at": "2026-12-03T20:00:57+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-03"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 91.15,
+      "previous_close": 95.33,
+      "change_pct": -4.38,
+      "signal": "Down",
+      "retrieved_at": "2026-12-03T20:00:57+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-03"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.52,
+      "previous_close": 3.55,
+      "change_pct": -1.04,
+      "signal": "Down",
+      "retrieved_at": "2026-12-03T20:00:57+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-03"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-03 | 0d ago | STANDARD] Gold Price Today: Gold Rises 2.60% on December 03, 2026 - USA Today\n# Gold Price Today: Gold Rises 2.60% on December 03, 2026. Dec. 3, 2026, 6:09 a.m. ET. ## How much is gold per ounce today? As of Dec. 3, 2026, at 6:00 a.m. ET, the spot price of gold was **$3,737.97** per ounce, according to the latest market data. That's up 2.60%, a gain of $94.90 from the previous close of $3,643.06. One year ago, gold traded at $4,207.22 per ounce, meaning prices have fallen 11.15% over the past 12 months. **52-week low**: $3,533.11. Gold is trading 32.26% below its 52-week\nSource IDs: src_c1a6d78a44, src_f47c798700, src_c07950be2a, src_93aeabe1ac, src_3f71ca2173, src_27bec8d563",
+      "source_ids": [
+        "src_c1a6d78a44",
+        "src_f47c798700",
+        "src_c07950be2a",
+        "src_93aeabe1ac",
+        "src_3f71ca2173",
+        "src_27bec8d563"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-03T20:01:00+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Thu, 03 Dec 2026 10:00:00 GMT | freshness: unknown | TRUSTED] Prime Agri Resources (SGRO) Bocorkan Dividen dan Prospek Bisnis pada 2027\nUntuk harga jual rata-rata alias average selling price (ASP) CPO SGRO tercatat Rp 15.382 per kilogram hingga akhir September 2026. Ini naik 6% YoY dari ASP\nSource: https://investasi.kontan.co.id/news/prime-agri-resources-sgro-bocorkan-dividen-dan-prospek-bisnis-pada-2027\nSource ID: src_487811a827\n\n[Wed, 02 Dec 2026 16:00:00 GMT | freshness: unknown | STANDARD] Upbeat outlook for planters | The Star\nDuring this period, domestic spot crude palm oil (CPO) prices\nSource IDs: src_487811a827, src_65aa867681, src_94c36bcf5e",
+      "source_ids": [
+        "src_487811a827",
+        "src_65aa867681",
+        "src_94c36bcf5e"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-03T20:01:02+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": 15850.0,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-02 | 1d ago | TRUSTED] Nickel Commodity Price for 3-Month Forward Contract Falls to US$15,850 /Ton (Wednesday, 02 December 2026)\nNickel is a metal traded with reference to the London Metal Exchange (LME), and is a strategic raw material for batteries and stainless steel. Indonesia holds the world's largest nickel reserves and production, so domestic policies directly impact global prices.\n\n#### Why Can Nickel Prices Rise or Fall Today?\n\n(Read: TSR20 Rubber Price - Rubber TSR20 Futures Rises for Three Consecutive Days) [...] Daily nickel prices are mostly driven by EV battery demand, I\nSource IDs: src_aaf6c27eff, src_56d71a86b4, src_2752a6f551, src_1361078a45, src_ea5608d273, src_718a60ff2d",
+      "source_ids": [
+        "src_aaf6c27eff",
+        "src_56d71a86b4",
+        "src_2752a6f551",
+        "src_1361078a45",
+        "src_ea5608d273",
+        "src_718a60ff2d"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-03T20:01:04+07:00"
+    }
+  },
+  "top_movers": "[2026-12-03 | 0d ago | TRUSTED] IHSG Ditutup Melemah 0,39% ke Level 5.413 (Kamis, 3 Desember 2026)\nEmiten top loser hari ini adalah TAXI yang jatuh 10%, lalu diikuti AMMS yang terkoreksi 9,84% dan PPGL turun 9,49%.\n\nSementara itu, emiten top gainer diisi oleh VOKS yang terbang 24,42%, diikuti FUTR dan KDTN yang masing-masing menguat 17,42% dan 16,80%.\n\nBursa kawasan Asia sore ini ditutup bervariasi. Indeks Nikkei naik 1,61% ke 61.609,90; indeks Hang Seng turun 0,56% ke 22.536,62; indeks Shanghai turun 0,10% ke 3.664,02; dan indeks Strait Times naik 0,85% ke 5.014,84. [...] Sementara tiga sektor lainnya menguat. Sektor barang baku memimpin dengan kenaikan 1,74%, disusul sektor teknologi dan sektor energi yang masing-masing naik 0,62% dan 0,30%.\n\nMenurut data RTI Business, frekuensi perdagangan saham dalam negeri hari ini mencapai 1,35 juta kali transaksi, total saham berpindah tangan 25,03 miliar lembar dengan nilai total transaksi Rp9,87 triliun.\n\nSebanyak 333 saham ditutup melemah hari ini, 294 saham menguat, dan 202 saham stagnan. [...] (Baca: IHSG Terkoreksi Usai Naik 4 Hari Beruntun (Rabu, 2 Desember 2026))\n\nAdi Ahdiat\n\n## Data Terkait\n\n## 8 Sektor Saham Turun, Barang Baku Paling Bawah (Rabu, 2 Desember 2026)\n\n## IHSG Terkoreksi Usai Naik 4 Hari Beruntun (Rabu, 2 Desember 2026)\n\n## 10 Sektor Saham Menguat, Industri Teratas (Selasa, 1 Desember 2026)\n\n## Tren Penguatan IHSG Berlanjut, Kini Tembus 5.400 (Selasa, 1 Desember 2026)\n\n## IHSG Jatuh 37% Selama Januari-November 2026, Terlemah di Asia Pasifik\nSource: https://databoks.katadata.co.id/pasar/statistik/6b1139bb56dbd/ihsg-ditutup-melemah-039-ke-level-5413-kamis-3-desember-2026\nSource ID: src_366e0fd864\n\n[2026-12-03 | 0d ago | TRUSTED] 8 Sektor Saham Turun, Industri Jatuh Paling Dalam (Kamis, 3 Desember 2026)\nFrekuensi perdagangan saham dalam negeri hari ini 1,35 juta kali transaksi, total saham berpindah tangan 25,03 miliar lembar, dan nilai transaksi mencapai Rp9,87 triliun.\n\nVOKS menjadi emiten top gainer hari\nSource IDs: src_366e0fd864, src_0ce62a85d3, src_6320f284bf, src_972fb7b6bd, src_f099cd79b5",
+  "sector_performance": "[2026-12-02 | 1d ago | TRUSTED] Indeks Barang Baku Anjlok 1,21%, IHSG Turun 0,76% ke 5.434 (2 Desember 2026)\nSektor perindustrian turun 0,32% ke 1.364,09, setelah naik 3,28% sehari sebelumnya. Sektor teknologi juga turun 0,32% ke 4.263,88, berbalik dari kenaikan 0,86%. Sektor kesehatan melemah 0,20% ke 1.276,13, dan infrastruktur turun tipis 0,08% ke 1.285,19, setelah menguat 2,33% pada perdagangan sebelumnya.\n\nTiga sektor bertahan di zona hijau. Transportasi dan logistik naik 0,70% ke 1.534,99, keuangan 0,12% ke 1.280,73, dan barang konsumen primer 0,09% ke 626,89. [...] Sektor barang baku turun 1,21% ke 1.262,08, berbalik dari kenaikan 2,01% pada perdagangan sehari sebelumnya. Sektor barang konsumen nonprimer melemah 0,92% ke 738,71, properti dan real estat 0,88% ke 656,83, dan energi 0,81% ke 2.514,64. [...] IHSG Turun 0,76% Setelah Naik 4 Hari Beruntun, Rabu (2/12)\")\n\nReporter: Hasbi Maulana | Editor: Hasbi Maulana\n\nKONTAN.CO.ID - JAKARTA. Delapan dari 11 indeks sektoral di Bursa Efek Indonesia (BEI) melemah pada perdagangan Rabu, 2 Desember 2026.\n\nSektor barang baku turun paling dalam, sementara Indeks Harga Saham Gabungan (IHSG) ditutup turun 0,76% ke 5.434,58.\nSource: https://investasi.kontan.co.id/news/indeks-barang-baku-anjlok-121-ihsg-turun-076-ke-5434-2-desember-2026\nSource ID: src_9359aeff31\n\n[Thu, 03 Dec 2026 09:04:55 GMT | freshness: unknown | TRUSTED] IHSG Ditutup Melemah 0,39% ke Level 5.413,14\nTerdapat sejumlah sentimen domestik dan global yang akan memengaruhi pasar keuangan Indonesia pada perdagangan hari ini, Kamis (3/12/2026).\n\nDari dalam negeri, pelaku pasar akan mencermati perkembangan pemilihan wakil presiden RI, serta arah kebijakan pemerintah dalam mendorong swasembada pangan dan energi. [...] # IHSG Ditutup Melemah 0,39% ke Level 5.413,14\n\nLayar menampilkan pergerakan Indeks Harga Saham Gabungan (IHSG) di gedung Bursa Efek Indonesia (BEI), Jakarta, Senin (19/10/2026).(CNBC Indonesia/Faisal Rahman)\n\nJakarta, CNBC Indonesia - Indeks Harga Saham Gabungan (IHSG) mengakhiri perdagangan hari ini, Kamis (3/12/2026) di zona merah. Indeks ditutup melemah 0,39% ke level 5.413,14. [...] Di sisi lain, sejumlah saham penahan koreksi IHSG di antaranya PT Amman Mineral Internasional Tbk. (AMMN), PT Merdeka Gold Resources Tbk. (EMAS), PT Chandra Asri Pacific Tbk. (TPIA), PT Telkom Indonesia (Persero) Tbk. (TLKM), dan PT GoTo Gojek Tokopedia Tbk. (GOTO).\n\nMenurut sektor, financials mencatatkan pelemahan paling dalam sebesar 2,01%, kemudian academ\nSource IDs: src_9359aeff31, src_7f9572917b, src_63cd0155da, src_e160b566c5, src_aac867f98d",
+  "foreign_flow_raw": "[2026-12-03 | 0d ago | TRUSTED] IHSG Turun Lagi ke Posisi 5.413 pada Kamis (3/12), Ada Net Buy Asing di ...\nInvestor asing mencatat net sell atau jual bersih Rp 734 miliar saat IHSG turun 0,39% menjadi 5.413,14 pada 3 Desember 2026 · Harga Emas Antam (7/10), Simak\nSource: https://pusatdata.kontan.co.id/news/ihsg-turun-lagi-ke-posisi-5413-pada-kamis-312-ada-net-buy-asing-di-saham-ini\nSource ID: src_5bb397a6bc\n\n[Wed, 02 Dec 2026 22:53:55 GMT | freshness: unknown | TRUSTED] IHSG Tertekan Rupiah dan Net Sell Asing, Cermati Proyeksi Analis untuk Kamis (3/12)\nAnalis Teknikal BRI Danareksa Sekuritas, Reza Diofanda mengatakan, keberlanjutan arus dana asing menjadi perhatian investor pada perdagangan Kamis (3/12).\n\nKonsistensi pembelian asing diperlukan untuk mengonfirmasi pemulihan kepercayaan pasar, terutama di tengah tekanan terhadap rupiah.\n\nDari eksternal, pasar juga menanti data ketenagakerjaan AS yang dijadwalkan rilis Jumat (4/12/2026). [...] Pelemahan IHSG terutama dipengaruhi tekanan nilai tukar rupiah yang masih bertahan di atas Rp 18.400 per dolar Amerika Serikat (AS).\n\nSelain itu, pelaku pasar mencermati perkembangan Danantara setelah Pandu Patria Sjahrir mengundurkan diri dari posisi chief investment officer.\n\nBaca Juga: IHSG Ditutup 5.394 pada Akhir November 2026 Meski Ada Net Sell Asing [...] IHSG Melejit ke Posisi 5.476 Disertai Net Buy Asing pada Selasa (1/12)\")\n\nReporter: Diaz Fatkhur Rohman | Editor: Noverius Laoli\n\nKONTAN.CO.ID - JAKARTA. Indeks Harga Saham Gabung",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": -0.734,
+    "raw_figure": "734 miliar",
+    "direction": "Sell",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": -0.734,
+    "all_market_net_trillion": null,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-03",
+    "target_date": "2026-12-03",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-03, target=2026-12-03",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-03, target=2026-12-03",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-03",
+        "retrieved_at": "2026-12-03T20:00:57+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-03",
+        "retrieved_at": "2026-12-03T20:00:57+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-03",
+        "retrieved_at": "2026-12-03T20:01:10+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-03",
+        "retrieved_at": "2026-12-03T20:01:10+07:00",
+        "valid": true
+      }
+    }
+  }
+}

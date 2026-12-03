@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-03",
+  "ihsg_predicted": "Neutral",
+  "ihsg_confidence": 50,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -0.39,
+  "ihsg_correct": false,
+  "foreign_flow_predicted": "Accumulation",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": false,
+  "sector_accuracy": {
+    "Energi & Pertambangan": null,
+    "Infrastruktur & Barang Baku": true,
+    "Perbankan": null
+  },
+  "error_rate_pct": 70,
+  "accuracy_score": 30,
+  "rca_unanticipated": [
+    "Keputusan ekstrem pemutusan akses m-banking dan online banking akibat gangguan keamanan sistem bank besar",
+    "Net sell asing yang mencapai Rp 734 miliar di tengah tekanan pelemahan nilai tukar Rupiah ke level 18.410 per USD"
+  ],
+  "rca_overestimated": [
+    "Ekspektasi akumulasi aliran dana asing yang berlanjut dari hari sebelumnya"
+  ],
+  "rca_underestimated": [
+    "Dampak volatilitas nilai tukar Rupiah dan sentimen eksternal terkait ekspektasi kenaikan suku bunga The Fed"
+  ],
+  "rca_info_delay": [
+    "Berita gangguan operasional perbankan (m-banking lumpuh) yang baru muncul pada jam perdagangan"
+  ],
+  "rca_inverse_correlation": [
+    "Brief memprediksi sektor perbankan stabil atau netral, namun sektor financials justru mencatatkan pelemahan paling dalam sebesar 2,01% akibat sentimen gangguan sistem m-banking."
+  ],
+  "lessons": [
+    "Ketika IHSG diproyeksikan netral dengan ekspektasi akumulasi asing, tetapi terjadi aksi jual asing (net sell) sebesar Rp 734 miliar dan pelemahan Rupiah ke 18.410/USD, maka IHSG terdorong melemah 0,39% ke level 5.413,14.",
+    "Ketika sektor perbankan diprediksi netral, tetapi terjadi gangguan sistem m-banking pada bank besar, maka sektor financials justru mencatatkan pelemahan terdalam sebesar 2,01%."
+  ],
+  "summary": "Pagi hari diproyeksikan netral dengan akumulasi asing, namun pasar ditutup bearish (IHSG -0,39% ke 5.413,14) akibat tekanan net sell asing Rp 734 miliar, pelemahan Rupiah ke 18.410/USD, dan kejutan gangguan operasional m-banking perbankan.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18410.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 85.42,
+      "previous_close": 86.99,
+      "change_pct": -1.8,
+      "signal": "Down",
+      "retrieved_at": "2026-12-03T20:00:57+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-03"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 91.15,
+      "previous_close": 95.33,
+      "change_pct": -4.38,
+      "signal": "Down",
+      "retrieved_at": "2026-12-03T20:00:57+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-03"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.52,
+      "previous_close": 3.55,
+      "change_pct": -1.04,
+      "signal": "Down",
+      "retrieved_at": "2026-12-03T20:00:57+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-03"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-03 | 0d ago | STANDARD] Gold Price Today: Gold Rises 2.60% on December 03, 2026 - USA Today\n# Gold Price Today: Gold Rises 2.60% on December 03, 2026. Dec. 3, 2026, 6:09 a.m. ET. ## How much is gold per ounce today? As of Dec. 3, 2026, at 6:00 a.m. ET, the spot price of gold was **$3,737.97** per ounce, according to the latest market data. That's up 2.60%, a gain of $94.90 from the previous close of $3,643.06. One year ago, gold traded at $4,207.22 per ounce, meaning prices have fallen 11.15% over the past 12 months. **52-week low**: $3,533.11. Gold is trading 32.26% below its 52-week\nSource IDs: src_c1a6d78a44, src_f47c798700, src_c07950be2a, src_93aeabe1ac, src_3f71ca2173, src_27bec8d563",
+      "source_ids": [
+        "src_c1a6d78a44",
+        "src_f47c798700",
+        "src_c07950be2a",
+        "src_93aeabe1ac",
+        "src_3f71ca2173",
+        "src_27bec8d563"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-03T20:01:00+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Thu, 03 Dec 2026 10:00:00 GMT | freshness: unknown | TRUSTED] Prime Agri Resources (SGRO) Bocorkan Dividen dan Prospek Bisnis pada 2027\nUntuk harga jual rata-rata alias average selling price (ASP) CPO SGRO tercatat Rp 15.382 per kilogram hingga akhir September 2026. Ini naik 6% YoY dari ASP\nSource: https://investasi.kontan.co.id/news/prime-agri-resources-sgro-bocorkan-dividen-dan-prospek-bisnis-pada-2027\nSource ID: src_487811a827\n\n[Wed, 02 Dec 2026 16:00:00 GMT | freshness: unknown | STANDARD] Upbeat outlook for planters | The Star\nDuring this period, domestic spot crude palm oil (CPO) prices\nSource IDs: src_487811a827, src_65aa867681, src_94c36bcf5e",
+      "source_ids": [
+        "src_487811a827",
+        "src_65aa867681",
+        "src_94c36bcf5e"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-03T20:01:02+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": 15850.0,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-02 | 1d ago | TRUSTED] Nickel Commodity Price for 3-Month Forward Contract Falls to US$15,850 /Ton (Wednesday, 02 December 2026)\nNickel is a metal traded with reference to the London Metal Exchange (LME), and is a strategic raw material for batteries and stainless steel. Indonesia holds the world's largest nickel reserves and production, so domestic policies directly impact global prices.\n\n#### Why Can Nickel Prices Rise or Fall Today?\n\n(Read: TSR20 Rubber Price - Rubber TSR20 Futures Rises for Three Consecutive Days) [...] Daily nickel prices are mostly driven by EV battery demand, I\nSource IDs: src_aaf6c27eff, src_56d71a86b4, src_2752a6f551, src_1361078a45, src_ea5608d273, src_718a60ff2d",
+      "source_ids": [
+        "src_aaf6c27eff",
+        "src_56d71a86b4",
+        "src_2752a6f551",
+        "src_1361078a45",
+        "src_ea5608d273",
+        "src_718a60ff2d"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-03T20:01:04+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
+    "fx_reliable": false,
+    "spot_usdidr_change_pct": 0.082,
+    "stored_usdidr_change_pct": 0.882,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": 0.882,
+  "rupiah_signal": "Weakened"
+}
