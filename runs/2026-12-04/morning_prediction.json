@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 61,
+  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_net": "Net Sell Rp525,23 Miliar di seluruh pasar (Net Sell Rp643,76 Miliar di pasar reguler; Net Buy Rp118,52 Miliar di pasar negosiasi dan tunai) [src_043a256d64].",
+  "sector_bullish": [
+    "Transportasi"
+  ],
+  "sector_bearish": [
+    "Barang Baku & Konsumen Non-Primer"
+  ],
+  "sector_neutral": [
+    "Keuangan"
+  ],
+  "recommended_tickers": [
+    "ASII",
+    "BBCA",
+    "BNLI",
+    "CPIN",
+    "GOTO",
+    "AMMN"
+  ],
+  "key_risk": "Risiko utama yang wajib diwaspadai hari ini adalah potensi eskalasi tekanan jual asing di pasar reguler serta fluktuasi nilai tukar Rupiah yang dapat memicu aksi *wait and see* lanjutan menjelang rilis data makro global pekan depan.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_043a256d64",
+    "src_1cbb3d59f0",
+    "src_27aab8d7ef",
+    "src_4bcfff2244",
+    "src_6320f284bf",
+    "src_76a8358774",
+    "src_85e8205c7b",
+    "src_9808137469",
+    "src_b9833e8a04",
+    "src_c054e0c49c",
+    "src_d98d428f3b",
+    "src_e47af83aea"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 37.7,
+  "lock_hash": "1c7523242c52cf46",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-04",
+  "created_at": "2026-12-04T05:22:08+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-04T05:22:08+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
