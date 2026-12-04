@@ -1,5 +1,5 @@
 {
-  "total_sessions": 53,
+  "total_sessions": 54,
   "processed_dates": [
     "2026-09-22",
     "2026-09-23",
@@ -53,50 +53,52 @@
     "2026-11-30",
     "2026-12-01",
     "2026-12-02",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-04"
   ],
+  "rejected_mock_dates": [],
   "is_sample_sufficient": true,
-  "sample_size_n": 53,
+  "sample_size_n": 54,
   "sample_warning": null,
-  "direction_accuracy_pct": 37.7,
+  "direction_accuracy_pct": 37.0,
   "direction_correct_count": 20,
-  "direction_scorable_sessions": 53,
+  "direction_scorable_sessions": 54,
   "direction_info": {
-    "pct": 37.7,
-    "n": 53,
+    "pct": 37.0,
+    "n": 54,
     "correct": 20,
-    "label": "n = 53",
+    "label": "n = 54",
     "is_sufficient": true
   },
   "direction_ci_95": {
-    "lower_pct": 25.9,
-    "upper_pct": 51.2,
+    "lower_pct": 25.4,
+    "upper_pct": 50.4,
     "confidence_level": 0.95
   },
   "baselines": {
-    "always_bearish_pct": 50.9,
+    "always_bearish_pct": 50.0,
     "always_bearish_count": 27,
-    "always_bearish_total": 53,
-    "always_bullish_pct": 47.2,
+    "always_bearish_total": 54,
+    "always_bullish_pct": 46.3,
     "always_bullish_count": 25,
-    "always_bullish_total": 53,
-    "majority_class_pct": 50.9,
-    "persistence_pct": 55.8,
+    "always_bullish_total": 54,
+    "majority_class_pct": 50.0,
+    "persistence_pct": 54.7,
     "persistence_correct_count": 29,
-    "persistence_scorable_sessions": 52
+    "persistence_scorable_sessions": 53
   },
   "calibration": {
-    "average_stated_confidence_pct": 70.0,
-    "calibrated_confidence_pct": 37.7,
-    "sample_size_n": 53,
+    "average_stated_confidence_pct": 69.8,
+    "calibrated_confidence_pct": 37.0,
+    "sample_size_n": 54,
     "prior_pct": 55.0,
     "prior_strength_n0": 30,
     "empirical_weight": 1.0,
-    "realized_hit_rate_pct": 37.7,
+    "realized_hit_rate_pct": 37.0,
     "status_label": "calibrated",
-    "brier_score": 0.3473,
+    "brier_score": 0.3478,
     "brier_interpretation": "Brier score measures probabilistic error (0.0 is perfect, 0.25 is random coin flip).",
-    "confidence_label": "Calibrated confidence (37.7%, n = 53)",
+    "confidence_label": "Calibrated confidence (37.0%, n = 54)",
     "formula": "w * (k / n * 100) + (1 - w) * min(stated_conf, 55.0), where w = min(n / 30, 1.0)"
   },
   "payoff": {
@@ -104,21 +106,21 @@
     "long_only_total_bps": -469.0,
     "long_only_avg_bps": -67.0,
     "long_only_trades": 7,
-    "short_only_total_bps": 1186.0,
-    "short_only_avg_bps": 28.9,
-    "short_only_trades": 41,
+    "short_only_total_bps": 1191.0,
+    "short_only_avg_bps": 28.4,
+    "short_only_trades": 42,
     "short_side_note": "theoretical, not retail-tradable",
-    "long_short_total_bps": 717.0,
+    "long_short_total_bps": 722.0,
     "note": "Theoretical index performance before commissions, financing, borrow fees, and execution slippage. Not retail trading returns."
   },
-  "flow_accuracy_pct": 66.7,
-  "flow_correct_count": 10,
-  "flow_scorable_sessions": 15,
+  "flow_accuracy_pct": 68.8,
+  "flow_correct_count": 11,
+  "flow_scorable_sessions": 16,
   "flow_info": {
-    "pct": 66.7,
-    "n": 15,
-    "correct": 10,
-    "label": "n = 15, sample too small",
+    "pct": 68.8,
+    "n": 16,
+    "correct": 11,
+    "label": "n = 16, sample too small",
     "is_sufficient": false
   },
   "sector_accuracy_pct": 43.8,
@@ -131,8 +133,8 @@
     "label": "n = 160",
     "is_sufficient": true
   },
-  "rolling_avg_accuracy": 38.2,
-  "rolling_20_accuracy": 40.1,
+  "rolling_avg_accuracy": 38.1,
+  "rolling_20_accuracy": 41.5,
   "all_lessons": [
     "Ketika IHSG diproyeksikan bearish dengan sentimen outflow, tetapi probabilitas kenaikan suku bunga The Fed melonjak ke 71%-72%, maka IHSG tertekan turun -1.69% ke level 6277.04.",
     "Ketika rupiah melemah menembus level kritis dengan USD/IDR di 17878.0 (+0.393%), maka sebanyak 533 saham ditutup melemah di tengah aksi jual institusional domestik.",
@@ -218,7 +220,8 @@
     "Ketika prediksi foreign flow adalah akumulasi, tetapi terjadi net sell jumbo sebesar Rp 823.90 miliar, maka prediksi foreign flow dapat meleset dan IHSG tetap dapat menguat sebesar +1.52% didorong faktor lain.",
     "Ketika sektor Basic Materials diprediksi bullish, tetapi aksi jual domestik dan asing mendominasi pasar, maka sektor Barang Baku justru jatuh ke posisi paling bawah.",
     "Ketika IHSG diproyeksikan netral dengan ekspektasi akumulasi asing, tetapi terjadi aksi jual asing (net sell) sebesar Rp 734 miliar dan pelemahan Rupiah ke 18.410/USD, maka IHSG terdorong melemah 0,39% ke level 5.413,14.",
-    "Ketika sektor perbankan diprediksi netral, tetapi terjadi gangguan sistem m-banking pada bank besar, maka sektor financials justru mencatatkan pelemahan terdalam sebesar 2,01%."
+    "Ketika sektor perbankan diprediksi netral, tetapi terjadi gangguan sistem m-banking pada bank besar, maka sektor financials justru mencatatkan pelemahan terdalam sebesar 2,01%.",
+    "Ketika Rupiah tertekan ke level 18.400, tetapi bursa regional Asia melemah (Nikkei turun 2,6%), maka IHSG mencatatkan pergerakan netral dengan penurunan terbatas sebesar 2,5 poin."
   ],
   "missed_factor_counts": {
     "The Fed rate hike probability surge to 71%-72% driven by producer inflation and Brent crude spikes": 1,
@@ -471,12 +474,12 @@
     "Continued foreign capital outflow pressures and persistent currency depreciation": 1,
     "Keputusan ekstrem pemutusan akses m-banking dan online banking akibat gangguan keamanan sistem bank besar": 1,
     "Net sell asing yang mencapai Rp 734 miliar di tengah tekanan pelemahan nilai tukar Rupiah ke level 18.410 per USD": 1,
-    "Dampak volatilitas nilai tukar Rupiah dan sentimen eksternal terkait ekspektasi kenaikan suku bunga The Fed": 1
+    "Dampak volatilitas nilai tukar Rupiah dan sentimen eksternal terkait ekspektasi kenaikan suku bunga The Fed": 1,
+    "Pelemahan bursa saham regional Asia seperti Nikkei yang turun 2,6% dan Hang Seng yang turun 1,17%": 1,
+    "Aksi jual bersih asing yang mencapai Rp734 miliar di pasar reguler": 1,
+    "Ketahanan pasar domestik terhadap tekanan eksternal dan pelemahan nilai tukar Rupiah ke level 18.400": 1
   },
-  "last_updated": "2026-12-03",
-  "scoring_version": "2.2.0",
-  "history_rescored_at": "2026-12-03",
-  "history_rescore_note": "Rescored across 53 genuine sessions (2026-09-22 to 2026-12-03) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
+  "last_updated": "2026-12-04",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1774,14 +1777,28 @@
         "BEARISH_TREND"
       ],
       "last_observed": "2026-12-03"
+    },
+    {
+      "id": "rule-86",
+      "rule": "Ketika Rupiah tertekan ke level 18.400, tetapi bursa regional Asia melemah (Nikkei turun 2,6%), maka IHSG mencatatkan pergerakan netral dengan penurunan terbatas sebesar 2,5 poin.",
+      "status": "HYPOTHESIS",
+      "observed": 1,
+      "validated": 0,
+      "contradicted": 1,
+      "validation_rate": 0.0,
+      "regimes": [
+        "SIDEWAYS_VOLATILE"
+      ],
+      "last_observed": "2026-12-04"
     }
   ],
   "active_heuristics_count": 30,
   "superseded_heuristics_count": 0,
-  "hypothesis_heuristics_count": 55,
-  "ihsg_accuracy_pct": 37.7,
+  "hypothesis_heuristics_count": 56,
+  "ihsg_accuracy_pct": 37.0,
   "ihsg_correct_count": 20,
-  "ff_accuracy_pct": 66.7,
-  "ff_correct_count": 10,
-  "total_accuracy_sum": 2026.0
+  "ff_accuracy_pct": 68.8,
+  "ff_correct_count": 11,
+  "total_accuracy_sum": 2055.0,
+  "schema_version": 1
 }

@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-04",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 61,
+  "ihsg_actual": "Neutral",
+  "ihsg_actual_pct": -0.05,
+  "ihsg_correct": false,
+  "foreign_flow_predicted": "Stagnant",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": true,
+  "sector_accuracy": {
+    "Transportasi": null,
+    "Barang Baku": null,
+    "Konsumen Non-Primer": null,
+    "Keuangan": null
+  },
+  "error_rate_pct": 71,
+  "accuracy_score": 29,
+  "rca_unanticipated": [
+    "Pelemahan bursa saham regional Asia seperti Nikkei yang turun 2,6% dan Hang Seng yang turun 1,17%",
+    "Aksi jual bersih asing yang mencapai Rp734 miliar di pasar reguler"
+  ],
+  "rca_overestimated": [
+    "Potensi eskalasi tekanan jual yang dikhawatirkan memicu kejatuhan tajam IHSG, padahal indeks hanya terkoreksi tipis 0,05%"
+  ],
+  "rca_underestimated": [
+    "Ketahanan pasar domestik terhadap tekanan eksternal dan pelemahan nilai tukar Rupiah ke level 18.400"
+  ],
+  "rca_info_delay": [
+    "Laporan data tenaga kerja AS dan sentimen global sektor teknologi dari OpenAI yang dirilis setelah sesi pagi"
+  ],
+  "rca_inverse_correlation": [
+    "Brief memperkirakan sentimen bearish mendalam akibat tekanan asing, namun IHSG justru bergerak sideways/neutral dengan koreksi sangat tipis -0,05% ke level 5.410,69."
+  ],
+  "lessons": [
+    "Ketika Rupiah tertekan ke level 18.400, tetapi bursa regional Asia melemah (Nikkei turun 2,6%), maka IHSG mencatatkan pergerakan netral dengan penurunan terbatas sebesar 2,5 poin."
+  ],
+  "summary": "Morning brief memprediksi IHSG bergerak Bearish, namun pada praktiknya pasar ditutup Neutral dengan koreksi tipis 0,05% ke level 5.410,69 di tengah aksi jual bersih asing sebesar Rp734 miliar dan pelemahan Rupiah ke 18.400.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18400.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 82.56,
+      "previous_close": 84.36,
+      "change_pct": -2.13,
+      "signal": "Down",
+      "retrieved_at": "2026-12-04T18:41:54+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-04"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 90.83,
+      "previous_close": 92.94,
+      "change_pct": -2.27,
+      "signal": "Down",
+      "retrieved_at": "2026-12-04T18:41:54+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-04"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.67,
+      "previous_close": 3.66,
+      "change_pct": 0.22,
+      "signal": "Up",
+      "retrieved_at": "2026-12-04T18:41:54+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-04"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-03 | 1d ago | TRUSTED] Director Retirement – Company Announcement - Financial Times\nPERTH, Australia , Dec. 4, 2026 /CNW/ -- Westgold Resources Limited (ASX | TSX: WGX – Westgold or the Company) advises that Non-Executive Director Shirley In't Veld has retired from Westgold's Board, effective 3 December 2026. Westgold Chair Hon. Cheryl Edwardes AO said:. \"Shirley joined Westgold's Board following our merger with Karora Resources in August 2024. She has brought considerable experience and insight during this pivotal period when we transitioned from a junior miner to an ASX100 company a\nSource IDs: src_8c92a30b0e, src_1cff7140df, src_7efbe437bf, src_cd5d596406, src_2ea9840395, src_ba598f49d8, src_14819e725e",
+      "source_ids": [
+        "src_8c92a30b0e",
+        "src_1cff7140df",
+        "src_7efbe437bf",
+        "src_cd5d596406",
+        "src_2ea9840395",
+        "src_ba598f49d8",
+        "src_14819e725e"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-04T18:41:58+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": 6.4,
+      "signal": "Up",
+      "source": "tavily_web",
+      "raw": "[Fri, 04 Dec 2026 01:40:30 GMT | freshness: unknown | TRUSTED] Jelang Akhir Pekan, Simak 5 Rekomendasi Saham hari Ini\nPertumbuhan tersebut ditopang oleh kenaikan harga jual rata-rata minyak kelapa sawit mentah atau crude palm oil (CPO) sebesar 6,40% menjadi Rp15.382 per kg. Kinerja keuangan juga didukung oleh efisiensi beban keuangan seiring penurunan tingkat utang (deleveraging). Langkah tersebut menekan total liabilitas menjadi Rp3,43 triliun dan rasio utang terhadap ekuitas atau debt-to-equity ratio (DER) menjadi 0,18 kali. [...] Dari sisi operasional, produksi CPO meningkat 1,21% menjadi 2\nSource IDs: src_ae3383f2b8, src_3abc2ad89c, src_4c26ec57c0, src_bc869f1936",
+      "source_ids": [
+        "src_ae3383f2b8",
+        "src_3abc2ad89c",
+        "src_4c26ec57c0",
+        "src_bc869f1936"
+      ],
+      "parse_confidence": "high",
+      "retrieved_at": "2026-12-04T18:42:00+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Thu, 03 Dec 2026 19:00:00 GMT | freshness: unknown | STANDARD] Nickel Prices Chart, Price of Nickel Per Pound Today, LME Nickel Price - Shanghai Metals Market (SMM)\nPrecious Metal Compounds Precious Metal Alloys SMM Index SHFE LME GFEX DCE CZCE Industry Automotive Precious Metals AI Infrastructure Data Center Price Center Database pro Price Widget Tools Web Excel Add-in API MCP News and Reports News Reports Daily Price Reports Events Events & Field Trip Webinars SMM Tier 1 Methodology Methodology Holiday Pricing Calendar Compliance Center Subscribe Nickel Nickel Cathode / SMM Shanghai 1# Nick\nSource IDs: src_c8f09a3ad3, src_1302b39b16",
+      "source_ids": [
+        "src_c8f09a3ad3",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-04T18:42:03+07:00"
+    }
+  },
+  "market_regime": "SIDEWAYS_VOLATILE",
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-04, target=2026-12-04",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-04, target=2026-12-04",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-04",
+        "retrieved_at": "2026-12-04T18:41:54+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-04",
+        "retrieved_at": "2026-12-04T18:41:54+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-04",
+        "retrieved_at": "2026-12-04T18:42:12+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-04",
+        "retrieved_at": "2026-12-04T18:42:12+07:00",
+        "valid": true
+      }
+    }
+  },
+  "divergence_alert": null,
+  "schema_version": 1
+}

@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-04",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_8c92a30b0e",
+    "src_1cff7140df",
+    "src_7efbe437bf",
+    "src_cd5d596406",
+    "src_2ea9840395",
+    "src_ba598f49d8",
+    "src_14819e725e",
+    "src_ae3383f2b8",
+    "src_3abc2ad89c",
+    "src_4c26ec57c0",
+    "src_bc869f1936",
+    "src_c8f09a3ad3",
+    "src_1302b39b16",
+    "src_03b6242da2",
+    "src_7746c06fc6",
+    "src_07b2b717ad",
+    "src_331c1b2f68",
+    "src_bf7b9a6dc3",
+    "src_44b45e2af7",
+    "src_653b6aabe6",
+    "src_18972523e2",
+    "src_7b7a47c0d2",
+    "src_7560fb4efb",
+    "src_c0207bf38a",
+    "src_ddc35b30e0",
+    "src_70ea9b4105",
+    "src_78b552a4ba",
+    "src_4af1f258cd"
+  ],
+  "target_date": "2026-12-04",
+  "ihsg": {
+    "status": "ok",
+    "close": 5410.69,
+    "prev": 5413.14,
+    "change_pct": -0.05,
+    "change_pts": -2.45,
+    "signal": "Neutral",
+    "open": 5424.74,
+    "high": 5440.78,
+    "low": 5382.12,
+    "volume": 0,
+    "candle_date": "2026-12-04",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-04T18:41:54+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18400.0,
+    "prev": 18396.0,
+    "change_pct": 0.022,
+    "signal": "Weakened",
+    "candle_date": "2026-12-04",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-04T18:41:54+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5410.69,
+  "ihsg_prev": 5413.14,
+  "ihsg_change_pct": -0.05,
+  "ihsg_change_pts": -2.45,
+  "ihsg_signal": "Neutral",
+  "ihsg_open": 5424.74,
+  "ihsg_high": 5440.78,
+  "ihsg_low": 5382.12,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 101.32,
+  "dynamic_s1": 5309.37,
+  "dynamic_r1": 5512.01,
+  "dynamic_s2": 5208.05,
+  "dynamic_r2": 5613.33,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-04T18:41:54+07:00",
+  "usdidr_rate": 18400.0,
+  "usdidr_prev": 18396.0,
+  "usdidr_change_pct": 0.022,
+  "rupiah_signal": "Weakened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-04T18:41:54+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 82.56,
+      "previous_close": 84.36,
+      "change_pct": -2.13,
+      "signal": "Down",
+      "retrieved_at": "2026-12-04T18:41:54+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-04"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 90.83,
+      "previous_close": 92.94,
+      "change_pct": -2.27,
+      "signal": "Down",
+      "retrieved_at": "2026-12-04T18:41:54+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-04"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.67,
+      "previous_close": 3.66,
+      "change_pct": 0.22,
+      "signal": "Up",
+      "retrieved_at": "2026-12-04T18:41:54+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-04"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-03 | 1d ago | TRUSTED] Director Retirement – Company Announcement - Financial Times\nPERTH, Australia , Dec. 4, 2026 /CNW/ -- Westgold Resources Limited (ASX | TSX: WGX – Westgold or the Company) advises that Non-Executive Director Shirley In't Veld has retired from Westgold's Board, effective 3 December 2026. Westgold Chair Hon. Cheryl Edwardes AO said:. \"Shirley joined Westgold's Board following our merger with Karora Resources in August 2024. She has brought considerable experience and insight during this pivotal period when we transitioned from a junior miner to an ASX100 company a\nSource IDs: src_8c92a30b0e, src_1cff7140df, src_7efbe437bf, src_cd5d596406, src_2ea9840395, src_ba598f49d8, src_14819e725e",
+      "source_ids": [
+        "src_8c92a30b0e",
+        "src_1cff7140df",
+        "src_7efbe437bf",
+        "src_cd5d596406",
+        "src_2ea9840395",
+        "src_ba598f49d8",
+        "src_14819e725e"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-04T18:41:58+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": 6.4,
+      "signal": "Up",
+      "source": "tavily_web",
+      "raw": "[Fri, 04 Dec 2026 01:40:30 GMT | freshness: unknown | TRUSTED] Jelang Akhir Pekan, Simak 5 Rekomendasi Saham hari Ini\nPertumbuhan tersebut ditopang oleh kenaikan harga jual rata-rata minyak kelapa sawit mentah atau crude palm oil (CPO) sebesar 6,40% menjadi Rp15.382 per kg. Kinerja keuangan juga didukung oleh efisiensi beban keuangan seiring penurunan tingkat utang (deleveraging). Langkah tersebut menekan total liabilitas menjadi Rp3,43 triliun dan rasio utang terhadap ekuitas atau debt-to-equity ratio (DER) menjadi 0,18 kali. [...] Dari sisi operasional, produksi CPO meningkat 1,21% menjadi 2\nSource IDs: src_ae3383f2b8, src_3abc2ad89c, src_4c26ec57c0, src_bc869f1936",
+      "source_ids": [
+        "src_ae3383f2b8",
+        "src_3abc2ad89c",
+        "src_4c26ec57c0",
+        "src_bc869f1936"
+      ],
+      "parse_confidence": "high",
+      "retrieved_at": "2026-12-04T18:42:00+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Thu, 03 Dec 2026 19:00:00 GMT | freshness: unknown | STANDARD] Nickel Prices Chart, Price of Nickel Per Pound Today, LME Nickel Price - Shanghai Metals Market (SMM)\nPrecious Metal Compounds Precious Metal Alloys SMM Index SHFE LME GFEX DCE CZCE Industry Automotive Precious Metals AI Infrastructure Data Center Price Center Database pro Price Widget Tools Web Excel Add-in API MCP News and Reports News Reports Daily Price Reports Events Events & Field Trip Webinars SMM Tier 1 Methodology Methodology Holiday Pricing Calendar Compliance Center Subscribe Nickel Nickel Cathode / SMM Shanghai 1# Nick\nSource IDs: src_c8f09a3ad3, src_1302b39b16",
+      "source_ids": [
+        "src_c8f09a3ad3",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-04T18:42:03+07:00"
+    }
+  },
+  "top_movers": "[2026-12-04 | 0d ago | TRUSTED] IHSG Turun 0,05% ke Level 5.410 (Jumat, 4 Desember 2026)\nEmiten top loser hari ini adalah AEGS yang jatuh 8,89%, lalu diikuti EURO yang terkoreksi 8,64% dan PPGL turun 8,06%.\n\nSementara itu, emiten top gainer diisi oleh POLA yang terbang 31,58%, diikuti CSMI dan SMIL yang masing-masing menguat 17,05% dan 15,03%.\n\n(Baca: 8 Sektor Saham Turun, Industri Jatuh Paling Dalam (Kamis, 3 Desember 2026))\n\nAdi Ahdiat\n\n## Data Terkait\n\n## BUMI, Saham dengan Frekuensi Perdagangan Tertinggi pada November 2026 [...] Sore ini indeks Nikkei turun 2,70% ke 59.944,73, indeks Hang Seng turun 1,17% ke 22.272,52, indeks Shanghai turun 1,24% ke 3.618,69, dan indeks Strait Times turun 0,13% ke 5.008,41.\n\nMenurut data RTI Business, frekuensi perdagangan saham dalam negeri hari ini mencapai 1,06 juta kali transaksi, total saham berpindah tangan 17,82 miliar lembar dengan nilai total transaksi Rp6,69 triliun.\n\nSebanyak 429 saham ditutup melemah hari ini, 199 saham menguat, dan 198 saham stagnan. [...] # IHSG Turun 0,05% ke Level 5.410 (Jumat, 4 Desember 2026)\n\n1\n\nNabilah Muhamad04/12/2026 17:23 WIB\n\ndataboks logo\n\n- A Kecil\n- A Sedang\n- A Besar\n\nIndeks Harga Saham Gabungan (IHSG) turun tipis 0,05% ke level 5.410,69 pada penutupan perdagangan Jumat (4/12/2026).\n\nPenurunan indeks terjadi seiring pergerakan bursa kawasan Asia yang cenderung melemah.\nSource: https://databoks.katadata.co.id/pasar/statistik/6b129205cc9f9/ihsg-turun-005-ke-level-5410-jumat-4-desember-2026\nSource ID: src_03b6242da2\n\n[2026-12-04 | 0d ago | TRUSTED] 9 Sektor Saham Melemah, Teknologi Paling Bawah (Jumat, 4 Desember 2026)\nFrekuensi perdagangan saham dalam negeri hari ini 1,06 juta kali transaksi, total saham berpindah tangan 17,82 miliar lembar, dan nilai transaksi mencapai Rp6,69 triliun.\n\nPOLA menjadi emiten top gainer hari ini usai melesat 31,58%, diikuti CSMI yang melonjak 17,05% dan SMIL yang terbang 15,03%.\n\nAEGS menjadi emiten top loser setelah turun 8,89%, diikuti EURO yang melemah\nSource IDs: src_03b6242da2, src_7746c06fc6, src_07b2b717ad, src_331c1b2f68",
+  "sector_performance": "[Fri, 04 Dec 2026 09:04:32 GMT | freshness: unknown | TRUSTED] Stock market today: Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck - Yahoo Finance\n# Stock market today: Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck. Futures on the Dow Jones Industrial Average (YM=F) slid 0.3%, while those on the S&P 500 (ES=F) sank 1%. AI-related stocks came under pressure during the overnight session after the Wall Street Journal reported that OpenAI ended November with an annualized revenue run rate of $50 billion, which was roughly flat compared to two months ago and 20% lower than the company's internal guidance. Adding to the strain on tech stocks, Microsoft (MSFT) co-founder Bill Gates sent a letter to Congress stating that AI will soon become better than people at most tasks and urging lawmakers to prepare for significant changes. \"Soon AI will be substantially better than people at most tasks, and there is no limit to how much better it can become,\" Gates said in a new letter Friday to members and incoming members of Congress.\nSource: https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html\nSource ID: src_bf7b9a6dc3\n\n[Thu, 03 Dec 2026 23:02:33 GMT | freshness: unknown | TRUSTED] S&P 500 futures are flat as traders await big November jobs report: Live updates - CNBC\nU.S. stock futures fell early Friday as traders looked forward to the release of November's payrolls report. Nasdaq-100 futures dropped 2.5% as The Wall Street Journal reported that OpenAI was struggling to meet its internal revenue targets for the fourth quarter, citing people familiar with the matter. S&P 500 futures were down 1.16%. Futures tied to the Dow Jones Industrial Average lost 260 points, or 0.51%. In Asia, South Korea's Kospi reversed course to drop 4.6%, while Japan's Nikkei 225 fell 2.6%. In regular U.S. trading, the S&P 500 eked out a narrow gain of 0.06%. The Dow was the underperformer of the major averages, losing about 100 points, or 0.2%. Through Thursday's close, the S&P 500 is up 1.5%, while the Dow is heading for a 0.8% advance. The unemployment rate is expected to hold at 4.1%, with average hourly earnings estimated to rise 0.3% from October. The report comes at a pivotal time for the market, as the Federal Reserve will make its interest rate decision on Dec. 9.\nSource: https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html\nSou\nSource IDs: src_bf7b9a6dc3, src_44b45e2af7, src_653b6aabe6, src_18972523e2, src_7b7a47c0d2, src_7560fb4efb, src_c0207bf38a",
+  "foreign_flow_raw": "[2026-12-04 | 0d ago | TRUSTED] Asing Jual Bersih Rp734 M, 10 Saham Ini Paling Banyak Dilepas\n# Asing Jual Bersih Rp734 M, 10 Saham Ini Paling Banyak Dilepas\n\nZefanya Aprilia, CNBC Indonesia\n\n04 December 2026 07:20\n\nLayar menampilkan pergerakan Indeks Harga Saham Gabungan (IHSG) di gedung Bursa Efek Indonesia (BEI), Jakarta, Senin (19/10/2026).(CNBC Indonesia/Faisal Rahman)\n\nJakarta, CNBC Indonesia - Indeks Harga Saham Gabungan (IHSG) ditutup di zona merah dua hari beruntun. Pada perdagangan Kamis (3/12/2026), indeks ditutup melemah 0,39% ke level 5.413,14. [...] Oleh sebab itu, apa saja saham yang kompak masuk antrean jual asing yang menekan pergerakan IHSG? Mengutip Stockbit, berikut 10 saham net foreign sell Kamis (3/12/2026): [...] Volume transaksi tercatat 250,30 juta lot yang ditransaksikan 1,35 juta kali, dengan nilai transaksi mencapai Rp9,94 triliun. Sebanyak 197 saham turun dan 180 saham naik.\n\nSeiring dengan itu, investor asing mencatat aksi penjualan bersih sebesar Rp734,38 miliar di seluruh pasar. Perinciannya, sebesar Rp691,87 miliar di pasar reguler dan sebesar Rp42,51 miliar di pasar negosiasi dan tunai.\nSource: https://www.cnbcindonesia.com/market/20261204064121-17-791017/asing-jual-bersih-rp734-m-10-saham-ini-paling-banyak-dilepas\nSource ID: src_ddc35b30e0\n\n[Fri, 04 Dec 2026 06:13:10 GMT | freshness: unknown | TRUSTED] IHSG Merah di Sesi I, Tapi Asing Malah Borong 10 Saham Ini\nJakarta, CNBC Indonesia - Indeks Harga Saham Gabungan (IHSG) mengakhiri perdaganga",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": -0.734,
+    "raw_figure": "734 m",
+    "direction": "Sell",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": -0.734,
+    "all_market_net_trillion": -0.7344,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-04",
+    "target_date": "2026-12-04",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-04, target=2026-12-04",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-04, target=2026-12-04",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-04",
+        "retrieved_at": "2026-12-04T18:41:54+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-04",
+        "retrieved_at": "2026-12-04T18:41:54+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-04",
+        "retrieved_at": "2026-12-04T18:42:12+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-04",
+        "retrieved_at": "2026-12-04T18:42:12+07:00",
+        "valid": true
+      }
+    }
+  }
+}
