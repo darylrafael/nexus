@@ -56,7 +56,6 @@
     "2026-12-03",
     "2026-12-04"
   ],
-  "rejected_mock_dates": [],
   "is_sample_sufficient": true,
   "sample_size_n": 54,
   "sample_warning": null,
@@ -480,6 +479,9 @@
     "Ketahanan pasar domestik terhadap tekanan eksternal dan pelemahan nilai tukar Rupiah ke level 18.400": 1
   },
   "last_updated": "2026-12-04",
+  "scoring_version": "2.2.0",
+  "history_rescored_at": "2026-12-04",
+  "history_rescore_note": "Rescored across 54 genuine sessions (2026-09-22 to 2026-12-04) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1799,6 +1801,5 @@
   "ihsg_correct_count": 20,
   "ff_accuracy_pct": 68.8,
   "ff_correct_count": 11,
-  "total_accuracy_sum": 2055.0,
-  "schema_version": 1
+  "total_accuracy_sum": 2055.0
 }
