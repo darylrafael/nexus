@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-07",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_5576d27fe1",
+    "src_3cca25a20e",
+    "src_0bfa95c3a3",
+    "src_e71d440371",
+    "src_cc3ffaaef3",
+    "src_1d56195edc",
+    "src_1ba90bbcf1",
+    "src_2f3c1608ee",
+    "src_1302b39b16",
+    "src_e30389b9e0",
+    "src_ebef122124",
+    "src_a76c324563",
+    "src_309414953a",
+    "src_14b61c5b87",
+    "src_03cc340631",
+    "src_2102aadc39",
+    "src_03a939f6df"
+  ],
+  "target_date": "2026-12-07",
+  "ihsg": {
+    "status": "ok",
+    "close": 5358.0,
+    "prev": 5410.69,
+    "change_pct": -0.97,
+    "change_pts": -52.69,
+    "signal": "Bearish",
+    "open": 5412.33,
+    "high": 5420.57,
+    "low": 5337.27,
+    "volume": 0,
+    "candle_date": "2026-12-07",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-07T20:01:04+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18385.0,
+    "prev": 18020.0,
+    "change_pct": 2.026,
+    "signal": "Weakened",
+    "candle_date": "2026-12-07",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-07T20:01:04+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5358.0,
+  "ihsg_prev": 5410.69,
+  "ihsg_change_pct": -0.97,
+  "ihsg_change_pts": -52.69,
+  "ihsg_signal": "Bearish",
+  "ihsg_open": 5412.33,
+  "ihsg_high": 5420.57,
+  "ihsg_low": 5337.27,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 100.68,
+  "dynamic_s1": 5257.32,
+  "dynamic_r1": 5458.68,
+  "dynamic_s2": 5156.64,
+  "dynamic_r2": 5559.36,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-07T20:01:04+07:00",
+  "usdidr_rate": 18385.0,
+  "usdidr_prev": 18020.0,
+  "usdidr_change_pct": 2.026,
+  "rupiah_signal": "Weakened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-07T20:01:04+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 83.08,
+      "previous_close": 83.15,
+      "change_pct": -0.08,
+      "signal": "Down",
+      "retrieved_at": "2026-12-07T20:01:04+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-07"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 91.91,
+      "previous_close": 91.63,
+      "change_pct": 0.31,
+      "signal": "Up",
+      "retrieved_at": "2026-12-07T20:01:04+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-07"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.48,
+      "previous_close": 3.58,
+      "change_pct": -2.82,
+      "signal": "Down",
+      "retrieved_at": "2026-12-07T20:01:04+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-07"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Sun, 06 Dec 2026 22:00:00 GMT | freshness: unknown | STANDARD] Prospek Saham Batubara 2027: AADI, ITMG, PTBA hingga ADMR Jadi Pilihan Analis\nKementerian Energi dan Sumber Daya Mineral (ESDM) memproyeksikan kuota produksi batubara nasional pada 2027 sebesar 650 juta ton–700 juta ton. Angka ini lebih\nSource: https://apbi-icma.org/media-article/prospek-saham-batubara-2027-aadi-itmg-ptba-hingga-admr-jadi-pilihan-analis\nSource ID: src_5576d27fe1\n\nSource IDs: src_5576d27fe1",
+      "source_ids": [
+        "src_5576d27fe1"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-07T20:01:07+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Mon, 07 Dec 2026 06:51:00 GMT | freshness: unknown | TRUSTED] Oil Prices Rebound as Fresh Attacks Renew Middle East Supply Concerns - WSJ\nDOHA, Qatar—Oil prices rose Monday after two consecutive sessions of losses, amid renewed concerns over the security of Middle Eastern oil shipments following a series of tanker attacks and continued military hostilities in the region. Brent crude futures rose 1.5% to $93.02 a barrel, while U.S. West Texas Intermediate was up 1.5% at $84.37 a barrel. Both benchmarks settled 1.4% lower Friday. Copyright ©2026 Dow Jones & Company, Inc. All Rights Reserved. Co\nSource IDs: src_3cca25a20e, src_0bfa95c3a3, src_e71d440371, src_cc3ffaaef3, src_1d56195edc, src_1ba90bbcf1, src_2f3c1608ee",
+      "source_ids": [
+        "src_3cca25a20e",
+        "src_0bfa95c3a3",
+        "src_e71d440371",
+        "src_cc3ffaaef3",
+        "src_1d56195edc",
+        "src_1ba90bbcf1",
+        "src_2f3c1608ee"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-07T20:01:10+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[date unknown | freshness: unknown | STANDARD] LifeMed Group\n# LifeMed Group\nID: 0PCymdf0Zuve\nWebsite: www.lifemed-group.com\nLegal name: Life Medical Equipment\nHeadquarters: Al Hosn, Abu Dhabi, United Arab Emirates\nLinkedIn: www.linkedin.com/company/life-medical-equipment · 11,048 followers\nIndustry: Medical Equipment Manufacturing\nIndustry codes: SIC 50, 504, NAICS 42, 423\nCompany type: Self-Owned\nFounded: 2005\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.crunchbase.com/organization/life-medical-equipment [...] Products: Cardiac Rhythm Management Devices, Heart Failure Treatment Devices,\nSource IDs: src_1302b39b16",
+      "source_ids": [
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-07T20:01:13+07:00"
+    }
+  },
+  "top_movers": "[2026-12-07 | 0d ago | TRUSTED] IHSG Ditutup Melemah 4 Hari Beruntun (Senin, 7 Desember 2026)\nEmiten top loser hari ini adalah MANG yang jatuh 9,57%, lalu diikuti EURO yang terkoreksi 9,46% dan MGLV turun 8,51%.\n\nSementara itu, emiten top gainer diisi oleh RMKO yang terbang 20,47%, diikuti ASPI dan LABA yang masing-masing menguat 18,06% dan 13%. [...] ## 8 Sektor Saham Naik dalam Sepekan, Infrastruktur Memimpin (30 November-4 Desember 2026)\n\n## 10 Saham \"Big Caps\" Terbesar di Bursa Efek Indonesia November 2026, BBCA Memimpin\n\n## 20 Emiten \"Top Gainers\" di Bursa Efek Indonesia pada November 2026\n\n## Kinerja Bursa Indonesia Terbaik Kedua di Asia pada November 2026\n\n## 9 Sektor Saham Melemah, Teknologi Paling Bawah (Jumat, 4 Desember 2026)\n\n## Data Pasar [...] Sektor energi jatuh paling dalam 2,26%, diikuti sektor industri dan sektor properti yang masing-masing turun 1,70% dan 1,45%.\n\nMenurut data RTI Business, frekuensi perdagangan saham dalam negeri hari ini mencapai 1,10 juta kali transaksi, total saham berpindah tangan 32,17 miliar lembar dengan nilai total transaksi Rp6,86 triliun.\n\nSebanyak 486 saham ditutup melemah hari ini, 180 saham stagnan, dan 168 saham menguat.\nSource: https://databoks.katadata.co.id/pasar/statistik/6b168286d098b/ihsg-ditutup-melemah-4-hari-beruntun-senin-7-desember-2026\nSource ID: src_e30389b9e0\n\n[2026-12-07 | 0d ago | TRUSTED] Semua Sektor Saham Merah, Energi Paling Bawah (Senin, 7 Desember 2026)\nMenurut data RTI Business, 168 saham ditutup naik hari ini, 486 saham melemah, dan 180 saham stagnan.\n\nFrekuensi perdagangan saham dalam negeri hari ini 1,10 juta kali transaksi, total saham berpindah tangan 32,17 miliar lembar, dan nilai transaksi mencapai Rp6,86 triliun.\n\nRMKO menjadi emiten top gainer hari ini usai melesat 20,47%, diikuti ASPI yang melonjak 18,06% dan LABA yang terbang 13%. [...] MANG menjadi emiten top loser setelah turun 9,57%, diikuti EURO yang melemah 9,46% dan MGLV yang turun 8,51%.\n\n(Baca: 8 Sektor Saham Naik dalam Sepek\nSource IDs: src_e30389b9e0, src_ebef122124, src_a76c324563, src_309414953a",
+  "sector_performance": "[2026-12-07 | 0d ago | TRUSTED] IHSG Ditutup Melemah 4 Hari Beruntun (Senin, 7 Desember 2026)\nSektor energi jatuh paling dalam 2,26%, diikuti sektor industri dan sektor properti yang masing-masing turun 1,70% dan 1,45%.\n\nMenurut data RTI Business, frekuensi perdagangan saham dalam negeri hari ini mencapai 1,10 juta kali transaksi, total saham berpindah tangan 32,17 miliar lembar dengan nilai total transaksi Rp6,86 triliun.\n\nSebanyak 486 saham ditutup melemah hari ini, 180 saham stagnan, dan 168 saham menguat. [...] Emiten top loser hari ini adalah MANG yang jatuh 9,57%, lalu diikuti EURO yang terkoreksi 9,46% dan MGLV turun 8,51%.\n\nSementara itu, emiten top gainer diisi oleh RMKO yang terbang 20,47%, diikuti ASPI dan LABA yang masing-masing menguat 18,06% dan 13%. [...] # IHSG Ditutup Melemah 4 Hari Beruntun (Senin, 7 Desember 2026)\n\n1\n\nNabilah Muhamad07/12/2026 17:06 WIB\n\ndataboks logo\n\n- A Kecil\n- A Sedang\n- A Besar\n\nIndeks Harga Saham Gabungan (IHSG) turun 0,97% ke level 5.358,00 pada penutupan perdagangan Senin (7/12/2026).\n\nIni merupakan penurunan indeks yang keempat kalinya secara beruntun sejak Rabu pekan lalu.\n\nBerdasarkan Indeks Sektoral IDX-IC, seluruh atau 11 sektor saham terkoreksi hari ini.\nSource: https://databoks.katadata.co.id/datapublish/2026/12/07/ihsg-ditutup-melemah-4-hari-beruntun-senin-7-desember-2026\nSource ID: src_14b61c5b87\n\n[2026-12-07 | 0d ago | TRUSTED] Semua Sektor Saham Merah, Energi Paling Bawah (Senin, 7 Desember 2026)\n# Semua Sektor Saham Merah, Energi Paling Bawah (Senin, 7 Desember 2026)\n\n1\n\nAkbar Ridwan07/12/2026 16:46 WIB\n\ndataboks logo\n\n- A Kecil\n- A Sedang\n- A Besar\n\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 0,97% ke level 5.358 pada penutupan perdagangan Senin (7/12/2026).\n\nBerdasarkan Indeks Sektoral IDX-IC, semua sektor saham ditutup melemah hari ini. Sektor energi jatuh paling dalam setelah turun 2,26%. [...] Berikut rincian persentase pergerakan harian Indeks Sektoral IDX-IC pada penutupan perdagangan Senin (7/12/2026):\n\n01. Kesehatan: -0,39%\n02. Barang baku: -0,58%\n03. Infrastruktur: -0,59%\n04. Keuangan: -0,75%\n05. Barang konsumen primer: -1,03%\n06. Barang konsumen non-primer: -1,14%\n07. Transportasi dan logistik: -1,18%\n08. Teknologi: -1,34%\n09. Properti: -1,45%\n10. Industri: -1,70%\n11. Energi: -2,26% [...] Menurut data RTI Business, 168 saham ditutup naik hari ini, 486 saham melemah, dan 180 saham stagnan.\n\nFrekuensi perdagangan saham dalam negeri hari ini 1,10 juta kali\nSource IDs: src_14b61c5b87, src_03cc340631, src_2102aadc39, src_03a939f6df",
+  "foreign_flow_raw": "No fresh results found for today.",
+  "foreign_flow": {
+    "signal": "Unknown",
+    "net_trillion": null,
+    "raw_figure": null,
+    "reason": "no_matching_date",
+    "matched_date": null,
+    "target_date": "2026-12-07",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Unknown",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=none, target=2026-12-07",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=none, target=2026-12-07",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-07",
+        "retrieved_at": "2026-12-07T20:01:04+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-07",
+        "retrieved_at": "2026-12-07T20:01:04+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-07",
+        "retrieved_at": "2026-12-07T20:01:21+07:00",
+        "valid": false,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-07",
+        "retrieved_at": "2026-12-07T20:01:21+07:00",
+        "valid": true
+      }
+    }
+  }
+}

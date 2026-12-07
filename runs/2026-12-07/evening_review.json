@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-07",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 63,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -0.97,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Accumulation",
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
+  "sector_accuracy": {
+    "Energy / Oil & Gas": false,
+    "Basic Materials & Mining": null,
+    "Consumer Goods & Retail": null
+  },
+  "error_rate_pct": 38,
+  "accuracy_score": 62,
+  "rca_unanticipated": [
+    "AI sentiment shock causing Asian market selloff (Taiwan, Korea) at 08:11 GMT",
+    "US payrolls miss surprising markets and boosting USD, reported at 11:01 GMT",
+    "Energy sector fell 2.26% despite oil price rebound, contrary to bullish sector call"
+  ],
+  "rca_overestimated": [
+    "Prediksi akumulasi aliran asing akan menahan penurunan IHSG, tetapi data asing tidak tersedia hari ini sehingga dampaknya kecil",
+    "Key risk perkiraan rupiah di atas Rp18.400/USD dianggap stabil, tetapi rupiah melemah 2,026% (menjadi 18.385) meningkatkan tekanan pasca perdagangan"
+  ],
+  "rca_underestimated": [
+    "AI sentiment shock and US payrolls miss driving Asian market selloff, not anticipated",
+    "Energi sektor turun 2,26% meski prediksi bullish, menyebabkan penurunan indeks",
+    "Kenaikan emiten top gainer RMKO 20,47% dan top loser MANG 9,57% tidak tercantum dalam brief"
+  ],
+  "rca_info_delay": [
+    "Bank Indonesia devisa policy update at 09:00 GMT",
+    "US payrolls miss news at 11:01 GMT causing dollar strength"
+  ],
+  "rca_inverse_correlation": [
+    "Brief assumed that foreign flow accumulation would cushion the IHSG decline, yet despite net buy signals the index fell 0.97% (-52.7 pts) as rupiah weakened 2.026% and AI sentiment shock impacted markets"
+  ],
+  "lessons": [
+    "Ketika IHSG signaled bearish dengan confidence 63% dan foreign flow akumulasi, tetapi sentimen AI guncang bursa Asia pada 08:11 GMT, maka IHSG turun 0,97% (52,7 poin) menjadi 5.358,00."
+  ],
+  "summary": "Meski pagi prediksi menandai tekanan bearish dan akumulasi asing, IHSG tetap turun 0,97% (52,7 poin) karena rupiah melemah 2,026% dan sentimen AI global mengganggu pasar.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18385.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 83.08,
+      "previous_close": 83.15,
+      "change_pct": -0.08,
+      "signal": "Down",
+      "retrieved_at": "2026-12-07T20:01:04+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-07"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 91.91,
+      "previous_close": 91.63,
+      "change_pct": 0.31,
+      "signal": "Up",
+      "retrieved_at": "2026-12-07T20:01:04+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-07"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.48,
+      "previous_close": 3.58,
+      "change_pct": -2.82,
+      "signal": "Down",
+      "retrieved_at": "2026-12-07T20:01:04+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-07"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Sun, 06 Dec 2026 22:00:00 GMT | freshness: unknown | STANDARD] Prospek Saham Batubara 2027: AADI, ITMG, PTBA hingga ADMR Jadi Pilihan Analis\nKementerian Energi dan Sumber Daya Mineral (ESDM) memproyeksikan kuota produksi batubara nasional pada 2027 sebesar 650 juta ton–700 juta ton. Angka ini lebih\nSource: https://apbi-icma.org/media-article/prospek-saham-batubara-2027-aadi-itmg-ptba-hingga-admr-jadi-pilihan-analis\nSource ID: src_5576d27fe1\n\nSource IDs: src_5576d27fe1",
+      "source_ids": [
+        "src_5576d27fe1"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-07T20:01:07+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Mon, 07 Dec 2026 06:51:00 GMT | freshness: unknown | TRUSTED] Oil Prices Rebound as Fresh Attacks Renew Middle East Supply Concerns - WSJ\nDOHA, Qatar—Oil prices rose Monday after two consecutive sessions of losses, amid renewed concerns over the security of Middle Eastern oil shipments following a series of tanker attacks and continued military hostilities in the region. Brent crude futures rose 1.5% to $93.02 a barrel, while U.S. West Texas Intermediate was up 1.5% at $84.37 a barrel. Both benchmarks settled 1.4% lower Friday. Copyright ©2026 Dow Jones & Company, Inc. All Rights Reserved. Co\nSource IDs: src_3cca25a20e, src_0bfa95c3a3, src_e71d440371, src_cc3ffaaef3, src_1d56195edc, src_1ba90bbcf1, src_2f3c1608ee",
+      "source_ids": [
+        "src_3cca25a20e",
+        "src_0bfa95c3a3",
+        "src_e71d440371",
+        "src_cc3ffaaef3",
+        "src_1d56195edc",
+        "src_1ba90bbcf1",
+        "src_2f3c1608ee"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-07T20:01:10+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[date unknown | freshness: unknown | STANDARD] LifeMed Group\n# LifeMed Group\nID: 0PCymdf0Zuve\nWebsite: www.lifemed-group.com\nLegal name: Life Medical Equipment\nHeadquarters: Al Hosn, Abu Dhabi, United Arab Emirates\nLinkedIn: www.linkedin.com/company/life-medical-equipment · 11,048 followers\nIndustry: Medical Equipment Manufacturing\nIndustry codes: SIC 50, 504, NAICS 42, 423\nCompany type: Self-Owned\nFounded: 2005\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.crunchbase.com/organization/life-medical-equipment [...] Products: Cardiac Rhythm Management Devices, Heart Failure Treatment Devices,\nSource IDs: src_1302b39b16",
+      "source_ids": [
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-07T20:01:13+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "no_matching_date",
+    "fx_reliable": false,
+    "spot_usdidr_change_pct": -0.082,
+    "stored_usdidr_change_pct": 2.026,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": 2.026,
+  "rupiah_signal": "Weakened"
+}
