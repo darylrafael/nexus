@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-07",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 63,
+  "foreign_flow_signal": "Accumulation",
+  "foreign_flow_net": "Net Buy Rp56,61 Miliar di seluruh pasar, namun tercatat Net Sell Rp827 miliar di pasar reguler sepanjang sepekan [src_cb668f0e2b, src_84daaa5883].",
+  "sector_bullish": [
+    "Energy / Oil & Gas"
+  ],
+  "sector_bearish": [
+    "Basic Materials & Mining"
+  ],
+  "sector_neutral": [
+    "Consumer Goods & Retail"
+  ],
+  "recommended_tickers": [
+    "BBRI",
+    "MEDC",
+    "PGAS",
+    "BBCA",
+    "BBTN",
+    "CPIN",
+    "ELSA",
+    "HRTA",
+    "INKP",
+    "JPFA"
+  ],
+  "key_risk": "Pergerakan nilai tukar rupiah yang tertahan di atas level Rp18.400/USD serta konsistensi aliran dana asing di pasar reguler menjadi variabel utama yang menentukan apakah IHSG mampu keluar dari zona konsolidasi atau kembali tertekan [src_cb668f0e2b].",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_1cbb3d59f0",
+    "src_264cdb16de",
+    "src_5931a8c960",
+    "src_620700e602",
+    "src_84daaa5883",
+    "src_99ea7d5069",
+    "src_a6656e9577",
+    "src_b63ec1df58",
+    "src_c5831ad2ef",
+    "src_cb668f0e2b",
+    "src_cfa59cc450",
+    "src_e788427549"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 37.0,
+  "lock_hash": "e8325e8666ae1edf",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-07",
+  "created_at": "2026-12-07T07:31:35+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-07T07:31:35+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
