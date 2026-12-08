@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-08",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 60,
+  "foreign_flow_signal": "Accumulation",
+  "foreign_flow_net": "Net Buy Rp 56,58 miliar di seluruh pasar (Pasar Reguler: Net Buy Rp 10,75 miliar; Pasar Tunai & Negosiasi: Net Buy Rp 45,83 miliar) [src_0dd6880c89].",
+  "sector_bullish": [
+    "Infrastructure"
+  ],
+  "sector_bearish": [
+    "Energy"
+  ],
+  "sector_neutral": [
+    "Financials"
+  ],
+  "recommended_tickers": [
+    "BBCA",
+    "BMRI",
+    "BBRI",
+    "TLKM",
+    "AMMN",
+    "ASII",
+    "SMIL"
+  ],
+  "key_risk": "Potensi tekanan lanjutan dari aksi jual asing di pasar reguler dan sentimen *risk-off* global akibat ketegangan geopolitik dapat mendorong IHSG menguji level *support* terdekatnya.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_0918acaf55",
+    "src_0dd6880c89",
+    "src_1cbb3d59f0",
+    "src_1dee99b350",
+    "src_3aa3f4229b",
+    "src_9264a5a607",
+    "src_92bce9b580",
+    "src_e5ff1feba5",
+    "src_f60b1492bf"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 38.2,
+  "lock_hash": "d52de59a8b680fa0",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-08",
+  "created_at": "2026-12-08T07:31:26+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-08T07:31:26+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
