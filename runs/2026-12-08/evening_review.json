@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-08",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 60,
+  "ihsg_actual": "Neutral",
+  "ihsg_actual_pct": -0.1,
+  "ihsg_correct": false,
+  "foreign_flow_predicted": "Accumulation",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": false,
+  "sector_accuracy": {
+    "Infrastructure": null,
+    "Energy": false,
+    "Financials": false
+  },
+  "error_rate_pct": 100,
+  "accuracy_score": 0,
+  "rca_unanticipated": [
+    "Sektor teknologi mengalami penurunan terdalam sebesar 1,70%, memimpin kelemahan pasar sementara sektor energi justru memimpin penguatan sebesar 0,79%."
+  ],
+  "rca_overestimated": [
+    "Potensi aksi beli asing (foreign accumulation) di pasar reguler yang ternyata tidak terealisasi signifikan di tengah sepinya transaksi bursa Rp6,16 triliun."
+  ],
+  "rca_underestimated": [
+    "Tekanan jual pada saham-saham perbankan besar seperti BBRI yang mencapai Rp163,4 miliar, memicu tekanan pada sektor keuangan."
+  ],
+  "rca_info_delay": [
+    "Data rilis pergerakan sektoral harian dan aksi jual asing spesifik per emiten baru terkonfirmasi penuh setelah sesi perdagangan berjalan."
+  ],
+  "rca_inverse_correlation": [
+    "Brief memprediksi sektor energi menjadi 'Bearish', namun kenyataannya sektor energi justru menjadi top gainer dengan kenaikan 0,79% didorong oleh penguatan harga komoditas minyak mentah WTI sebesar 1,01%."
+  ],
+  "lessons": [
+    "Ketika brief memprediksi sektor energi bersifat Bearish, tetapi harga minyak mentah WTI naik 1.01%, maka sektor energi justru berbalik memimpin penguatan pasar sebesar 0.79%.",
+    "Ketika brief memperkirakan foreign accumulation, tetapi investor asing melakukan aksi jual bersih yang signifikan pada saham besar seperti BBRI Rp163.4 miliar, maka IHSG tertekan dan ditutup melemah tipis 0.10% di level 5352.62."
+  ],
+  "summary": "IHSG diprediksi Bearish dengan asumsi akumulasi asing, namun kenyataannya bergerak netral/melemah tipis -0.10% ke level 5352.62 di tengah sepinya transaksi dan kejatuhan sektor teknologi sebesar 1.70%.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18375.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 82.41,
+      "previous_close": 81.59,
+      "change_pct": 1.01,
+      "signal": "Up",
+      "retrieved_at": "2026-12-08T20:01:03+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-08"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 90.73,
+      "previous_close": 89.89,
+      "change_pct": 0.93,
+      "signal": "Up",
+      "retrieved_at": "2026-12-08T20:01:03+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-08"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.56,
+      "previous_close": 3.48,
+      "change_pct": 2.42,
+      "signal": "Up",
+      "retrieved_at": "2026-12-08T20:01:03+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-08"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-08T20:01:05+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": -2.11,
+      "signal": "Down",
+      "source": "tavily_web",
+      "raw": "[2026-12-08 | 0d ago | STANDARD] Palm Oil Prices Malaysia, 8 Dec 2026: Weaker on High Stocks\n| Contract | Last close (MYR/t) | Change (MYR) | Change (%) |\n------|\n| Dec 2026 | 3,930 | -83 | -2.11% |\n| Jan 2027 | 4,051 | -26 | -0.64% |\n| Feb 2027 | 4,183 | -28 | -0.67% |\n| Mar 2027 | 4,297 | -27 | -0.63% |\n| Apr 2027 | 4,387 | -27 | -0.62% |\n\nOpen Charts → [...] Currency moves add nuance. A firmer ringgit tends to cap Malaysian CPO prices by reducing exporters’ local‑currency returns, and recent appreciation has indeed been cited as a factor behind the latest pullback. At the same time, Indones\nSource IDs: src_61124f5425, src_5676832083, src_ab85d2af66, src_8b7ef235ba, src_c1dff77d67",
+      "source_ids": [
+        "src_61124f5425",
+        "src_5676832083",
+        "src_ab85d2af66",
+        "src_8b7ef235ba",
+        "src_c1dff77d67"
+      ],
+      "parse_confidence": "high",
+      "retrieved_at": "2026-12-08T20:01:07+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Tue, 08 Dec 2026 08:00:00 GMT | freshness: unknown | STANDARD] Eramet: strong turnover momentum in Q1 2026 driven by a solid operational performance\nFor 2026, the market consensus for LME nickel prices currently stands at around $16,700/t-Ni14, up around 10% vs. 2025, and could be revised upward\nSource: https://kadoa-datasets.b-cdn.net/mining/sources/421d65592db0de58d952fb3397d9415f39a0754e8c13631b9762278b7cce364d/document.pdf\nSource ID: src_4fdcb09b0e\n\nSource IDs: src_4fdcb09b0e",
+      "source_ids": [
+        "src_4fdcb09b0e"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-08T20:01:09+07:00"
+    }
+  },
+  "market_regime": "SIDEWAYS_VOLATILE",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": -0.054,
+    "stored_usdidr_change_pct": -0.022,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": -0.022,
+  "rupiah_signal": "Strengthened"
+}
