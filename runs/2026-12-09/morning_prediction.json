@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-09",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 67,
+  "foreign_flow_signal": "Distribution",
+  "foreign_flow_net": "Net Sell Rp71,24 Miliar di seluruh pasar (Pasar Reguler Net Sell Rp93,10 Miliar; Pasar Tunai & Negosiasi Net Buy Rp21,86 Miliar) [src_d07b07d6f3].",
+  "sector_bullish": [
+    "Energi (IDXENERGY)"
+  ],
+  "sector_bearish": [
+    "Teknologi (IDXTECHNO)"
+  ],
+  "sector_neutral": [
+    "Keuangan / Perbankan (IDXFINANC)"
+  ],
+  "recommended_tickers": [
+    "MEDC",
+    "BBCA",
+    "BBRI",
+    "BMRI",
+    "ADRO",
+    "DOID",
+    "GOTO",
+    "ITMG",
+    "TLKM",
+    "NATO"
+  ],
+  "key_risk": "Pergerakan nilai tukar Rupiah terhadap Dolar AS yang masih mendekati level terlemahnya (di atas Rp18.400/USD) serta hasil keputusan suku bunga The Fed menjadi penentu utama arah *capital outflow* dan stabilitas IHSG hari ini [src_4351145050, src_e3acbe7b64].",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_03f740ad46",
+    "src_4351145050",
+    "src_44c804a3a2",
+    "src_46fe365390",
+    "src_48f71fdab6",
+    "src_4ac5bea5c1",
+    "src_6b9a9b57f4",
+    "src_6e9cc38a07",
+    "src_7909ad7122",
+    "src_d07b07d6f3",
+    "src_e3acbe7b64",
+    "src_e97a1358eb"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 37.5,
+  "lock_hash": "292892102fdd7526",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-09",
+  "created_at": "2026-12-09T07:31:37+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-09T07:31:37+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
