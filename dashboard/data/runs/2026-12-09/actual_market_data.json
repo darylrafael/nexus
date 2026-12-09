@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-09",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_cec7594958",
+    "src_4422469c46",
+    "src_da6fb55c55",
+    "src_76bd218ea9",
+    "src_f99ba4c0ef",
+    "src_45e77eaeef",
+    "src_430038f207",
+    "src_1302b39b16",
+    "src_984fb6dc51",
+    "src_d40d4af2a9",
+    "src_0be070e72e",
+    "src_43a74c0f77",
+    "src_e84a577aac",
+    "src_9072636356",
+    "src_e6c1f3dace",
+    "src_f99ba4c0ef",
+    "src_8838a7cee1",
+    "src_9916850ddb",
+    "src_14a6b94d73",
+    "src_f80360c26d",
+    "src_160886dceb",
+    "src_f61f2b50b7",
+    "src_1ab294235c",
+    "src_fc7ff05b36",
+    "src_8dad4a749c"
+  ],
+  "target_date": "2026-12-09",
+  "ihsg": {
+    "status": "ok",
+    "close": 5262.6,
+    "prev": 5352.62,
+    "change_pct": -1.68,
+    "change_pts": -90.02,
+    "signal": "Bearish",
+    "open": 5341.03,
+    "high": 5352.22,
+    "low": 5251.77,
+    "volume": 0,
+    "candle_date": "2026-12-09",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-09T20:00:56+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18375.0,
+    "prev": 18381.0,
+    "change_pct": -0.033,
+    "signal": "Strengthened",
+    "candle_date": "2026-12-09",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-09T20:00:56+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5262.6,
+  "ihsg_prev": 5352.62,
+  "ihsg_change_pct": -1.68,
+  "ihsg_change_pts": -90.02,
+  "ihsg_signal": "Bearish",
+  "ihsg_open": 5341.03,
+  "ihsg_high": 5352.22,
+  "ihsg_low": 5251.77,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 94.28,
+  "dynamic_s1": 5168.32,
+  "dynamic_r1": 5356.88,
+  "dynamic_s2": 5074.04,
+  "dynamic_r2": 5451.16,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-09T20:00:56+07:00",
+  "usdidr_rate": 18375.0,
+  "usdidr_prev": 18381.0,
+  "usdidr_change_pct": -0.033,
+  "rupiah_signal": "Strengthened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-09T20:00:56+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 82.47,
+      "previous_close": 82.29,
+      "change_pct": 0.22,
+      "signal": "Up",
+      "retrieved_at": "2026-12-09T20:00:56+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-09"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 88.5,
+      "previous_close": 90.75,
+      "change_pct": -2.48,
+      "signal": "Down",
+      "retrieved_at": "2026-12-09T20:00:56+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-09"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.56,
+      "previous_close": 3.61,
+      "change_pct": -1.44,
+      "signal": "Down",
+      "retrieved_at": "2026-12-09T20:00:57+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-09"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-09 | 0d ago | TRUSTED] Greenland Mines Ltd (GRML) stock price, news, quote and history - Yahoo Finance UK\n# Greenland Mines Ltd (GRML). Regular market price: 4.2700 -0.1400 (-3.17%) as of 2026-12-08 21:00 UTC. Pre market price: 4.2800 0.01 (0.23%) as of 2026-12-09 09:05 UTC. | Average volume10days | 1,144,730 |. | Average daily volume10 day | 1,144,730 |. | Fifty two week low | 2.7500 |. | Fifty two week high | 37.0000 |. | All time low | 2.7500 |. | Fullday change percent | 0.23% |. | Fifty day average | 5.2403 |. | Two hundred day average | 12.5294 |. | Trailing annual dividend rate\nSource IDs: src_cec7594958, src_4422469c46, src_da6fb55c55, src_76bd218ea9, src_f99ba4c0ef, src_45e77eaeef, src_430038f207",
+      "source_ids": [
+        "src_cec7594958",
+        "src_4422469c46",
+        "src_da6fb55c55",
+        "src_76bd218ea9",
+        "src_f99ba4c0ef",
+        "src_45e77eaeef",
+        "src_430038f207"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-09T20:01:01+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-09T20:01:02+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[date unknown | freshness: unknown | STANDARD] LifeMed Group\n# LifeMed Group\nID: 0PCymdf0Zuve\nWebsite: www.lifemed-group.com\nLegal name: Life Medical Equipment\nHeadquarters: Al Hosn, Abu Dhabi, United Arab Emirates\nLinkedIn: www.linkedin.com/company/life-medical-equipment · 11,048 followers\nIndustry: Medical Equipment Manufacturing\nIndustry codes: SIC 50, 504, NAICS 42, 423\nCompany type: Self-Owned\nFounded: 2005\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.crunchbase.com/organization/life-medical-equipment [...] \n## Products and services\nProducts: Cardiac Rhythm Management Devices, Heart\nSource IDs: src_1302b39b16",
+      "source_ids": [
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-09T20:01:05+07:00"
+    }
+  },
+  "top_movers": "[2026-12-09 | 0d ago | TRUSTED] IHSG Turun 6 Hari Beruntun, Sentuh Kisaran 5.260 (Rabu, 9 Desember 2026)\n# IHSG Turun 6 Hari Beruntun, Sentuh Kisaran 5.260 (Rabu, 9 Desember 2026)\nIndeks Harga Saham Gabungan (IHSG) melemah 1,68% ke level 5.262,60 pada penutupan perdagangan Rabu (9/12/2026).\n\nIni merupakan penurunan yang keenam kalinya terjadi secara beruntun sejak Rabu pekan lalu (2/12/2026).\n\nSore ini 585 saham parkir di zona merah, sementara 131 saham stagnan, dan 118 saham menguat.\n\nBerdasarkan Indeks Sektoral IDX-IC, seluruh atau 11 sektor saham terkoreksi hari ini. [...] Sektor energi jatuh paling dalam hingga 3,23%, diikuti sektor barang baku dan sektor industri yang masing-masing turun 2,58% dan 2%.\n\nMenurut data RTI Business, frekuensi perdagangan saham dalam negeri hari ini mencapai 1,27 juta kali transaksi, total saham berpindah tangan 21,17 miliar lembar dengan nilai total transaksi Rp6,31 triliun.\n\nEmiten top loser hari ini adalah PACK yang jatuh 9,94%, lalu diikuti MANG yang terkoreksi 9,41% dan PGJO turun 9,20%. [...] Sementara itu, emiten top gainer diisi oleh VICO yang terbang 25,78%, diikuti MMIX dan BEKS yang masing-masing menguat 25% dan 14,81%.\n\nSejalan dengan IHSG, bursa kawasan Asia sore ini cenderung melemah. Indeks Nikkei turun 1,10% ke 59.354,99; indeks Hang Seng turun 0,49% ke 22.443,29; indeks Shanghai turun 0,12% ke 3.635,07; dan indeks Strait Times turun 0,69% ke 4.906,18.\n\n(Baca: IHSG Turun Tipis 0,10% ke Level 5.352 (Selasa, 8 Desember 2026))\n\nAdi Ahdiat\nSource: https://databoks.katadata.co.id/pasar/statistik/6b19208c0b073/ihsg-turun-6-hari-beruntun-sentuh-kisaran-5260-rabu-9-desember-2026\nSource ID: src_984fb6dc51\n\n[2026-12-09 | 0d ago | TRUSTED] Semua Sektor Saham di Zona Merah, Energi Terbawah (Rabu, 9 Desember 2026)\n# Semua Sektor Saham di Zona Merah, Energi Terbawah (Rabu, 9 Desember 2026)\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 1,68% ke level 5.262,60 pada penutupan perdagangan Rabu (9/12\nSource IDs: src_984fb6dc51, src_d40d4af2a9, src_0be070e72e, src_43a74c0f77, src_e84a577aac",
+  "sector_performance": "[Wed, 09 Dec 2026 12:01:08 GMT | freshness: unknown | TRUSTED] Stock futures slip as traders await Fed interest rate decision - CNBC\nStock futures slip as traders await Fed interest rate decision. CNBC’s Morgan Brennan reports on the news affecting markets.\nSource: https://www.cnbc.com/video/2026/12/09/stock-futures-slip-as-traders-await-fed-interest-rate-decision.html\nSource ID: src_9072636356\n\n[Wed, 09 Dec 2026 07:02:19 GMT | freshness: unknown | TRUSTED] Asia stocks slip on tech losses ahead of Fed decision; RBNZ raises rates - Investing.com\nInvesting.com-- Asian stocks fell on Wednesday as technology shares retreated amid persistent concerns over artificial intelligence investments and regulatory risks, while investors braced for a widely expected U.S. Federal Reserve rate hike. U.S. stock index futures also fell in Asian trading, with tech-heavy Nasdaq 100 futures dropping 1.2% by 06:55 GMT. Japan’s Nikkei 225 fell 1.1%, while the broader TOPIX index edged down 0.6%. Concerns intensified after U.S. authorities raised allegations involving the diversion of Nvidia’s artificial intelligence chips to China, adding to uncertainty over the chipmaker’s business outlook. Broader market sentiment was cautious ahead of the Federal Reserve’s final policy decision of the year on Wednesday. Markets were pricing in a 25-basis-point rate increase, with attention focused on policymakers’ projections for 2027 and comments from Fed Chair Kevin Warsh for clues on the future monetary policy trajectory. The country’s consumer price index rose 0.6% year-on-year in November, slowing from October’s 0.7% increase but matching expectations.\nSource: https://www.investing.com/news/stock-market-news/asia-stocks-slip-on-tech-losses-ahead-of-fed-decision-rbnz-raises-rates-5075272\nSource ID: src_e6c1f3dace\n\n[2026-12-09 | 0d ago | STANDARD] Tata Consultancy Services : TCS to reimagine Bureau of Indian Standards’ Manakonline as an AI-powered digital platform - www.marketscreener.com\n## Tata Consultancy Services Ltd. # Tata Consultancy Services : TCS to reimagine Bureau of Indian Standards’ Manakonline as an AI-powered digital platform. **MUMBAI, December 09, 2026:** Tata Consultancy Services (TCS) (BSE: 532540, NSE: TCS), a global leader in IT services, consulting, and business solutions, has been selected by the Bureau of Indian Standards (BIS) to modernise Manakonline, its official centralised digital portal. **Sushil Jain, Head - Public Services India, TCS,** said, *\"TCS will bring\nSource IDs: src_9072636356, src_e6c1f3dace, src_f99ba4c0ef, src_8838a7cee1, src_9916850ddb, src_14a6b94d73",
+  "foreign_flow_raw": "[2026-12-09 | 0d ago | TRUSTED] IHSG Turun 6 Hari Beruntun, Ditutup 5.262 pada Hari Ini (9/12)\nInvestor asing mencatat net sell atau jual bersih Rp 197,74 miliar di seluruh pasar saat IHSG turun. Net sell asing di pasar reguler adalah sebesar Rp 223,87 miliar. Sedangkan di pasar tunai dan negosiasi, investor asing mencatat net buy atau beli bersih Rp 26,13 miliar.\n\nSaham-saham dengan net buy terbesar asing adalah PT Telkom Indonesia Tbk (TLKM) Rp 79 miliar, PT Astra International Tbk (ASII) Rp 74 miliar, dan PT Amman Mineral Internasional Tbk (AMMN) Rp 24,7 miliar. [...] Saham-saham dengan net sell terbesar asing adalah PT GoTo Gojek Tokopedia Tbk (GOTO) Rp 64 miliar, PT Barito Renewables Energy Tbk (BREN) Rp 58,1 miliar, dan PT Bumi Resources Minerals Tbk (BRMS) Rp 54,4 miliar.\n\nBaca Juga: Grafik Harga Emas Antam Batangan (9 Desember 2026), Hari Ini Turun atau Naik?\n\nTop gainers LQ45 hari ini adalah:\n\nTop losers LQ45 terdiri dari:\n\nBaca Juga: Tabel Harga Emas Batangan Antam (9 Desember 2026), Cek Semua Ukuran [...] Total volume transaksi bursa mencapai 21,17 miliar saham dengan nilai transaksi Rp 6,31 triliun. Sebanyak 585 saham melemah. Ada 118 saham menguat dan 131 saham flat.\n\nIHSG mengakumulasi pelemahan 3,16% dalam sepekan terakhir. Sedangkan sejak awal tahun, IHSG turun 39,14%.\n\nCek Berita dan Artikel yang lain di Google News\nSource: https://pusatdata.kontan.co.id/news/ihsg-turun-6-hari-beruntun-ditutup-5262-pada-hari-ini-912\nSource ID: src_f80360c26d\n\n[Wed, 09 Dec 202",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": -0.1977,
+    "raw_figure": "197.74 miliar",
+    "direction": "Sell",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": -0.1977,
+    "all_market_net_trillion": -0.1977,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-09",
+    "target_date": "2026-12-09",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-09, target=2026-12-09",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-09, target=2026-12-09",
+      "sector_data_is_close": false
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-09",
+        "retrieved_at": "2026-12-09T20:00:56+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-09",
+        "retrieved_at": "2026-12-09T20:00:56+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-09",
+        "retrieved_at": "2026-12-09T20:01:16+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-09",
+        "retrieved_at": "2026-12-09T20:01:16+07:00",
+        "valid": false
+      }
+    }
+  }
+}

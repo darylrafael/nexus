@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-09",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 67,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -1.68,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Distribution",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": false,
+  "sector_accuracy": {
+    "Energi": false,
+    "Teknologi": null,
+    "Keuangan / Perbankan": null
+  },
+  "error_rate_pct": 50,
+  "accuracy_score": 50,
+  "rca_unanticipated": [
+    "Penurunan IHSG yang berlanjut hingga 6 hari berturut-turut mencapai level 5.262,60 (-1.68%) dengan seluruh 11 sektor mengalami koreksi."
+  ],
+  "rca_overestimated": [
+    "Dampak langsung pelemahan Rupiah terhadap kepanikan asing, mengingat nilai tukar USD/IDR justru menguat tipis ke 18.375,0 (-0.033%)."
+  ],
+  "rca_underestimated": [
+    "Tekanan eksternal dari bursa Asia yang melemah secara masif akibat kekhawatiran sektor teknologi dan prospek investasi AI menjelang keputusan suku bunga The Fed."
+  ],
+  "rca_info_delay": [
+    "Detail rilis berita global terkait pelemahan bursa saham Asia akibat isu AI dan persiapan pertemuan The Fed."
+  ],
+  "rca_inverse_correlation": [
+    "Brief mengasumsikan distribusi asing dan pelemahan Rupiah akan menjadi pemicu utama, namun arus asing tercatat stagnan di tengah tekanan jual domestik yang menyeluruh."
+  ],
+  "lessons": [],
+  "summary": "Prediksi arah bearish IHSG terbukti akurat dengan penurunan 1,68% ke level 5.262,60, meskipun tekanan jual diperparah oleh sentimen negatif regional bursa Asia dan kejatuhan seluruh sektor saham.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18375.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 82.47,
+      "previous_close": 82.29,
+      "change_pct": 0.22,
+      "signal": "Up",
+      "retrieved_at": "2026-12-09T20:00:56+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-09"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 88.5,
+      "previous_close": 90.75,
+      "change_pct": -2.48,
+      "signal": "Down",
+      "retrieved_at": "2026-12-09T20:00:56+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-09"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.56,
+      "previous_close": 3.61,
+      "change_pct": -1.44,
+      "signal": "Down",
+      "retrieved_at": "2026-12-09T20:00:57+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-09"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-09 | 0d ago | TRUSTED] Greenland Mines Ltd (GRML) stock price, news, quote and history - Yahoo Finance UK\n# Greenland Mines Ltd (GRML). Regular market price: 4.2700 -0.1400 (-3.17%) as of 2026-12-08 21:00 UTC. Pre market price: 4.2800 0.01 (0.23%) as of 2026-12-09 09:05 UTC. | Average volume10days | 1,144,730 |. | Average daily volume10 day | 1,144,730 |. | Fifty two week low | 2.7500 |. | Fifty two week high | 37.0000 |. | All time low | 2.7500 |. | Fullday change percent | 0.23% |. | Fifty day average | 5.2403 |. | Two hundred day average | 12.5294 |. | Trailing annual dividend rate\nSource IDs: src_cec7594958, src_4422469c46, src_da6fb55c55, src_76bd218ea9, src_f99ba4c0ef, src_45e77eaeef, src_430038f207",
+      "source_ids": [
+        "src_cec7594958",
+        "src_4422469c46",
+        "src_da6fb55c55",
+        "src_76bd218ea9",
+        "src_f99ba4c0ef",
+        "src_45e77eaeef",
+        "src_430038f207"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-09T20:01:01+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-09T20:01:02+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[date unknown | freshness: unknown | STANDARD] LifeMed Group\n# LifeMed Group\nID: 0PCymdf0Zuve\nWebsite: www.lifemed-group.com\nLegal name: Life Medical Equipment\nHeadquarters: Al Hosn, Abu Dhabi, United Arab Emirates\nLinkedIn: www.linkedin.com/company/life-medical-equipment · 11,048 followers\nIndustry: Medical Equipment Manufacturing\nIndustry codes: SIC 50, 504, NAICS 42, 423\nCompany type: Self-Owned\nFounded: 2005\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.crunchbase.com/organization/life-medical-equipment [...] \n## Products and services\nProducts: Cardiac Rhythm Management Devices, Heart\nSource IDs: src_1302b39b16",
+      "source_ids": [
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-09T20:01:05+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": 0.0,
+    "stored_usdidr_change_pct": -0.033,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": -0.033,
+  "rupiah_signal": "Strengthened"
+}
