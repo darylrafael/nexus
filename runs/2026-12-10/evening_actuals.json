@@ -165,57 +165,23 @@
   "sector_performance": "[2026-12-10 | 0d ago | TRUSTED] Pergerakan IHSG dan Rekomendasi Saham Hari Ini, Kamis 10 Desember 2026\nSementara di dalam negeri, IHSG disebut tengah membentuk bearish candle dan kembali bergerak di bawah level MA20 pada 5.307. Hal itu terjadi setelah pada perdagangan terakhir Indeks ditutup terkoreksi 1,68% ke 5.262,60.\n\nKondisi teknikal ini disebut mengindikasikan momentum Indeks secara jangka pendek telah mulai melemah. Indeks kini disebut menguji area support 5.250–5.226 yang menjadi zona penting untuk menahan koreksi lanjutan.\n\nBaca Juga [...] \n\n”MACD masih berada di area positif, tetapi histogram mulai menyusut sehingga momentum penguatan perlu diwaspadai. Jika support gagal dipertahankan, tekanan koreksi berpotensi berlanjut. Sementara itu, pemulihan perlu dikonfirmasi dengan kemampuan indeks kembali melewati resistance 5.307–5.340, disertai peningkatan volume transaksi,” tegasnya. [...] \\_\\_\\_\\__\n\nDisclaimer: berita ini tidak bertujuan mengajak membeli atau menjual saham. Keputusan investasi sepenuhnya ada di tangan pembaca. Bisnis.com tidak bertanggung jawab terhadap segala kerugian maupun keuntungan yang timbul dari keputusan investasi pembaca.\n\nIHSG dibuka menguat 0,54% atau 28,63 poin ke level 5.291,23.\n\nTercatat 264 saham menguat, 141 melemah dan 268 saham stagnan.\n\nPada awal sesi perdagangan, indeks komposit bergerak pada rentang 5.262 hingga 5.262\nSource: https://market.bisnis.com/read/20261210/189/2028373/pergerakan-ihsg-dan-rekomendasi-saham-hari-ini-kamis-10-desember-2026\nSource ID: src_973d031960\n\n[Wed, 09 Dec 2026 21:55:05 GMT | freshness: unknown | TRUSTED] Menilik Peluang Santa Claus Rally IHSG Jelang Akhir Tahun, Ini Sentimennya\nPenulis: Muhammad Alief Andri | Editor: Anna Suci Perwitasari\n\nKONTAN.CO.ID - JAKARTA. Peluang terjadinya Santa Claus Rally di pasar saham Indonesia menjelang akhir 2026 masih terbuka. Namun, reli akhir tahun atau penguatan Indeks Harga Saham Gabungan (IHSG) diperkirakan belum tentu berlangsung kuat lantaran aktivitas transaksi yang masih relatif sepi dan tekanan jual investor asing. [...] \"Window dressing dan Santa Claus rally membuat Desember menjadi salah satu bulan terbaik IHSG, dengan catatan penurunan hanya terjadi pada 2022 dan 2024,\" tulis Chory dalam riset BRI Danareksa Sekuritas.\n\nBerdasarkan data historis 2016–2025, return IHSG pada Desember rata-rata mencapai 2,46%, dengan peluang penguatan sebesar 80%. Dalam periode tersebut, penurunan terdalam tercatat sebesar 3,26% pada Desember 2022. [...] PT\nSource IDs: src_973d031960, src_8013122124, src_c63f6c87e6, src_07cb548068, src_a67e01206d",
   "foreign_flow_raw": "[2026-12-09 | 1d ago | TRUSTED] Dana Asing Kabur Rp197,9 M, Asing Lepas 10 Saham Ini\n# Dana Asing Kabur Rp197,9 M, Asing Lepas 10 Saham Ini\nJakarta, CNBC Indonesia - Indeks Harga Saham Gabungan (IHSG) mengakhiri perdagangan kemarin, Rabu (9/12/2026) di zona merah. IHSG ditutup di level 5.262,60, turun 90,02 poin atau 1,68%. Total volume transaksi perdagangan kemarin mencapai 203,65 juta lot dengan nilai Rp5,89 triliun.\n\nInvestor asing masih melanjutkan aksi jual di pasar saham Indonesia. Pada perdagangan Rabu (9/12/2026) sesi II, investor asing mencatatkan penjualan bersih (net sell) sebesar Rp197,7 miliar. [...] Berdasarkan data SimInvest by Sinarmas Sekuritas, nilai pembelian saham oleh investor asing di seluruh pasar mencapai Rp2,1 triliun. Namun, nilai penjualan tercatat lebih besar, yakni Rp2,3 triliun.\n\nBerikut daftar 10 saham dengan penjualan bersih asing terbesar pada perdagangan 9 Desember 2026 sesi II: [...] Berikut daftar 10 saham dengan penjualan bersih asing terbesar pada perdagangan 9 Desember 2026 sesi II:\n- PT Bumi Resources Tbk. (BUMI): Rp38 miliar.\n- PT Adaro Andalan Indonesia Tbk. (AADI): Rp27 miliar.\n- PT Chandra Asri Pacific Tbk. (TPIA): Rp25 miliar.\n- PT Barito Pacific Tbk. (BRPT): Rp15 miliar.\n- PT Charoen Pokphand Indonesia Tbk. (CPIN): Rp13 miliar.\n(rob/rob)\n\n[\\[Gambas:Video CNBC\\]]()\n\nNext Article Dana Asing Keluar Rp150,24 M di Sesi I, Asing Lepas 10 Saham Ini\nSource: https://www.cnbcindonesia.com/market/20261210064236-17-792754/dana-asing-kabur-rp1",
   "foreign_flow": {
-    "signal": "Stagnant",
-    "net_trillion": -0.2239,
-    "raw_figure": "223.87 miliar",
-    "direction": "Sell",
-    "market_scope": "regular",
-    "is_all_market": false,
-    "regular_net_trillion": -0.2239,
-    "all_market_net_trillion": null,
-    "divergence_alert": null,
-    "reason": "classified_successfully",
-    "matched_date": "2026-12-10",
-    "target_date": "2026-12-10",
-    "status": "ok"
+    "signal": "Unknown",
+    "net_trillion": null,
+    "raw_figure": null,
+    "reason": "date_mismatch_rejected",
+    "matched_date": "2026-12-09",
+    "target_date": "2026-12-10"
   },
-  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_signal": "Unknown",
   "divergence_alert": null,
   "data_quality": {
     "overall_valid": true,
-    "flow_date_matched": "matched=2026-12-10, target=2026-12-10",
-    "checks": {
-      "ohlc_valid": true,
-      "fx_consistent": true,
-      "flow_date_matched": "matched=2026-12-10, target=2026-12-10",
-      "sector_data_is_close": true
-    },
-    "fields": {
-      "ihsg": {
-        "source": "yahoo_direct:^JKSE",
-        "date": "2026-12-10",
-        "retrieved_at": "2026-12-10T18:36:42+07:00",
-        "valid": true
-      },
-      "usdidr": {
-        "source": "yahoo_direct:USDIDR=X",
-        "date": "2026-12-10",
-        "retrieved_at": "2026-12-10T18:36:43+07:00",
-        "valid": true
-      },
-      "foreign_flow": {
-        "source": "news_search",
-        "date": "2026-12-10",
-        "retrieved_at": "2026-12-10T18:36:58+07:00",
-        "valid": true,
-        "scope": "regular"
-      },
-      "sectors": {
-        "source": "news_search",
-        "date": "2026-12-10",
-        "retrieved_at": "2026-12-10T18:36:58+07:00",
-        "valid": true
-      }
-    }
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "date_mismatch_rejected",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": -0.054,
+    "stored_usdidr_change_pct": -0.076,
+    "rescored_at": "2026-10-15"
   }
 }

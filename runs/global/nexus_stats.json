@@ -60,7 +60,6 @@
     "2026-12-09",
     "2026-12-10"
   ],
-  "rejected_mock_dates": [],
   "is_sample_sufficient": true,
   "sample_size_n": 58,
   "sample_warning": null,
@@ -117,14 +116,14 @@
     "long_short_total_bps": 1092.0,
     "note": "Theoretical index performance before commissions, financing, borrow fees, and execution slippage. Not retail trading returns."
   },
-  "flow_accuracy_pct": 63.2,
-  "flow_correct_count": 12,
-  "flow_scorable_sessions": 19,
+  "flow_accuracy_pct": 61.1,
+  "flow_correct_count": 11,
+  "flow_scorable_sessions": 18,
   "flow_info": {
-    "pct": 63.2,
-    "n": 19,
-    "correct": 12,
-    "label": "n = 19, sample too small",
+    "pct": 61.1,
+    "n": 18,
+    "correct": 11,
+    "label": "n = 18, sample too small",
     "is_sufficient": false
   },
   "sector_accuracy_pct": 43.1,
@@ -138,7 +137,7 @@
     "is_sufficient": true
   },
   "rolling_avg_accuracy": 38.9,
-  "rolling_20_accuracy": 45.0,
+  "rolling_20_accuracy": 44.9,
   "all_lessons": [
     "Ketika IHSG diproyeksikan bearish dengan sentimen outflow, tetapi probabilitas kenaikan suku bunga The Fed melonjak ke 71%-72%, maka IHSG tertekan turun -1.69% ke level 6277.04.",
     "Ketika rupiah melemah menembus level kritis dengan USD/IDR di 17878.0 (+0.393%), maka sebanyak 533 saham ditutup melemah di tengah aksi jual institusional domestik.",
@@ -502,6 +501,9 @@
     "Momentum penguatan komoditas energi dan batu bara global yang mendorong sektor energi": 1
   },
   "last_updated": "2026-12-10",
+  "scoring_version": "2.2.0",
+  "history_rescored_at": "2026-12-10",
+  "history_rescore_note": "Rescored across 58 genuine sessions (2026-09-22 to 2026-12-10) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1884,8 +1886,7 @@
   "hypothesis_heuristics_count": 58,
   "ihsg_accuracy_pct": 39.7,
   "ihsg_correct_count": 23,
-  "ff_accuracy_pct": 63.2,
-  "ff_correct_count": 12,
-  "total_accuracy_sum": 2257.0,
-  "schema_version": 1
+  "ff_accuracy_pct": 61.1,
+  "ff_correct_count": 11,
+  "total_accuracy_sum": 2255.0
 }

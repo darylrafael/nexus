@@ -6,8 +6,8 @@
   "ihsg_actual_pct": 0.95,
   "ihsg_correct": true,
   "foreign_flow_predicted": "Stagnant",
-  "foreign_flow_actual": "Stagnant",
-  "foreign_flow_correct": true,
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
   "sector_accuracy": {
     "Energy": true,
     "Basic Materials": true,
@@ -16,8 +16,8 @@
     "Financials": null,
     "Consumer Goods": null
   },
-  "error_rate_pct": 10,
-  "accuracy_score": 90,
+  "error_rate_pct": 12,
+  "accuracy_score": 88,
   "rca_unanticipated": [
     "Pengamanan demonstrasi Hari HAM Internasional di Jakarta dengan mengerahkan 6.653 personel Polri",
     "Keputusan suku bunga The Fed yang menaikkan suku bunga sebesar 25 bps dengan dot plot 2 kenaikan lagi di 2027"
@@ -128,41 +128,16 @@
   "market_regime": "BULLISH_TREND",
   "data_quality": {
     "overall_valid": true,
-    "flow_date_matched": "matched=2026-12-10, target=2026-12-10",
-    "checks": {
-      "ohlc_valid": true,
-      "fx_consistent": true,
-      "flow_date_matched": "matched=2026-12-10, target=2026-12-10",
-      "sector_data_is_close": true
-    },
-    "fields": {
-      "ihsg": {
-        "source": "yahoo_direct:^JKSE",
-        "date": "2026-12-10",
-        "retrieved_at": "2026-12-10T18:36:42+07:00",
-        "valid": true
-      },
-      "usdidr": {
-        "source": "yahoo_direct:USDIDR=X",
-        "date": "2026-12-10",
-        "retrieved_at": "2026-12-10T18:36:43+07:00",
-        "valid": true
-      },
-      "foreign_flow": {
-        "source": "news_search",
-        "date": "2026-12-10",
-        "retrieved_at": "2026-12-10T18:36:58+07:00",
-        "valid": true,
-        "scope": "regular"
-      },
-      "sectors": {
-        "source": "news_search",
-        "date": "2026-12-10",
-        "retrieved_at": "2026-12-10T18:36:58+07:00",
-        "valid": true
-      }
-    }
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "date_mismatch_rejected",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": -0.054,
+    "stored_usdidr_change_pct": -0.076,
+    "rescored_at": "2026-10-15"
   },
   "divergence_alert": null,
-  "schema_version": 1
+  "schema_version": 1,
+  "usdidr_change_pct": -0.076,
+  "rupiah_signal": "Strengthened"
 }
