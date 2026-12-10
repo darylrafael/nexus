@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-10",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_35f7147ab9",
+    "src_b1add37265",
+    "src_a318bd5a83",
+    "src_a329c9cbe9",
+    "src_c01c0becd2",
+    "src_f10dfdb9e8",
+    "src_5344413958",
+    "src_0d1e9eaf8d",
+    "src_1302b39b16",
+    "src_472029c2f1",
+    "src_74bfcad192",
+    "src_92d20f981f",
+    "src_2003dc60cc",
+    "src_9072636356",
+    "src_e6ce63fea6",
+    "src_3791533350",
+    "src_973d031960",
+    "src_8013122124",
+    "src_c63f6c87e6",
+    "src_07cb548068",
+    "src_a67e01206d",
+    "src_4c4b45796d",
+    "src_da0a8c5cf6",
+    "src_af988e3648"
+  ],
+  "target_date": "2026-12-10",
+  "ihsg": {
+    "status": "ok",
+    "close": 5312.35,
+    "prev": 5262.6,
+    "change_pct": 0.95,
+    "change_pts": 49.76,
+    "signal": "Bullish",
+    "open": 5262.74,
+    "high": 5319.52,
+    "low": 5237.88,
+    "volume": 0,
+    "candle_date": "2026-12-10",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-10T18:36:42+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18365.0,
+    "prev": 18379.0,
+    "change_pct": -0.076,
+    "signal": "Strengthened",
+    "candle_date": "2026-12-10",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-10T18:36:43+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5312.35,
+  "ihsg_prev": 5262.6,
+  "ihsg_change_pct": 0.95,
+  "ihsg_change_pts": 49.76,
+  "ihsg_signal": "Bullish",
+  "ihsg_open": 5262.74,
+  "ihsg_high": 5319.52,
+  "ihsg_low": 5237.88,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 92.87,
+  "dynamic_s1": 5219.48,
+  "dynamic_r1": 5405.22,
+  "dynamic_s2": 5126.61,
+  "dynamic_r2": 5498.09,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-10T18:36:42+07:00",
+  "usdidr_rate": 18365.0,
+  "usdidr_prev": 18379.0,
+  "usdidr_change_pct": -0.076,
+  "rupiah_signal": "Strengthened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-10T18:36:43+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 82.2,
+      "previous_close": 82.01,
+      "change_pct": 0.23,
+      "signal": "Up",
+      "retrieved_at": "2026-12-10T18:36:43+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-10"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 90.01,
+      "previous_close": 89.7,
+      "change_pct": 0.35,
+      "signal": "Up",
+      "retrieved_at": "2026-12-10T18:36:43+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-10"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.62,
+      "previous_close": 3.65,
+      "change_pct": -0.74,
+      "signal": "Down",
+      "retrieved_at": "2026-12-10T18:36:43+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-10"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": 159.0,
+      "change_pct": 0.95,
+      "signal": "Up",
+      "source": "tavily_web",
+      "raw": "[Thu, 10 Dec 2026 01:00:00 GMT | freshness: unknown | STANDARD] Harga Batu Bara Menguat di Tengah Stagnasi Impor China\nHarga batu bara Newcastle kontrak Desember 2026 naik 0,95% menjadi US$ 159 per ton. Kontrak Newcastle Januari 2027 juga meningkat US$ 0,1 menjadi US$ 152,95\nSource: https://demokratis.co.id/harga-batubara-impor-china\nSource ID: src_35f7147ab9\n\nSource IDs: src_35f7147ab9",
+      "source_ids": [
+        "src_35f7147ab9"
+      ],
+      "parse_confidence": "high",
+      "retrieved_at": "2026-12-10T18:36:45+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-10 | 0d ago | TRUSTED] Global Oil Price Drops to US$ 89.42 per Barrel (Thursday, 10 December 2026)\nMarket\n\n# Global Oil Price Drops to US$ 89.42 per Barrel (Thursday, 10 December 2026)\n\n1\n\nAgus Dwi Darmawan10/12/2026 09:34 WIB\n\nGlobal crude oil price is declining in trading on Thursday, 10 December 2026 at 09.05 WIB.\n\nBrent Oil Price Development Over the Last Three Months\n- A Font Kecil\n- A Font Sedang\n- A Font Besar\ndataboks logo\n- A Small\n- A Medium\n- A Bigger [...] \nMeanwhile, West Texas Intermediate (WTI) crude oil is traded at US$ 81.78 per barrel, down 0.28 percent. Citing Inves\nSource IDs: src_b1add37265, src_a318bd5a83, src_a329c9cbe9, src_c01c0becd2, src_f10dfdb9e8",
+      "source_ids": [
+        "src_b1add37265",
+        "src_a318bd5a83",
+        "src_a329c9cbe9",
+        "src_c01c0becd2",
+        "src_f10dfdb9e8"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-10T18:36:47+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": 15365.0,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-09 | 1d ago | TRUSTED] Nickel Commodity Price for 3-Month Forward Contract Rises to US$15,365 /Ton (Wednesday, 09 December 2026)\n# Nickel Commodity Price for 3-Month Forward Contract Rises to US$15,365 /Ton (Wednesday, 09 December 2026)\n#### What is Nickel and Why is its Price Monitored?\n\nNickel is a metal traded with reference to the London Metal Exchange (LME), and is a strategic raw material for batteries and stainless steel. Indonesia holds the world's largest nickel reserves and production, so domestic policies directly impact global prices. [...] \n\n#### Why Can Nickel Prices Ris\nSource IDs: src_5344413958, src_0d1e9eaf8d, src_1302b39b16",
+      "source_ids": [
+        "src_5344413958",
+        "src_0d1e9eaf8d",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-10T18:36:49+07:00"
+    }
+  },
+  "top_movers": "[2026-12-31 | 0d ago | TRUSTED] DPM Metals Inc. (DPM.TO) stock price, news, quote and history - Yahoo Finance Australia\n# DPM Metals Inc. Regular market price: 49.06 1.44 (3.02%) as of 2026-12-09 21:00 UTC. | Five year avg dividend yield | 1.07 |. | Fifty two week low | 38.62 |. | Fifty two week high | 72.54 |. | All time low | 0.84 |. | Two hundred day average | 52.11 |. | Trailing annual dividend rate | 0.16 |. | Trailing annual dividend yield | 0.34% |. | 0m | 4 | 6 | 2 | 0 | 0 |. #### Performance overview benchmark. | As of date | 2026-12-09 |. | Shares short previous month date | 2026-10-15 |. | Date short interest | 2026-11-16 |. | Shares percent shares out | 1.31% |. | Current period end date | 2026-12-31 |. | 4Q2025 | 0.77 | 0.762 | 4Q2025 | 4Q2025 | 0.008 | 1.0 | 2025-12-31 | 2026-02-10 |. | Date | Fiscal quarter | Revenue | Earnings | Profit margin |.\nSource: https://au.finance.yahoo.com/quote/DPM.TO/\nSource ID: src_472029c2f1\n\n[Wed, 09 Dec 2026 21:06:45 GMT | freshness: unknown | TRUSTED] Stock market today: Dow slips, S&P 500 and Nasdaq eke out gains as Fed signals more rate hikes in 2027 - Yahoo Finance\nBreaking   The Fed raises interest rates and signals more hikes ahead in 2027. # Stock market today: Dow slips, S&P 500 and Nasdaq eke out gains as Fed signals more rate hikes in 2027. US stocks trimmed losses to close above the flat line on Wednesday as investors digested the Federal Reserve's decision to hike interest rates by 25 basis points and comments from Fed Chairman Kevin Warsh's press conference. ## Dow, S&P 500, Nasdaq little changed as Fed projections show 2 more hikes next year. ## Stocks move lower as Fed's dot plot shows at least 2 more hikes next year. Stocks moved lower on Wednesday as investors parsed the Fed's dot plot projection, which showed at least two more rate increases in 2027. The Federal Reserve decided to increase the Fed Funds rate by 25 basis points at its last policy meeting of the year on Wednesday.\nSource: https://financ\nSource IDs: src_472029c2f1, src_74bfcad192, src_92d20f981f, src_2003dc60cc, src_9072636356, src_e6ce63fea6, src_3791533350",
+  "sector_performance": "[2026-12-10 | 0d ago | TRUSTED] Pergerakan IHSG dan Rekomendasi Saham Hari Ini, Kamis 10 Desember 2026\nSementara di dalam negeri, IHSG disebut tengah membentuk bearish candle dan kembali bergerak di bawah level MA20 pada 5.307. Hal itu terjadi setelah pada perdagangan terakhir Indeks ditutup terkoreksi 1,68% ke 5.262,60.\n\nKondisi teknikal ini disebut mengindikasikan momentum Indeks secara jangka pendek telah mulai melemah. Indeks kini disebut menguji area support 5.250–5.226 yang menjadi zona penting untuk menahan koreksi lanjutan.\n\nBaca Juga [...] \n\n”MACD masih berada di area positif, tetapi histogram mulai menyusut sehingga momentum penguatan perlu diwaspadai. Jika support gagal dipertahankan, tekanan koreksi berpotensi berlanjut. Sementara itu, pemulihan perlu dikonfirmasi dengan kemampuan indeks kembali melewati resistance 5.307–5.340, disertai peningkatan volume transaksi,” tegasnya. [...] \\_\\_\\_\\__\n\nDisclaimer: berita ini tidak bertujuan mengajak membeli atau menjual saham. Keputusan investasi sepenuhnya ada di tangan pembaca. Bisnis.com tidak bertanggung jawab terhadap segala kerugian maupun keuntungan yang timbul dari keputusan investasi pembaca.\n\nIHSG dibuka menguat 0,54% atau 28,63 poin ke level 5.291,23.\n\nTercatat 264 saham menguat, 141 melemah dan 268 saham stagnan.\n\nPada awal sesi perdagangan, indeks komposit bergerak pada rentang 5.262 hingga 5.262\nSource: https://market.bisnis.com/read/20261210/189/2028373/pergerakan-ihsg-dan-rekomendasi-saham-hari-ini-kamis-10-desember-2026\nSource ID: src_973d031960\n\n[Wed, 09 Dec 2026 21:55:05 GMT | freshness: unknown | TRUSTED] Menilik Peluang Santa Claus Rally IHSG Jelang Akhir Tahun, Ini Sentimennya\nPenulis: Muhammad Alief Andri | Editor: Anna Suci Perwitasari\n\nKONTAN.CO.ID - JAKARTA. Peluang terjadinya Santa Claus Rally di pasar saham Indonesia menjelang akhir 2026 masih terbuka. Namun, reli akhir tahun atau penguatan Indeks Harga Saham Gabungan (IHSG) diperkirakan belum tentu berlangsung kuat lantaran aktivitas transaksi yang masih relatif sepi dan tekanan jual investor asing. [...] \"Window dressing dan Santa Claus rally membuat Desember menjadi salah satu bulan terbaik IHSG, dengan catatan penurunan hanya terjadi pada 2022 dan 2024,\" tulis Chory dalam riset BRI Danareksa Sekuritas.\n\nBerdasarkan data historis 2016–2025, return IHSG pada Desember rata-rata mencapai 2,46%, dengan peluang penguatan sebesar 80%. Dalam periode tersebut, penurunan terdalam tercatat sebesar 3,26% pada Desember 2022. [...] PT\nSource IDs: src_973d031960, src_8013122124, src_c63f6c87e6, src_07cb548068, src_a67e01206d",
+  "foreign_flow_raw": "[2026-12-09 | 1d ago | TRUSTED] Dana Asing Kabur Rp197,9 M, Asing Lepas 10 Saham Ini\n# Dana Asing Kabur Rp197,9 M, Asing Lepas 10 Saham Ini\nJakarta, CNBC Indonesia - Indeks Harga Saham Gabungan (IHSG) mengakhiri perdagangan kemarin, Rabu (9/12/2026) di zona merah. IHSG ditutup di level 5.262,60, turun 90,02 poin atau 1,68%. Total volume transaksi perdagangan kemarin mencapai 203,65 juta lot dengan nilai Rp5,89 triliun.\n\nInvestor asing masih melanjutkan aksi jual di pasar saham Indonesia. Pada perdagangan Rabu (9/12/2026) sesi II, investor asing mencatatkan penjualan bersih (net sell) sebesar Rp197,7 miliar. [...] Berdasarkan data SimInvest by Sinarmas Sekuritas, nilai pembelian saham oleh investor asing di seluruh pasar mencapai Rp2,1 triliun. Namun, nilai penjualan tercatat lebih besar, yakni Rp2,3 triliun.\n\nBerikut daftar 10 saham dengan penjualan bersih asing terbesar pada perdagangan 9 Desember 2026 sesi II: [...] Berikut daftar 10 saham dengan penjualan bersih asing terbesar pada perdagangan 9 Desember 2026 sesi II:\n- PT Bumi Resources Tbk. (BUMI): Rp38 miliar.\n- PT Adaro Andalan Indonesia Tbk. (AADI): Rp27 miliar.\n- PT Chandra Asri Pacific Tbk. (TPIA): Rp25 miliar.\n- PT Barito Pacific Tbk. (BRPT): Rp15 miliar.\n- PT Charoen Pokphand Indonesia Tbk. (CPIN): Rp13 miliar.\n(rob/rob)\n\n[\\[Gambas:Video CNBC\\]]()\n\nNext Article Dana Asing Keluar Rp150,24 M di Sesi I, Asing Lepas 10 Saham Ini\nSource: https://www.cnbcindonesia.com/market/20261210064236-17-792754/dana-asing-kabur-rp1",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": -0.2239,
+    "raw_figure": "223.87 miliar",
+    "direction": "Sell",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": -0.2239,
+    "all_market_net_trillion": null,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-10",
+    "target_date": "2026-12-10",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-10, target=2026-12-10",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-10, target=2026-12-10",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-10",
+        "retrieved_at": "2026-12-10T18:36:42+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-10",
+        "retrieved_at": "2026-12-10T18:36:43+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-10",
+        "retrieved_at": "2026-12-10T18:36:58+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-10",
+        "retrieved_at": "2026-12-10T18:36:58+07:00",
+        "valid": true
+      }
+    }
+  }
+}

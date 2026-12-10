@@ -1,17 +1,17 @@
 {
   "stats": {
-    "totalRuns": 18,
-    "successfulRuns": 18,
+    "totalRuns": 19,
+    "successfulRuns": 19,
     "failedRuns": 0,
     "successRate": "100.0",
-    "avgDurationMs": 69152,
-    "runsToday": 1
+    "avgDurationMs": 66733,
+    "runsToday": 2
   },
   "agentBreakdown": [
     {
       "agent": "evening_reviewer",
-      "total_calls": 9,
-      "avg_duration_ms": 83711.5,
+      "total_calls": 10,
+      "avg_duration_ms": 77660.1,
       "success_rate_pct": 100.0,
       "error_count": 0
     },
@@ -24,6 +24,15 @@
     }
   ],
   "sessions": [
+    {
+      "id": 1,
+      "timestamp": "2026-12-10T18:37:06.073216+07:00",
+      "agent": "evening_reviewer",
+      "model": "llm_client",
+      "success": 1,
+      "error_msg": null,
+      "duration_ms": 23197
+    },
     {
       "id": 1,
       "timestamp": "2026-12-10T07:31:27.962852+07:00",
@@ -187,5 +196,5 @@
       "duration_ms": 43327
     }
   ],
-  "exported_at": "2026-12-10T07:31:27.965086+07:00"
+  "exported_at": "2026-12-10T18:37:06.074953+07:00"
 }

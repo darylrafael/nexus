@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-10",
+  "ihsg_predicted": "Bullish",
+  "ihsg_confidence": 60,
+  "ihsg_actual": "Bullish",
+  "ihsg_actual_pct": 0.95,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Stagnant",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": true,
+  "sector_accuracy": {
+    "Energy": true,
+    "Basic Materials": true,
+    "Technology": false,
+    "Infrastructure & Transportation": null,
+    "Financials": null,
+    "Consumer Goods": null
+  },
+  "error_rate_pct": 10,
+  "accuracy_score": 90,
+  "rca_unanticipated": [
+    "Pengamanan demonstrasi Hari HAM Internasional di Jakarta dengan mengerahkan 6.653 personel Polri",
+    "Keputusan suku bunga The Fed yang menaikkan suku bunga sebesar 25 bps dengan dot plot 2 kenaikan lagi di 2027"
+  ],
+  "rca_overestimated": [
+    "Tekanan jual investor asing jangka pendek yang tidak menghalangi IHSG untuk rebound 0,95%"
+  ],
+  "rca_underestimated": [
+    "Momentum penguatan komoditas energi dan batu bara global yang mendorong sektor energi"
+  ],
+  "rca_info_delay": [
+    "Rilis keputusan FOMC dan proyeksi suku bunga The Fed yang baru dipublikasikan menjelang perdagangan global tutup"
+  ],
+  "rca_inverse_correlation": [
+    "Brief mengantisipasi pelemahan lanjutan akibat tekanan jual asing, namun IHSG justru berbalik menguat 0,95% ke level 5312,35 didorong aksi beli selektif."
+  ],
+  "lessons": [
+    "Ketika IHSG diproyeksikan Bullish di tengah kelesuan likuiditas, tetapi The Fed memutuskan kenaikan suku bunga 25 bps, maka IHSG tetap mampu menguat 0,95% atau naik 49,8 poin ke level 5312,35.",
+    "Ketika asing mencatatkan aliran dana yang stagnan/keluar, tetapi sektor energi didukung kenaikan harga batu bara 0,95%, maka sektor energi berhasil menjadi penopang utama penguatan indeks."
+  ],
+  "summary": "Prediksi IHSG Bullish terbukti akurat dengan indeks ditutup menguat 0,95% ke level 5312,35, meskipun dibayangi oleh kelesuan likuiditas pasar dan dinamika kebijakan suku bunga global.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18365.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 82.2,
+      "previous_close": 82.01,
+      "change_pct": 0.23,
+      "signal": "Up",
+      "retrieved_at": "2026-12-10T18:36:43+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-10"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 90.01,
+      "previous_close": 89.7,
+      "change_pct": 0.35,
+      "signal": "Up",
+      "retrieved_at": "2026-12-10T18:36:43+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-10"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.62,
+      "previous_close": 3.65,
+      "change_pct": -0.74,
+      "signal": "Down",
+      "retrieved_at": "2026-12-10T18:36:43+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-10"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": 159.0,
+      "change_pct": 0.95,
+      "signal": "Up",
+      "source": "tavily_web",
+      "raw": "[Thu, 10 Dec 2026 01:00:00 GMT | freshness: unknown | STANDARD] Harga Batu Bara Menguat di Tengah Stagnasi Impor China\nHarga batu bara Newcastle kontrak Desember 2026 naik 0,95% menjadi US$ 159 per ton. Kontrak Newcastle Januari 2027 juga meningkat US$ 0,1 menjadi US$ 152,95\nSource: https://demokratis.co.id/harga-batubara-impor-china\nSource ID: src_35f7147ab9\n\nSource IDs: src_35f7147ab9",
+      "source_ids": [
+        "src_35f7147ab9"
+      ],
+      "parse_confidence": "high",
+      "retrieved_at": "2026-12-10T18:36:45+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-10 | 0d ago | TRUSTED] Global Oil Price Drops to US$ 89.42 per Barrel (Thursday, 10 December 2026)\nMarket\n\n# Global Oil Price Drops to US$ 89.42 per Barrel (Thursday, 10 December 2026)\n\n1\n\nAgus Dwi Darmawan10/12/2026 09:34 WIB\n\nGlobal crude oil price is declining in trading on Thursday, 10 December 2026 at 09.05 WIB.\n\nBrent Oil Price Development Over the Last Three Months\n- A Font Kecil\n- A Font Sedang\n- A Font Besar\ndataboks logo\n- A Small\n- A Medium\n- A Bigger [...] \nMeanwhile, West Texas Intermediate (WTI) crude oil is traded at US$ 81.78 per barrel, down 0.28 percent. Citing Inves\nSource IDs: src_b1add37265, src_a318bd5a83, src_a329c9cbe9, src_c01c0becd2, src_f10dfdb9e8",
+      "source_ids": [
+        "src_b1add37265",
+        "src_a318bd5a83",
+        "src_a329c9cbe9",
+        "src_c01c0becd2",
+        "src_f10dfdb9e8"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-10T18:36:47+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": 15365.0,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-09 | 1d ago | TRUSTED] Nickel Commodity Price for 3-Month Forward Contract Rises to US$15,365 /Ton (Wednesday, 09 December 2026)\n# Nickel Commodity Price for 3-Month Forward Contract Rises to US$15,365 /Ton (Wednesday, 09 December 2026)\n#### What is Nickel and Why is its Price Monitored?\n\nNickel is a metal traded with reference to the London Metal Exchange (LME), and is a strategic raw material for batteries and stainless steel. Indonesia holds the world's largest nickel reserves and production, so domestic policies directly impact global prices. [...] \n\n#### Why Can Nickel Prices Ris\nSource IDs: src_5344413958, src_0d1e9eaf8d, src_1302b39b16",
+      "source_ids": [
+        "src_5344413958",
+        "src_0d1e9eaf8d",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-10T18:36:49+07:00"
+    }
+  },
+  "market_regime": "BULLISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-10, target=2026-12-10",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-10, target=2026-12-10",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-10",
+        "retrieved_at": "2026-12-10T18:36:42+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-10",
+        "retrieved_at": "2026-12-10T18:36:43+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-10",
+        "retrieved_at": "2026-12-10T18:36:58+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-10",
+        "retrieved_at": "2026-12-10T18:36:58+07:00",
+        "valid": true
+      }
+    }
+  },
+  "divergence_alert": null,
+  "schema_version": 1
+}
