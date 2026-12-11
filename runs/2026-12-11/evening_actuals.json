@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-11",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_80b894c63a",
+    "src_760b42dd49",
+    "src_f1725d05d9",
+    "src_9006bdee94",
+    "src_4fa118764c",
+    "src_7e3386989d",
+    "src_1302b39b16",
+    "src_cdbd9a8ad0",
+    "src_ee23b17fca",
+    "src_5955aa5e5e",
+    "src_9d92e653bb",
+    "src_f94a10b2c2",
+    "src_3531b0e70f",
+    "src_c75ef9a995",
+    "src_8c3863b599"
+  ],
+  "target_date": "2026-12-11",
+  "ihsg": {
+    "status": "ok",
+    "close": 5194.49,
+    "prev": 5312.35,
+    "change_pct": -2.22,
+    "change_pts": -117.86,
+    "signal": "Bearish",
+    "open": 5272.48,
+    "high": 5277.77,
+    "low": 5190.0,
+    "volume": 0,
+    "candle_date": "2026-12-11",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-11T19:22:25+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18400.0,
+    "prev": 18364.0,
+    "change_pct": 0.196,
+    "signal": "Weakened",
+    "candle_date": "2026-12-11",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-11T19:22:25+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5194.49,
+  "ihsg_prev": 5312.35,
+  "ihsg_change_pct": -2.22,
+  "ihsg_change_pts": -117.86,
+  "ihsg_signal": "Bearish",
+  "ihsg_open": 5272.48,
+  "ihsg_high": 5277.77,
+  "ihsg_low": 5190.0,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 88.59,
+  "dynamic_s1": 5105.9,
+  "dynamic_r1": 5283.08,
+  "dynamic_s2": 5017.31,
+  "dynamic_r2": 5371.67,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-11T19:22:25+07:00",
+  "usdidr_rate": 18400.0,
+  "usdidr_prev": 18364.0,
+  "usdidr_change_pct": 0.196,
+  "rupiah_signal": "Weakened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-11T19:22:25+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 77.17,
+      "previous_close": 81.91,
+      "change_pct": -5.79,
+      "signal": "Down",
+      "retrieved_at": "2026-12-11T19:22:25+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-11"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 83.31,
+      "previous_close": 90.18,
+      "change_pct": -7.62,
+      "signal": "Down",
+      "retrieved_at": "2026-12-11T19:22:25+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-11"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.94,
+      "previous_close": 3.97,
+      "change_pct": -0.83,
+      "signal": "Down",
+      "retrieved_at": "2026-12-11T19:22:25+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-11"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-11 | 0d ago | TRUSTED] RI Tekan Produksi Batu Bara 2027, Harga Belum Tentu Bisa Bullish - Energi\n# RI Tekan Produksi Batu Bara 2027, Harga Belum Tentu Bisa Bullish\n#### KOMODITAS TAMBANG\n\n##### Redaksi\n\n##### 11 December 2026 10:50\n\nAktivitas angkut batu bara. (Dok abm-investama.com)\n\nBloomberg Technoz, Jakarta – Asosiasi Pertambangan Batubara Indonesia (APBI) berpendapat rencana pengetatan produksi batu bara Indonesia pada 2027 belum tentu serta-merta dapat mengerek harga komoditas tersebut tahun depan. [...] Direktur Eksekutif APBI Gita Mahyarani mengatakan pergerakan harga batu bar\nSource IDs: src_80b894c63a",
+      "source_ids": [
+        "src_80b894c63a"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-11T19:22:28+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-11 | 0d ago | STANDARD] 🔥 PROMO GLATRA GROUP - VALID 11 DES 2026 1. PFAD - Palm Fatty Acid Distillate PFAD kualitas premium untuk Oleo, Bioenergy & Food Industry. COA: FFA 81.7% | TFM 98.97% | Saponification 208 | Iodine 53.3% | Melting Point 53.0 | Moisture 1.03% Harga FOB: USD 995 / MT Trial Order: Bisa 100 MT 2. RBD PALM OLEIN CP8 & CP10 - Premium Cooking Oil Suplai stabil 2000 MT / Hari, Full Dokumen, Port Belawan & Kuala Tanjung, Include Levi & Duty.\nHome New thread Search Messages Activity Profile Insights Log in More Thread 257 views burhanhvac Book Threads 17h 🔥 PROMO GLATRA G\nSource IDs: src_760b42dd49, src_f1725d05d9, src_9006bdee94, src_4fa118764c",
+      "source_ids": [
+        "src_760b42dd49",
+        "src_f1725d05d9",
+        "src_9006bdee94",
+        "src_4fa118764c"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-11T19:22:30+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-11 | 0d ago | TRUSTED] Kelangkaan Stok Aluminium Kian Parah, LME Lakukan Intervensi Lagi - Energi\n# Kelangkaan Stok Aluminium Kian Parah, LME Lakukan Intervensi Lagi\n#### LOGAM DASAR\n\n##### News\n\n##### 11 December 2026 09:30\n\nAnoda bekas yang membara di bengkel elektrolisis pada pabrik peleburan Aluminum Dunkerque SAS di Dunkirk, Prancis./Bloomberg-Nathan Laine\n\nMark Burton dan Jack Farchy - Bloomberg News [...] Mulai Jumat (11/12/2026), pemegang posisi beli (long position) dalam kontrak aluminium untuk bulan terdekat—yang setara dengan 30% atau lebih dari total persediaan—akan diwaji\nSource IDs: src_7e3386989d, src_1302b39b16",
+      "source_ids": [
+        "src_7e3386989d",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-11T19:22:32+07:00"
+    }
+  },
+  "top_movers": "[Fri, 11 Dec 2026 05:00:00 GMT | freshness: unknown | TRUSTED] IHSG Jatuh 1,74% di Sesi I, Ada Transaksi Crossing Jumbo di ...\nDaftar saham top gainers: · PT Jhonlin Agro Raya Tbk (JARR) naik 17,26% ke Rp 2.650. · PT Dana Brata Luhur Tbk (TEBE) naik 11,11% ke Rp 1.950. · PT Fast Food\nSource: https://katadata.co.id/finansial/bursa/6b1b89ff6cf2e/ihsg-jatuh-1-74-di-sesi-i-ada-transaksi-crossing-jumbo-di-saham-soho\nSource ID: src_cdbd9a8ad0\n\n[2026-12-11 | 0d ago | STANDARD] Sat Set Cuan (@satsetcuan) • Threads, Say more\nHome New thread Search Messages Activity Profile Insights Log in More satsetcuan Sat Set Cuan satsetcuan JOIN CLASS & SAT SET PREMIUM ada di ig @ satsetcuan 4,584 followers Follow Mention Threads Replies Media Reposts satsetcuan IHSG 1h MARKET CLOSE | SAT SET CUAN Jumat, 11 Desember 2026 IHSG ANJLOK 2,22%, TUTUP DI BAWAH 5.200 📊 IHSG ditutup di 5.194,49 (−117,87 poin / −2,22%). Dalam sepekan, IHSG terkoreksi 4%. Nilai transaksi Rp9,56 T. Sebanyak 554 saham turun dan hanya 128 yang naik. [...] Tidak ada sektor yang menguat. Energy (−2,66%), Technology (−2,36%), dan Basic Materials (−2,29%) jadi yang terlemah. 🌏 Asing mencatat net sell sekitar Rp1,05 T, yang diserap oleh pembelian investor lokal. Translate 1 2 satsetcuan IHSG 1h Top Net Foreign Buy: BBCA · TLKM · MEDC Top Net Foreign Sell: BMRI Rp302 M · BBRI Rp276 M · BRMS Rp97 M · BREN Rp70 M · BUMI Rp38 M 🌐 Bursa Asia kompak melemah, dengan Nikkei turun 3,76%. [...] Keputusan investasi sepenuhnya menjadi tanggung jawab masing-masing investor. #satsetcuan #ipo2026 #sahamipo #edukasisaham #investasisaham Translate 1 satsetcuan IHSG 4h market sesi 2 kalian udah risk off atau justru lagi mantau sektor tertentu? 🤔🤔 sambil menunggu pengumuman cawapres ya Translate satsetcuan IHSG 1d MIDDAY UPDATE | SAT SET CUAN Kamis, 10 Desember 2026 IHSG REBOUND KE 5.287, ASING MASIH NET SELL 📊 IHSG menutup sesi I di 5.287,65 (+25,06 poin / +0,48%).\nSource: https://www.threads.com/@satsetcuan\nSource ID: src_ee23b17fca\n\nSource IDs: src_cdbd9a8ad0, src_ee23b17fca",
+  "sector_performance": "[2026-12-11 | 0d ago | TRUSTED] Rekomendasi Saham dan Pergerakan IHSG Hari Ini Jumat 11 Desember 2026\nBisnis.com, JAKARTA — Sejumlah analis memperkirakan pergerakan indeks harga saham gabungan (IHSG) hari ini dan memberi rekomendasi saham unggulan pada perdagangan, Jumat (11/12/2026).\n\nBerdasarkan data Bursa Efek Indonesia (BEI), Kamis (10/12/2026), IHSG ditutup menguat 0,95% atau 49,75 poin menuju level 5.312,35. Indeks komposit kemarin bergerak pada level terendah 5.237,88 dan menyentuh posisi tertingginya di 5.319,52. [...] Tercatat, sebanyak 391 saham menguat, lalu 239 saham turun, dan 199 saham stagnan. Sementara itu, kapitalisasi pasar mencapai Rp8.959,27 triliun.\n\nSaham berkapitalisasi jumbo yang menguat dipimpin oleh PT Barito Renewables Energy Tbk. (BREN) sebesar 5,95% ke Rp2.850 dan PT Bayan Resources Tbk. (BYAN) membukukan kenaikan 4,44% ke Rp9.400 per saham. [...] Saham PT Bank Central Asia Tbk. (BBCA) turut meningkat sebesar 2,55% menjadi Rp6.025, sementara saham PT Astra International Tbk. (ASII) membukukan pertumbuhan sebesar 1,79% ke Rp5.675 per saham.\n\nSebelumnya, IHSG parkir di zona hijau dengan penguatan sebesar 0,48% ke level 5.288 pada akhir perdagangan sesi I. Kondisi tersebut membalikkan koreksi yang dialami indeks komposit pada perdagangan sebelumnya.\n\nBaca Juga\nSource: https://market.bisnis.com/read/20261211/7/2028664/rekomendasi-saham-dan-pergerakan-ihsg-hari-ini-jumat-11-desember-2026\nSource ID: src_5955aa5e5e\n\n[2026-12-11 | 0d ago | TRUSTED] Ringkasan Saham\nBatalkan 11 Desember 2026|07:00. Ringkasan Perdagangan Ringkasan Saham Ringkasan. Sort table by Tertinggi in descending order … 1 AADI 9.475 9.075 9.100 325 11\nSource: https://www.idx.co.id/id/data-pasar/ringkasan-perdagangan/ringkasan-saham\nSource ID: src_9d92e653bb\n\n[Thu, 10 Dec 2026 15:55:28 GMT | freshness: unknown | TRUSTED] IHSG Rebound ke 5.312, Kamis (10/12), Cermati Saham Net Buy Terbesar Asing\nReporter: Noverius Laoli | Editor: Noverius Laoli\n\nKONTAN.CO.ID - JAKARTA. Indeks Harga Saham Gabungan (IHSG) akhirnya kembali menguat setelah terkoreksi selama enam hari perdagangan berturut-turut.\n\nPada penutupan perdagangan Kamis (10/12/2026), IHSG melesat 0,95% ke level 5.312,35.\n\nMengutip data Bursa Efek Indonesia (BEI) melalui RTI Business, penguatan IHSG ditopang oleh mayoritas indeks sektoral yang bergerak di zona hijau. [...] Sektor perindustrian memimpin kenaikan sebesar 1,98%, disusul sektor infrastruktur yang menguat 1,55% dan energi naik 1,28%.\n\nBaca Juga: IHSG Me\nSource IDs: src_5955aa5e5e, src_9d92e653bb, src_f94a10b2c2, src_3531b0e70f",
+  "foreign_flow_raw": "[Fri, 11 Dec 2026 05:00:00 GMT | freshness: unknown | TRUSTED] Dana Asing Kabur Rp2,4 T, Tapi Asing Borong 10 Saham Ini di Sesi I\nIHSG turun 1,74% di sesi I perdagangan, dipicu tekanan jual asing Rp2,4 triliun. Meski begitu, beberapa saham diminati investor asing.\nSource: https://www.cnbcindonesia.com/market/20261211124402-17-793273/dana-asing-kabur-rp24-t-tapi-asing-borong-10-saham-ini-di-sesi-i\nSource ID: src_c75ef9a995\n\n[Fri, 11 Dec 2026 02:00:00 GMT | freshness: unknown | STANDARD] Cek 6 Rekomendasi Saham dari BNI Sekuritas untuk Perdagangan ...\nIHSG ditutup naik 0,95%, disertai dengan net sell asing sekitar Rp180 miliar. investor asing adalah BMRI, BBRI, BREN, AADI, dan ANTM.\nSource: https://www.tradingview.com/news/kontan:b2d72f50d87ea:0\nSource ID: src_8c3863b599\n\nSource IDs: src_c75ef9a995, src_8c3863b599",
+  "foreign_flow": {
+    "signal": "Unknown",
+    "net_trillion": null,
+    "raw_figure": null,
+    "reason": "no_matching_date",
+    "matched_date": null,
+    "target_date": "2026-12-11",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Unknown",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=none, target=2026-12-11",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=none, target=2026-12-11",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-11",
+        "retrieved_at": "2026-12-11T19:22:25+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-11",
+        "retrieved_at": "2026-12-11T19:22:25+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-11",
+        "retrieved_at": "2026-12-11T19:22:37+07:00",
+        "valid": false,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-11",
+        "retrieved_at": "2026-12-11T19:22:37+07:00",
+        "valid": true
+      }
+    }
+  }
+}

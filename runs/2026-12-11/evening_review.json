@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-11",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 65,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -2.22,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Distribution",
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
+  "sector_accuracy": {
+    "Industrial / Infrastructure": null,
+    "Energy / Basic Materials": null,
+    "Banking": null
+  },
+  "error_rate_pct": 0,
+  "accuracy_score": 100,
+  "rca_unanticipated": [
+    "Asian stocks sliding heavily on AI jitters and regional tech sell-off, with Nikkei dropping 3.76%"
+  ],
+  "rca_overestimated": [
+    "Short-term technical rebound potential following the previous day's gain"
+  ],
+  "rca_underestimated": [
+    "Persistent foreign capital outflow reaching Rp1,05 triliun to Rp2,4 triliun intraday, accelerating the index drop"
+  ],
+  "rca_info_delay": [
+    "AI jitters impacting global and regional tech stocks causing broad Asia-wide weakness"
+  ],
+  "rca_inverse_correlation": [],
+  "lessons": [
+    "Ketika sektor energi dan basic materials diantisipasi melemah, tetapi aksi jual asing meluas di berbagai sektor utama, maka sektor Energy terkoreksi 2,66% dan Basic Materials terkoreksi 2,29% tanpa ada sektor yang mencatat penguatan."
+  ],
+  "summary": "Morning predictions correctly anticipated a Bearish IHSG and foreign distribution amid Rupiah and Fed pressures, but underestimated the magnitude of the fall driven by heavy foreign net sells and regional AI jitters, causing IHSG to plunge 2.22% to close below 5,200.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18400.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 77.17,
+      "previous_close": 81.91,
+      "change_pct": -5.79,
+      "signal": "Down",
+      "retrieved_at": "2026-12-11T19:22:25+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-11"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 83.31,
+      "previous_close": 90.18,
+      "change_pct": -7.62,
+      "signal": "Down",
+      "retrieved_at": "2026-12-11T19:22:25+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-11"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.94,
+      "previous_close": 3.97,
+      "change_pct": -0.83,
+      "signal": "Down",
+      "retrieved_at": "2026-12-11T19:22:25+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-11"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-11 | 0d ago | TRUSTED] RI Tekan Produksi Batu Bara 2027, Harga Belum Tentu Bisa Bullish - Energi\n# RI Tekan Produksi Batu Bara 2027, Harga Belum Tentu Bisa Bullish\n#### KOMODITAS TAMBANG\n\n##### Redaksi\n\n##### 11 December 2026 10:50\n\nAktivitas angkut batu bara. (Dok abm-investama.com)\n\nBloomberg Technoz, Jakarta – Asosiasi Pertambangan Batubara Indonesia (APBI) berpendapat rencana pengetatan produksi batu bara Indonesia pada 2027 belum tentu serta-merta dapat mengerek harga komoditas tersebut tahun depan. [...] Direktur Eksekutif APBI Gita Mahyarani mengatakan pergerakan harga batu bar\nSource IDs: src_80b894c63a",
+      "source_ids": [
+        "src_80b894c63a"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-11T19:22:28+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-11 | 0d ago | STANDARD] 🔥 PROMO GLATRA GROUP - VALID 11 DES 2026 1. PFAD - Palm Fatty Acid Distillate PFAD kualitas premium untuk Oleo, Bioenergy & Food Industry. COA: FFA 81.7% | TFM 98.97% | Saponification 208 | Iodine 53.3% | Melting Point 53.0 | Moisture 1.03% Harga FOB: USD 995 / MT Trial Order: Bisa 100 MT 2. RBD PALM OLEIN CP8 & CP10 - Premium Cooking Oil Suplai stabil 2000 MT / Hari, Full Dokumen, Port Belawan & Kuala Tanjung, Include Levi & Duty.\nHome New thread Search Messages Activity Profile Insights Log in More Thread 257 views burhanhvac Book Threads 17h 🔥 PROMO GLATRA G\nSource IDs: src_760b42dd49, src_f1725d05d9, src_9006bdee94, src_4fa118764c",
+      "source_ids": [
+        "src_760b42dd49",
+        "src_f1725d05d9",
+        "src_9006bdee94",
+        "src_4fa118764c"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-11T19:22:30+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-11 | 0d ago | TRUSTED] Kelangkaan Stok Aluminium Kian Parah, LME Lakukan Intervensi Lagi - Energi\n# Kelangkaan Stok Aluminium Kian Parah, LME Lakukan Intervensi Lagi\n#### LOGAM DASAR\n\n##### News\n\n##### 11 December 2026 09:30\n\nAnoda bekas yang membara di bengkel elektrolisis pada pabrik peleburan Aluminum Dunkerque SAS di Dunkirk, Prancis./Bloomberg-Nathan Laine\n\nMark Burton dan Jack Farchy - Bloomberg News [...] Mulai Jumat (11/12/2026), pemegang posisi beli (long position) dalam kontrak aluminium untuk bulan terdekat—yang setara dengan 30% atau lebih dari total persediaan—akan diwaji\nSource IDs: src_7e3386989d, src_1302b39b16",
+      "source_ids": [
+        "src_7e3386989d",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-11T19:22:32+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=none, target=2026-12-11",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=none, target=2026-12-11",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-11",
+        "retrieved_at": "2026-12-11T19:22:25+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-11",
+        "retrieved_at": "2026-12-11T19:22:25+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-11",
+        "retrieved_at": "2026-12-11T19:22:37+07:00",
+        "valid": false,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-11",
+        "retrieved_at": "2026-12-11T19:22:37+07:00",
+        "valid": true
+      }
+    }
+  },
+  "divergence_alert": null,
+  "schema_version": 1
+}

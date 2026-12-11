@@ -1,5 +1,5 @@
 {
-  "total_sessions": 58,
+  "total_sessions": 59,
   "processed_dates": [
     "2026-09-22",
     "2026-09-23",
@@ -58,50 +58,52 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
+  "rejected_mock_dates": [],
   "is_sample_sufficient": true,
-  "sample_size_n": 58,
+  "sample_size_n": 59,
   "sample_warning": null,
-  "direction_accuracy_pct": 39.7,
-  "direction_correct_count": 23,
-  "direction_scorable_sessions": 58,
+  "direction_accuracy_pct": 40.7,
+  "direction_correct_count": 24,
+  "direction_scorable_sessions": 59,
   "direction_info": {
-    "pct": 39.7,
-    "n": 58,
-    "correct": 23,
-    "label": "n = 58",
+    "pct": 40.7,
+    "n": 59,
+    "correct": 24,
+    "label": "n = 59",
     "is_sufficient": true
   },
   "direction_ci_95": {
-    "lower_pct": 28.1,
-    "upper_pct": 52.5,
+    "lower_pct": 29.1,
+    "upper_pct": 53.4,
     "confidence_level": 0.95
   },
   "baselines": {
-    "always_bearish_pct": 50.0,
-    "always_bearish_count": 29,
-    "always_bearish_total": 58,
-    "always_bullish_pct": 44.8,
+    "always_bearish_pct": 50.8,
+    "always_bearish_count": 30,
+    "always_bearish_total": 59,
+    "always_bullish_pct": 44.1,
     "always_bullish_count": 26,
-    "always_bullish_total": 58,
-    "majority_class_pct": 50.0,
-    "persistence_pct": 50.9,
+    "always_bullish_total": 59,
+    "majority_class_pct": 50.8,
+    "persistence_pct": 50.0,
     "persistence_correct_count": 29,
-    "persistence_scorable_sessions": 57
+    "persistence_scorable_sessions": 58
   },
   "calibration": {
-    "average_stated_confidence_pct": 69.3,
-    "calibrated_confidence_pct": 39.7,
-    "sample_size_n": 58,
+    "average_stated_confidence_pct": 69.2,
+    "calibrated_confidence_pct": 40.7,
+    "sample_size_n": 59,
     "prior_pct": 55.0,
     "prior_strength_n0": 30,
     "empirical_weight": 1.0,
-    "realized_hit_rate_pct": 39.7,
+    "realized_hit_rate_pct": 40.7,
     "status_label": "calibrated",
-    "brier_score": 0.337,
+    "brier_score": 0.3334,
     "brier_interpretation": "Brier score measures probabilistic error (0.0 is perfect, 0.25 is random coin flip).",
-    "confidence_label": "Calibrated confidence (39.7%, n = 58)",
+    "confidence_label": "Calibrated confidence (40.7%, n = 59)",
     "formula": "w * (k / n * 100) + (1 - w) * min(stated_conf, 55.0), where w = min(n / 30, 1.0)"
   },
   "payoff": {
@@ -109,11 +111,11 @@
     "long_only_total_bps": -374.0,
     "long_only_avg_bps": -46.8,
     "long_only_trades": 8,
-    "short_only_total_bps": 1466.0,
-    "short_only_avg_bps": 32.6,
-    "short_only_trades": 45,
+    "short_only_total_bps": 1688.0,
+    "short_only_avg_bps": 36.7,
+    "short_only_trades": 46,
     "short_side_note": "theoretical, not retail-tradable",
-    "long_short_total_bps": 1092.0,
+    "long_short_total_bps": 1314.0,
     "note": "Theoretical index performance before commissions, financing, borrow fees, and execution slippage. Not retail trading returns."
   },
   "flow_accuracy_pct": 61.1,
@@ -136,8 +138,8 @@
     "label": "n = 167",
     "is_sufficient": true
   },
-  "rolling_avg_accuracy": 38.9,
-  "rolling_20_accuracy": 44.9,
+  "rolling_avg_accuracy": 39.9,
+  "rolling_20_accuracy": 48.5,
   "all_lessons": [
     "Ketika IHSG diproyeksikan bearish dengan sentimen outflow, tetapi probabilitas kenaikan suku bunga The Fed melonjak ke 71%-72%, maka IHSG tertekan turun -1.69% ke level 6277.04.",
     "Ketika rupiah melemah menembus level kritis dengan USD/IDR di 17878.0 (+0.393%), maka sebanyak 533 saham ditutup melemah di tengah aksi jual institusional domestik.",
@@ -229,7 +231,8 @@
     "Ketika brief memprediksi sektor energi bersifat Bearish, tetapi harga minyak mentah WTI naik 1.01%, maka sektor energi justru berbalik memimpin penguatan pasar sebesar 0.79%.",
     "Ketika brief memperkirakan foreign accumulation, tetapi investor asing melakukan aksi jual bersih yang signifikan pada saham besar seperti BBRI Rp163.4 miliar, maka IHSG tertekan dan ditutup melemah tipis 0.10% di level 5352.62.",
     "Ketika IHSG diproyeksikan Bullish di tengah kelesuan likuiditas, tetapi The Fed memutuskan kenaikan suku bunga 25 bps, maka IHSG tetap mampu menguat 0,95% atau naik 49,8 poin ke level 5312,35.",
-    "Ketika asing mencatatkan aliran dana yang stagnan/keluar, tetapi sektor energi didukung kenaikan harga batu bara 0,95%, maka sektor energi berhasil menjadi penopang utama penguatan indeks."
+    "Ketika asing mencatatkan aliran dana yang stagnan/keluar, tetapi sektor energi didukung kenaikan harga batu bara 0,95%, maka sektor energi berhasil menjadi penopang utama penguatan indeks.",
+    "Ketika sektor energi dan basic materials diantisipasi melemah, tetapi aksi jual asing meluas di berbagai sektor utama, maka sektor Energy terkoreksi 2,66% dan Basic Materials terkoreksi 2,29% tanpa ada sektor yang mencatat penguatan."
   ],
   "missed_factor_counts": {
     "The Fed rate hike probability surge to 71%-72% driven by producer inflation and Brent crude spikes": 1,
@@ -498,12 +501,11 @@
     "Tekanan eksternal dari bursa Asia yang melemah secara masif akibat kekhawatiran sektor teknologi dan prospek investasi AI menjelang keputusan suku bunga The Fed.": 1,
     "Pengamanan demonstrasi Hari HAM Internasional di Jakarta dengan mengerahkan 6.653 personel Polri": 1,
     "Keputusan suku bunga The Fed yang menaikkan suku bunga sebesar 25 bps dengan dot plot 2 kenaikan lagi di 2027": 1,
-    "Momentum penguatan komoditas energi dan batu bara global yang mendorong sektor energi": 1
+    "Momentum penguatan komoditas energi dan batu bara global yang mendorong sektor energi": 1,
+    "Asian stocks sliding heavily on AI jitters and regional tech sell-off, with Nikkei dropping 3.76%": 1,
+    "Persistent foreign capital outflow reaching Rp1,05 triliun to Rp2,4 triliun intraday, accelerating the index drop": 1
   },
-  "last_updated": "2026-12-10",
-  "scoring_version": "2.2.0",
-  "history_rescored_at": "2026-12-10",
-  "history_rescore_note": "Rescored across 58 genuine sessions (2026-09-22 to 2026-12-10) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
+  "last_updated": "2026-12-11",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1879,14 +1881,28 @@
         "BULLISH_TREND"
       ],
       "last_observed": "2026-12-10"
+    },
+    {
+      "id": "rule-92",
+      "rule": "Ketika sektor energi dan basic materials diantisipasi melemah, tetapi aksi jual asing meluas di berbagai sektor utama, maka sektor Energy terkoreksi 2,66% dan Basic Materials terkoreksi 2,29% tanpa ada sektor yang mencatat penguatan.",
+      "status": "ACTIVE",
+      "observed": 1,
+      "validated": 1,
+      "contradicted": 0,
+      "validation_rate": 100.0,
+      "regimes": [
+        "BEARISH_TREND"
+      ],
+      "last_observed": "2026-12-11"
     }
   ],
-  "active_heuristics_count": 33,
+  "active_heuristics_count": 34,
   "superseded_heuristics_count": 0,
   "hypothesis_heuristics_count": 58,
-  "ihsg_accuracy_pct": 39.7,
-  "ihsg_correct_count": 23,
+  "ihsg_accuracy_pct": 40.7,
+  "ihsg_correct_count": 24,
   "ff_accuracy_pct": 61.1,
   "ff_correct_count": 11,
-  "total_accuracy_sum": 2255.0
+  "total_accuracy_sum": 2355.0,
+  "schema_version": 1
 }
