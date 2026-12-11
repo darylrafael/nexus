@@ -95,7 +95,7 @@ TELEGRAM_CHAT_ID=
 
 ## Generated Evaluation Metrics (`scripts/evaluate.py`)
 <!-- METRICS:START -->
-**Canonical Artifact Summary** (Scoring Engine `v2.2.0`, Rescored `2026-12-10`, Verified Runs: **58**, Scored Reviews: **n=58**, Unreviewed Pending: **0**)
+**Canonical Artifact Summary** (Scoring Engine `v2.2.0`, Rescored `2026-12-10`, Verified Runs: **59**, Scored Reviews: **n=58**, Unreviewed Pending: **1**)
 
 ### TABLE 1: HEADLINE DIRECTION TRACK RECORD & UNCERTAINTY
 | Metric | Realized Value | Statistical Note / Wilson 95% CI |
