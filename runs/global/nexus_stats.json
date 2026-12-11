@@ -61,7 +61,6 @@
     "2026-12-10",
     "2026-12-11"
   ],
-  "rejected_mock_dates": [],
   "is_sample_sufficient": true,
   "sample_size_n": 59,
   "sample_warning": null,
@@ -506,6 +505,9 @@
     "Persistent foreign capital outflow reaching Rp1,05 triliun to Rp2,4 triliun intraday, accelerating the index drop": 1
   },
   "last_updated": "2026-12-11",
+  "scoring_version": "2.2.0",
+  "history_rescored_at": "2026-12-11",
+  "history_rescore_note": "Rescored across 59 genuine sessions (2026-09-22 to 2026-12-11) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1903,6 +1905,5 @@
   "ihsg_correct_count": 24,
   "ff_accuracy_pct": 61.1,
   "ff_correct_count": 11,
-  "total_accuracy_sum": 2355.0,
-  "schema_version": 1
+  "total_accuracy_sum": 2355.0
 }

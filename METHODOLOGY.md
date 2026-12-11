@@ -134,47 +134,47 @@ $$\text{Brier} = \frac{1}{n} \sum_{t=1}^{n} \left(\frac{C_{\text{stated}, t}}{10
 ## 8. Tabel Evaluasi Kuantitatif Kanonikal (`scripts/evaluate.py`)
 
 <!-- METRICS:START -->
-**Canonical Artifact Summary** (Scoring Engine `v2.2.0`, Rescored `2026-12-10`, Verified Runs: **59**, Scored Reviews: **n=58**, Unreviewed Pending: **1**)
+**Canonical Artifact Summary** (Scoring Engine `v2.2.0`, Rescored `2026-12-11`, Verified Runs: **59**, Scored Reviews: **n=59**, Unreviewed Pending: **0**)
 
 ### TABLE 1: HEADLINE DIRECTION TRACK RECORD & UNCERTAINTY
 | Metric | Realized Value | Statistical Note / Wilson 95% CI |
 | :--- | :--- | :--- |
-| Scored Sessions (n) | **58** | Sufficient (n >= 30) |
-| Direction Hit Rate | **39.7%** (23/58) | 95% Wilson CI: [28.1%, 52.5%] |
-| Rolling Accuracy | **38.9%** | Trailing dynamic 50/30/20 attribution average |
+| Scored Sessions (n) | **59** | Sufficient (n >= 30) |
+| Direction Hit Rate | **40.7%** (24/59) | 95% Wilson CI: [29.1%, 53.4%] |
+| Rolling Accuracy | **39.9%** | Trailing dynamic 50/30/20 attribution average |
 
 ### TABLE 2: EMPIRICAL NAIVE BASELINES COMPARISON
 | Strategy / Baseline | Accuracy (Hits/n) | Delta vs Nexus Model | Buy-Side Assessment |
 | :--- | :--- | :--- | :--- |
-| **Nexus Multi-Agent Model** | **39.7%** (23/58) | 0.0% | Active directional thesis |
-| Always-Bearish (Down Only) | **50.0%** (29/58) | +10.3% | Outperforms model due to prevailing market downtrend |
-| Persistence (Repeat T-1) | **50.9%** (29/57) | +11.2% | Exploits directional momentum across consecutive sessions |
-| Always-Bullish (Up Only) | **44.8%** (26/58) | +5.1% | Passive long bias leads model in current sample |
+| **Nexus Multi-Agent Model** | **40.7%** (24/59) | 0.0% | Active directional thesis |
+| Always-Bearish (Down Only) | **50.8%** (30/59) | +10.1% | Outperforms model due to prevailing market downtrend |
+| Persistence (Repeat T-1) | **50.0%** (29/58) | +9.3% | Exploits directional momentum across consecutive sessions |
+| Always-Bullish (Up Only) | **44.1%** (26/59) | +3.4% | Passive long bias leads model in current sample |
 
 ### TABLE 3: PIPELINE SUB-COMPONENT SCORING BREAKDOWN
 | Component | Nominal Weight | Scorable (n) | Realized Hit Rate | Institutional Interpretation |
 | :--- | :--- | :--- | :--- | :--- |
-| IHSG Direction | 50% | n = 58 | 39.7% (23/58) | Primary directional bias (Bullish/Bearish/Neutral ±0.20% band) |
+| IHSG Direction | 50% | n = 59 | 40.7% (24/59) | Primary directional bias (Bullish/Bearish/Neutral ±0.20% band) |
 | Sector Breakdown | 30% | n = 167 | 43.1% (72/167) | Evaluated across 11 IDX-IC closing returns; midday snapshots rejected |
 | Foreign Flow | 20% | n = 18 | n = 18, sample too small | Suppressed from scoring when scorable n < 5; treated as institutional context |
 
 ### TABLE 4: PROBABILISTIC CONFIDENCE CALIBRATION & BRIER SCORE
 | Calibration Metric | Measured Value | Plain Language Buy-Side Interpretation |
 | :--- | :--- | :--- |
-| Model Stated Confidence (Uncalibrated) | **69.3%** | Raw uncalibrated LLM confidence output across n=58 scored sessions |
-| Realized Direction Hit Rate | **39.7%** | Actual empirical accuracy (23/58 scored sessions) |
-| Calibrated Confidence (Shrinkage) | **39.7%** (n=58, illustrative shrinkage estimate) | Bayesian shrinkage with prior strength N0=30 and prior cap 55.0% |
-| Brier Score | **0.3370** | Probabilistic error (0.00 = perfect, 0.25 = random coin toss, >0.25 = overconfident) |
+| Model Stated Confidence (Uncalibrated) | **69.2%** | Raw uncalibrated LLM confidence output across n=59 scored sessions |
+| Realized Direction Hit Rate | **40.7%** | Actual empirical accuracy (24/59 scored sessions) |
+| Calibrated Confidence (Shrinkage) | **40.7%** (n=59, illustrative shrinkage estimate) | Bayesian shrinkage with prior strength N0=30 and prior cap 55.0% |
+| Brier Score | **0.3334** | Probabilistic error (0.00 = perfect, 0.25 = random coin toss, >0.25 = overconfident) |
 
 ### TABLE 5: ECONOMIC PAYOFF STRUCTURE (BASIS POINTS)
 | Strategy Portfolio | Realized Payoff (bps) | Trade Count | Tradability / Practical Feasibility |
 | :--- | :--- | :--- | :--- |
 | **Long-Only (Headline Payoff)** | **-374.0 bps** | 8 calls | Realizable long exposure on retail Indonesian brokerage accounts |
-| Short-Side Payoff | **+1466.0 bps** | 45 calls | **Theoretical only; not retail-tradable on IDX cash index** |
-| Combined Theoretical Long/Short | **+1092.0 bps** | 53 calls | Pure hypothetical synthetic index return before borrow fees and slippage |
+| Short-Side Payoff | **+1688.0 bps** | 46 calls | **Theoretical only; not retail-tradable on IDX cash index** |
+| Combined Theoretical Long/Short | **+1314.0 bps** | 54 calls | Pure hypothetical synthetic index return before borrow fees and slippage |
 
 ### TABLE 6: SELF-LEARNING LOOP HYGIENE & QUARANTINE AUDIT
-- Valid Injected Lessons: **91** (sanitized, validated against stored actuals, genuine data_quality-passing sessions only)
+- Valid Injected Lessons: **92** (sanitized, validated against stored actuals, genuine data_quality-passing sessions only)
 - Quarantined / Rejected Lessons: **38** (prevented from corrupting future pre-market intelligence)
 
 | Session Date | Quarantine Reason | Sample Quarantined Content |
