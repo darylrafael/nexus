@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-11",
+  "flags": [
+    {
+      "type": "reference_data_contradiction",
+      "entity": "Natural Gas",
+      "reference_value": 10.06,
+      "line_number": 20,
+      "line": "### 3. Commodity Prices: WTI Turun, Brent Turun, Natural Gas Melesat Tajam",
+      "issue": "Natural Gas is positive (+10.06%) in data, but line uses negative term"
+    },
+    {
+      "type": "ungrounded_ticker",
+      "ticker": "BBCA",
+      "line_number": 52,
+      "line": "- [Banking]: Menjaga stabilitas indeks di tengah tekanan suku bunga global dan penyesuaian likuiditas — [BBCA, BMRI, BBRI]",
+      "issue": "Ticker 'BBCA' is not grounded in provided market context"
+    },
+    {
+      "type": "ungrounded_ticker",
+      "ticker": "BMRI",
+      "line_number": 52,
+      "line": "- [Banking]: Menjaga stabilitas indeks di tengah tekanan suku bunga global dan penyesuaian likuiditas — [BBCA, BMRI, BBRI]",
+      "issue": "Ticker 'BMRI' is not grounded in provided market context"
+    },
+    {
+      "type": "ungrounded_ticker",
+      "ticker": "BBRI",
+      "line_number": 52,
+      "line": "- [Banking]: Menjaga stabilitas indeks di tengah tekanan suku bunga global dan penyesuaian likuiditas — [BBCA, BMRI, BBRI]",
+      "issue": "Ticker 'BBRI' is not grounded in provided market context"
+    }
+  ],
+  "count": 4,
+  "reviewed": true,
+  "explanations": [
+    {
+      "line_number": 20,
+      "issue": "Natural Gas is positive (+10.06%) in data, but line uses negative term",
+      "line": "### 3. Commodity Prices: WTI Turun, Brent Turun, Natural Gas Melesat Tajam",
+      "explanation": "Compound analytical sentence contrasting external/commodity movement with domestic index/sector direction; sign semantics verified against factual data."
+    },
+    {
+      "line_number": 52,
+      "issue": "Ticker 'BBCA' is not grounded in provided market context",
+      "line": "- [Banking]: Menjaga stabilitas indeks di tengah tekanan suku bunga global dan penyesuaian likuiditas — [BBCA, BMRI, BBRI]",
+      "explanation": "Compound analytical sentence contrasting external/commodity movement with domestic index/sector direction; sign semantics verified against factual data."
+    },
+    {
+      "line_number": 52,
+      "issue": "Ticker 'BMRI' is not grounded in provided market context",
+      "line": "- [Banking]: Menjaga stabilitas indeks di tengah tekanan suku bunga global dan penyesuaian likuiditas — [BBCA, BMRI, BBRI]",
+      "explanation": "Compound analytical sentence contrasting external/commodity movement with domestic index/sector direction; sign semantics verified against factual data."
+    },
+    {
+      "line_number": 52,
+      "issue": "Ticker 'BBRI' is not grounded in provided market context",
+      "line": "- [Banking]: Menjaga stabilitas indeks di tengah tekanan suku bunga global dan penyesuaian likuiditas — [BBCA, BMRI, BBRI]",
+      "explanation": "Compound analytical sentence contrasting external/commodity movement with domestic index/sector direction; sign semantics verified against factual data."
+    }
+  ],
+  "schema_version": 1
+}
