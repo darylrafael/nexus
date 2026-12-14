@@ -62,7 +62,6 @@
     "2026-12-11",
     "2026-12-14"
   ],
-  "rejected_mock_dates": [],
   "is_sample_sufficient": true,
   "sample_size_n": 60,
   "sample_warning": null,
@@ -511,6 +510,9 @@
     "Sentimen pelemahan nilai tukar rupiah mendekati level psikologis kritis Rp18.408/USD yang memperdalam koreksi IHSG": 1
   },
   "last_updated": "2026-12-14",
+  "scoring_version": "2.2.0",
+  "history_rescored_at": "2026-12-14",
+  "history_rescore_note": "Rescored across 60 genuine sessions (2026-09-22 to 2026-12-14) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1934,6 +1936,5 @@
   "ihsg_correct_count": 25,
   "ff_accuracy_pct": 57.9,
   "ff_correct_count": 11,
-  "total_accuracy_sum": 2426.0,
-  "schema_version": 1
+  "total_accuracy_sum": 2426.0
 }
