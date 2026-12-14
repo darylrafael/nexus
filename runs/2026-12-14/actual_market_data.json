@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-14",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_50c341b98d",
+    "src_16d652daf1",
+    "src_4d378c28ef",
+    "src_fee20de0c7",
+    "src_0c2d90721f",
+    "src_611a1dec73",
+    "src_076276ae2c",
+    "src_effc5d16e4",
+    "src_42115f6dbb",
+    "src_4ad624aa5c",
+    "src_1302b39b16",
+    "src_4b76747f4d",
+    "src_391999c4ef",
+    "src_4345ba8367",
+    "src_ec30f67752",
+    "src_0edddaa2e7",
+    "src_e7c53b05b0",
+    "src_56debfc1be",
+    "src_fad723ecb2",
+    "src_1d9b9eadc3",
+    "src_e7c53b05b0",
+    "src_e23706640d"
+  ],
+  "target_date": "2026-12-14",
+  "ihsg": {
+    "status": "ok",
+    "close": 5170.5,
+    "prev": 5194.49,
+    "change_pct": -0.46,
+    "change_pts": -23.99,
+    "signal": "Bearish",
+    "open": 5205.57,
+    "high": 5246.22,
+    "low": 5170.5,
+    "volume": 0,
+    "candle_date": "2026-12-14",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-14T18:04:26+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18408.0,
+    "prev": 18374.0,
+    "change_pct": 0.185,
+    "signal": "Weakened",
+    "candle_date": "2026-12-14",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-14T18:04:26+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5170.5,
+  "ihsg_prev": 5194.49,
+  "ihsg_change_pct": -0.46,
+  "ihsg_change_pts": -23.99,
+  "ihsg_signal": "Bearish",
+  "ihsg_open": 5205.57,
+  "ihsg_high": 5246.22,
+  "ihsg_low": 5170.5,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 85.7,
+  "dynamic_s1": 5084.8,
+  "dynamic_r1": 5256.2,
+  "dynamic_s2": 4999.1,
+  "dynamic_r2": 5341.9,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-14T18:04:26+07:00",
+  "usdidr_rate": 18408.0,
+  "usdidr_prev": 18374.0,
+  "usdidr_change_pct": 0.185,
+  "rupiah_signal": "Weakened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-14T18:04:26+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 78.32,
+      "previous_close": 77.2,
+      "change_pct": 1.45,
+      "signal": "Up",
+      "retrieved_at": "2026-12-14T18:04:26+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-14"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 85.95,
+      "previous_close": 84.77,
+      "change_pct": 1.39,
+      "signal": "Up",
+      "retrieved_at": "2026-12-14T18:04:26+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-14"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.91,
+      "previous_close": 3.97,
+      "change_pct": -1.54,
+      "signal": "Down",
+      "retrieved_at": "2026-12-14T18:04:26+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-14"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-14 | 0d ago | TRUSTED] RI Sulit Dapat Windfall Profit Batu Bara Meski Batasi Kuota 2027 - Energi\n14 December 2026 08:40 ・ level US$457,80/mt ・ 2026 berada di level US$130,81/mt. 2026 tercatat 649,85 juta mt.\nSource: https://www.bloombergtechnoz.com/detail-news/130558/ri-sulit-dapat-windfall-profit-batu-bara-meski-batasi-kuota-2027\nSource ID: src_50c341b98d\n\n[2026-12-14 | 0d ago | STANDARD] Coal & Mining Updates: December 14 2026\nIs a forum for coal industry activists in Indonesia, who have a vision and mission to maintain the sustainability of coal for the future.\nSource: https://apbi\nSource IDs: src_50c341b98d, src_16d652daf1, src_4d378c28ef",
+      "source_ids": [
+        "src_50c341b98d",
+        "src_16d652daf1",
+        "src_4d378c28ef"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-14T18:04:28+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-14 | 0d ago | TRUSTED] Tekanan Produksi Jadi Tantangan Emiten Perkebunan Sawit\n14 Desember 2026. CPO / Palm Oil … harga crude palm oil (CPO) di tahun 2026. Mulai dari Rp20.000/bulan Berlangganan. Rp 55.000 per gram dari harga sebelumnya\nSource: https://insight.kontan.co.id/news/tekanan-produksi-jadi-tantangan-emiten-perkebunan-sawit\nSource ID: src_fee20de0c7\n\n[2026-12-14 | 0d ago | TRUSTED] Prospek Saham Emiten CPO di Tengah Kekhawatiran Dampak El ...\nSenin, 14 Desember 2026 (crude palm oil/CPO) emas Antam ini turun Rp 55.000 per gram dari harga sebelumnya Rp 2.550.000. US$ 52,75 juta\nSource IDs: src_fee20de0c7, src_0c2d90721f, src_611a1dec73, src_076276ae2c, src_effc5d16e4, src_42115f6dbb",
+      "source_ids": [
+        "src_fee20de0c7",
+        "src_0c2d90721f",
+        "src_611a1dec73",
+        "src_076276ae2c",
+        "src_effc5d16e4",
+        "src_42115f6dbb"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-14T18:04:30+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Sun, 13 Dec 2026 22:00:00 GMT | freshness: unknown | TRUSTED] Lead - Price - Chart - Historical Data - News\nLead - data, forecasts, historical chart - was last updated on December 13 of 2026. Lead - Forecast Lead is expected to trade at 1873.83 USD/MT by the end of this quarter, according to Trading Economics global macro models and analysts expectations. Looking forward, we estimate it to trade at 1800.95 in 12 months time. Price Day Month Year Date Coal 159.75 0.75 0.47% 12.14% 46.90% Dec/10 Bitumen 4,087.00 -161.00 -3.79% -6.39% 37.93% Dec/11 Cobalt 49,585.00 0 0% 47.90% -6.07% Dec/10 Lead\nSource IDs: src_4ad624aa5c, src_1302b39b16",
+      "source_ids": [
+        "src_4ad624aa5c",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-14T18:04:34+07:00"
+    }
+  },
+  "top_movers": "[date unknown | freshness: unknown | STANDARD] Asara mendapat komitmen A$20 juta dengan menerbitkan 160 ...\nIHSG Rontok, ADRO Terpukul Telak hingga ARB: IHSG hari ini rontok 1,35% pada sesi I. Saham ADRO terpukul telak hingga membentur ARB dan masuk daftar top losers\nSource: https://www.threads.com/@avenirstrategic.id/post/Dg67tbYFbSq/asara-mendapat-komitmen-a-juta-dengan-menerbitkan-juta-saham-baru-investor-baru\nSource ID: src_4b76747f4d\n\n[Mon, 14 Dec 2026 03:00:00 GMT | freshness: unknown | STANDARD] Wall Street Hari Ini: Nasdaq Menguat 1,09%, Dow Jones Melemah, S&P 500 ...\nBerikut daftar saham dengan kenaikan dan penurunan terbesar berdasarkan data perdagangan Jumat (11/12/2026). Top Gainers Stock Return $AVGO +8.72% $MU +6.62%\nSource: https://ajaib.co.id/belajar/saham-as/wall-street-hari-ini-nasdaq-dow-jones-sp-500-rebound\nSource ID: src_391999c4ef\n\n[Mon, 14 Dec 2026 03:00:00 GMT | freshness: unknown | STANDARD] ETH, UNI, dan XORCL Usai ETF Bitcoin Catat Inflow - Kripto\nFoxy (FOXY) memimpin daftar top gainers dengan penguatan 71,75%, sedangkan Apro (AT) mengalami koreksi terdalam sebesar 58,40%. Berikut daftar top gainers dan\nSource: https://ajaib.co.id/belajar/kripto/rekomendasi-kripto-hari-ini-eth-uni-xorcl-etf-bitcoin-inflow\nSource ID: src_4345ba8367\n\nSource IDs: src_4b76747f4d, src_391999c4ef, src_4345ba8367",
+  "sector_performance": "[Mon, 14 Dec 2026 09:00:00 GMT | freshness: unknown | TRUSTED] IHSG Melemah 0,46% ke 5.170 pada Senin (14/12), MDKA, GOTO, INDY ...\nIndeks Harga Saham Gabungan (IHSG) ditutup melemah 23,98 poin atau 0,46% ke 5.170,50 pada akhir perdagangan Senin (14/12/2026).\nSource: https://investasi.kontan.co.id/news/ihsg-melemah-046-ke-5170-pada-senin-1412-mdka-goto-indy-top-losers-lq45\nSource ID: src_ec30f67752\n\n[Mon, 14 Dec 2026 06:00:00 GMT | freshness: unknown | TRUSTED] Bareksa Insight: IHSG Turun Jelang RDG BI, Emas Pulih, Cek Ini\nBareksa - Indeks Harga Saham Gabungan (IHSG) ditutup turun 2,22% ke 5.194,49 pada Jumat (11/12/2026). Menurut riset Ciptadana Sekuritas, seluruh sektor ditutup\nSource: https://www.bareksa.com/berita/bareksa-insight/2026-12-14/bareksa-insight-ihsg-turun-jelang-rdg-bi-emas-pulih-cek-ini\nSource ID: src_0edddaa2e7\n\n[2026-12-14 | 0d ago | STANDARD] Cermati Invest Weekly Update 14 Desember 2026\nIHSG & Arus Dana Asing: Sepanjang pekan 7–11 Desember 2026, IHSG terkoreksi tajam -4.00% WoW ke level 5.194,49 (anjlok -2.22% pada Jumat dengan seluruh sektor\nSource: https://invest.cermati.com/artikel/cermati-invest-weekly-update-14-desember-2026\nSource ID: src_e7c53b05b0\n\n[Mon, 14 Dec 2026 10:00:00 GMT | freshness: unknown | STANDARD] IHSG turun 0,46% ke 5.170,5; analis memperkirak...\nIHSG turun 0,46% atau 23,99 poin ke 5.170,5 pada Senin, 14 Desember, dengan nilai transaksi Rp6,79 triliun. Analis Phintraco Sekuritas menyebut pelebaran\nSource: https://pluang.com/news-feed/ihsg-melemah-dibayangi-defisit-apbn-dan-sinyal-bi-rate\nSource ID: src_56debfc1be\n\n[Mon, 14 Dec 2026 09:00:00 GMT | freshness: unknown | STANDARD] Santa Claus Rally 2026: Apa Itu dan Peluangnya di IHSG\nDesember 2026 justru dibuka dengan tekanan. IHSG turun enam hari beruntun hingga 9 Desember, sempat rebound pada 10 Desember, lalu anjlok 2,22% ke 5.194,49 pada\nSource: https://www.maybanktrade.co.id/berita/santa-claus-rally-2026-apa-itu-dan-peluangnya-di-ihsg\nSource ID: src_fad723ecb2\n\nSource IDs: src_ec30f67752, src_0edddaa2e7, src_e7c53b05b0, src_56debfc1be, src_fad723ecb2",
+  "foreign_flow_raw": "[2026-12-14 | 0d ago | TRUSTED] IHSG Hijau Tapi Asing Buang 10 Saham Ini, BCA Paling Banyak ...\nIHSG naik tipis 0,01% di level 5.195,22 pada 14 Desember 2026. Investor asing mencatat net buy Rp43 miliar.\nSource: https://www.cnbcindonesia.com/market/20261214133335-17-793988/ihsg-hijau-tapi-asing-buang-10-saham-ini-bca-paling-banyak-dilepas\nSource ID: src_1d9b9eadc3\n\n[2026-12-14 | 0d ago | STANDARD] Cermati Invest Weekly Update 14 Desember 2026\nInvestor asing mencatat net sell besar Rp2,85 triliun pada Jumat (11/12), memperdalam akumulasi net foreign sell sepanjang tahun (YTD) menjadi Rp104,61 triliun.\nSource: https://invest.cermati.com/artikel/cermati-invest-weekly-update-14-desember-2026\nSource ID: src_e7c53b05b0\n\n[Mon, 14 Dec 2026 01:00:00 GMT | freshness: unknown | STANDARD] IHSG Anjlok 4 Persen Sepekan, Net Sell Asing Tembus Rp 104 Triliun\nJika diakumulasikan sepanjang 2026, nilai jual bersih investor asing di pasar saham domestik menyentuh Rp 104,61 triliun. “Pada Jumat, investor asing\nSource: https://money.kompas.com/read/2026/12/14/075150926/ihsg-anjlok-4-persen-sepekan-net-sell-asing-tembus-rp-104-triliun\nSource ID: src_e23706640d\n\nSource IDs: src_1d9b9eadc3, src_e7c53b05b0, src_e23706640d",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": 0.043,
+    "raw_figure": "43 miliar",
+    "direction": "Buy",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": 0.043,
+    "all_market_net_trillion": null,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-14",
+    "target_date": "2026-12-14",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-14, target=2026-12-14",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-14, target=2026-12-14",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-14",
+        "retrieved_at": "2026-12-14T18:04:26+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-14",
+        "retrieved_at": "2026-12-14T18:04:26+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-14",
+        "retrieved_at": "2026-12-14T18:04:40+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-14",
+        "retrieved_at": "2026-12-14T18:04:40+07:00",
+        "valid": true
+      }
+    }
+  }
+}

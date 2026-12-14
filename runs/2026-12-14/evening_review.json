@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-14",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 66,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -0.46,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Distribution",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": false,
+  "sector_accuracy": {
+    "Healthcare": null,
+    "Energy & Basic Materials": null,
+    "Financials": null,
+    "Technology": null,
+    "Telecommunication": null
+  },
+  "error_rate_pct": 29,
+  "accuracy_score": 71,
+  "rca_unanticipated": [
+    "Defisit APBN tercatat sebesar 1,4% terhadap PDB menjelang RDG BI"
+  ],
+  "rca_overestimated": [
+    "Tekanan arus modal keluar asing yang masif secara harian, di mana pasar aktual mencatatkan aliran yang relatif stagnan"
+  ],
+  "rca_underestimated": [
+    "Sentimen pelemahan nilai tukar rupiah mendekati level psikologis kritis Rp18.408/USD yang memperdalam koreksi IHSG"
+  ],
+  "rca_info_delay": [
+    "Rilis berita mengenai defisit APBN dan rincian transaksi harian yang baru terkonfirmasi penuh setelah sesi perdagangan dibuka"
+  ],
+  "rca_inverse_correlation": [
+    "Brief mengasumsikan distribusi asing masif akan memicu kejatuhan tajam, namun IHSG hanya terkoreksi moderat -0,46% ke level 5.170,50 karena pelaku pasar bersikap wait-and-see menjelang RDG BI."
+  ],
+  "lessons": [
+    "Ketika sentimen bearish dan tekanan jual asing diproyeksikan mendominasi, tetapi sikap wait-and-see menjelang RDG BI mendominasi pasar, maka IHSG tetap terkoreksi tipis sebesar -0,46% ke level 5.170,50.",
+    "Ketika pelemahan Rupiah mendekati level kritis Rp18.408,0 terjadi di tengah kekhawatiran defisit APBN 1,4%, maka IHSG tertekan turun 23,98 poin ke 5.170,50."
+  ],
+  "summary": "Prediksi IHSG Bearish terbukti akurat dengan koreksi -0,46% ke level 5.170,50 yang dipicu oleh pelemahan Rupiah ke Rp18.408,0, meskipun asumsi distribusi asing secara masif tidak sepenuhnya terealisasi karena pasar bergerak stagnan.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18408.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 78.32,
+      "previous_close": 77.2,
+      "change_pct": 1.45,
+      "signal": "Up",
+      "retrieved_at": "2026-12-14T18:04:26+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-14"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 85.95,
+      "previous_close": 84.77,
+      "change_pct": 1.39,
+      "signal": "Up",
+      "retrieved_at": "2026-12-14T18:04:26+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-14"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.91,
+      "previous_close": 3.97,
+      "change_pct": -1.54,
+      "signal": "Down",
+      "retrieved_at": "2026-12-14T18:04:26+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-14"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-14 | 0d ago | TRUSTED] RI Sulit Dapat Windfall Profit Batu Bara Meski Batasi Kuota 2027 - Energi\n14 December 2026 08:40 ・ level US$457,80/mt ・ 2026 berada di level US$130,81/mt. 2026 tercatat 649,85 juta mt.\nSource: https://www.bloombergtechnoz.com/detail-news/130558/ri-sulit-dapat-windfall-profit-batu-bara-meski-batasi-kuota-2027\nSource ID: src_50c341b98d\n\n[2026-12-14 | 0d ago | STANDARD] Coal & Mining Updates: December 14 2026\nIs a forum for coal industry activists in Indonesia, who have a vision and mission to maintain the sustainability of coal for the future.\nSource: https://apbi\nSource IDs: src_50c341b98d, src_16d652daf1, src_4d378c28ef",
+      "source_ids": [
+        "src_50c341b98d",
+        "src_16d652daf1",
+        "src_4d378c28ef"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-14T18:04:28+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-14 | 0d ago | TRUSTED] Tekanan Produksi Jadi Tantangan Emiten Perkebunan Sawit\n14 Desember 2026. CPO / Palm Oil … harga crude palm oil (CPO) di tahun 2026. Mulai dari Rp20.000/bulan Berlangganan. Rp 55.000 per gram dari harga sebelumnya\nSource: https://insight.kontan.co.id/news/tekanan-produksi-jadi-tantangan-emiten-perkebunan-sawit\nSource ID: src_fee20de0c7\n\n[2026-12-14 | 0d ago | TRUSTED] Prospek Saham Emiten CPO di Tengah Kekhawatiran Dampak El ...\nSenin, 14 Desember 2026 (crude palm oil/CPO) emas Antam ini turun Rp 55.000 per gram dari harga sebelumnya Rp 2.550.000. US$ 52,75 juta\nSource IDs: src_fee20de0c7, src_0c2d90721f, src_611a1dec73, src_076276ae2c, src_effc5d16e4, src_42115f6dbb",
+      "source_ids": [
+        "src_fee20de0c7",
+        "src_0c2d90721f",
+        "src_611a1dec73",
+        "src_076276ae2c",
+        "src_effc5d16e4",
+        "src_42115f6dbb"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-14T18:04:30+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Sun, 13 Dec 2026 22:00:00 GMT | freshness: unknown | TRUSTED] Lead - Price - Chart - Historical Data - News\nLead - data, forecasts, historical chart - was last updated on December 13 of 2026. Lead - Forecast Lead is expected to trade at 1873.83 USD/MT by the end of this quarter, according to Trading Economics global macro models and analysts expectations. Looking forward, we estimate it to trade at 1800.95 in 12 months time. Price Day Month Year Date Coal 159.75 0.75 0.47% 12.14% 46.90% Dec/10 Bitumen 4,087.00 -161.00 -3.79% -6.39% 37.93% Dec/11 Cobalt 49,585.00 0 0% 47.90% -6.07% Dec/10 Lead\nSource IDs: src_4ad624aa5c, src_1302b39b16",
+      "source_ids": [
+        "src_4ad624aa5c",
+        "src_1302b39b16"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-14T18:04:34+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-14, target=2026-12-14",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-14, target=2026-12-14",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-14",
+        "retrieved_at": "2026-12-14T18:04:26+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-14",
+        "retrieved_at": "2026-12-14T18:04:26+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-14",
+        "retrieved_at": "2026-12-14T18:04:40+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-14",
+        "retrieved_at": "2026-12-14T18:04:40+07:00",
+        "valid": true
+      }
+    }
+  },
+  "divergence_alert": null,
+  "schema_version": 1
+}
