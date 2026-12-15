@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-15",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 50,
+  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_net": "Net Sell Rp2.85 Triliun di seluruh pasar (Pasar Reguler Net Sell Rp1,05 Triliun; Pasar Nego Net Sell Rp1,8 Triliun) [src_576fe0df6c].",
+  "sector_bullish": [
+    "Consumer Goods / Staple"
+  ],
+  "sector_bearish": [
+    "Energy & Basic Materials"
+  ],
+  "sector_neutral": [
+    "Banking"
+  ],
+  "recommended_tickers": [
+    "BBCA",
+    "BBRI",
+    "BMRI",
+    "MEDC",
+    "SOHO",
+    "TLKM"
+  ],
+  "key_risk": "Depresiasi lanjutan nilai tukar rupiah mendekati level kritis Rp18.408/USD di tengah sentimen hawkish The Fed dan defisit APBN 1,4% yang dapat memperbesar aksi jual asing (*capital outflow*) di pasar reguler [src_0f79dd22e8, src_438144a621].",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_0f79dd22e8",
+    "src_22472c94cc",
+    "src_25eeed4dda",
+    "src_438144a621",
+    "src_4563e7c70a",
+    "src_576fe0df6c",
+    "src_5b53eaf07b",
+    "src_6a7091ab4f",
+    "src_83444d23ec",
+    "src_a0300a1594",
+    "src_a78c218071",
+    "src_bc38710167",
+    "src_bc9fa9185b"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 41.7,
+  "lock_hash": "904fc3ccae4cdc00",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-15",
+  "created_at": "2026-12-15T07:31:33+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-15T07:31:33+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
