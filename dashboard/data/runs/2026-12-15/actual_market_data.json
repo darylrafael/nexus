@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-15",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_67ea27ec12",
+    "src_aa8730885d",
+    "src_665a68f34d",
+    "src_da60f5d227",
+    "src_ad91d40051",
+    "src_b8c59abe44",
+    "src_a78c218071",
+    "src_572de1672c",
+    "src_1b4d946630",
+    "src_a78c218071",
+    "src_cc8341c6bb",
+    "src_e8afc270a6",
+    "src_0f79dd22e8",
+    "src_a4a5df89ac",
+    "src_131863f266",
+    "src_b468a8c725"
+  ],
+  "target_date": "2026-12-15",
+  "ihsg": {
+    "status": "ok",
+    "close": 5120.5,
+    "prev": 5170.5,
+    "change_pct": -0.97,
+    "change_pts": -50.0,
+    "signal": "Bearish",
+    "open": 5176.12,
+    "high": 5196.1,
+    "low": 5029.6,
+    "volume": 0,
+    "candle_date": "2026-12-15",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-15T17:33:10+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18415.0,
+    "prev": 18400.0,
+    "change_pct": 0.082,
+    "signal": "Weakened",
+    "candle_date": "2026-12-15",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-15T17:33:10+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5120.5,
+  "ihsg_prev": 5170.5,
+  "ihsg_change_pct": -0.97,
+  "ihsg_change_pts": -50.0,
+  "ihsg_signal": "Bearish",
+  "ihsg_open": 5176.12,
+  "ihsg_high": 5196.1,
+  "ihsg_low": 5029.6,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 91.8,
+  "dynamic_s1": 5028.7,
+  "dynamic_r1": 5212.3,
+  "dynamic_s2": 4936.9,
+  "dynamic_r2": 5304.1,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-15T17:33:10+07:00",
+  "usdidr_rate": 18415.0,
+  "usdidr_prev": 18400.0,
+  "usdidr_change_pct": 0.082,
+  "rupiah_signal": "Weakened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-15T17:33:10+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 76.68,
+      "previous_close": 77.52,
+      "change_pct": -1.08,
+      "signal": "Down",
+      "retrieved_at": "2026-12-15T17:33:10+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-15"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 82.2,
+      "previous_close": 84.78,
+      "change_pct": -3.04,
+      "signal": "Down",
+      "retrieved_at": "2026-12-15T17:33:10+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-15"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.89,
+      "previous_close": 3.94,
+      "change_pct": -1.24,
+      "signal": "Down",
+      "retrieved_at": "2026-12-15T17:33:10+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-15"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-15T17:33:12+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-14 | 1d ago | STANDARD] Rupiah Melemah dan IHSG Turun, Investor Cemas Jelang Keputusan BI?\nBerbeda dengan saham emas, saham perkebunan justru menguat mengikuti pergerakan harga minyak kelapa sawit mentah atau crude palm oil (CPO). ... 14 Desember 2026\nSource: https://money.kompas.com/read/2026/12/15/071300726/rupiah-melemah-dan-ihsg-turun-investor-cemas-jelang-keputusan-bi\nSource ID: src_67ea27ec12\n\n[Mon, 14 Dec 2026 13:00:00 GMT | freshness: unknown | STANDARD] Crude Oil Prices December 2026: MCX Oil Rises 1.15%\nCrude oil prices December 2026: MCX crude rises 1.15% to ₹7228 per barre\nSource IDs: src_67ea27ec12, src_aa8730885d",
+      "source_ids": [
+        "src_67ea27ec12",
+        "src_aa8730885d"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-15T17:33:15+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-15 | 0d ago | STANDARD] Harga emas naik Rp 5.469 📆 15 Desember 2026 – 09.01 USD/oz\nHarga emas naik Rp 5.469 15 Desember 2026 – 09.01 USD/oz: $3.675,26 Rp 18.330 / USD — Harga EMAS REALTIME 10 Menit (GLOBAL SPOT) (@nabung.antam). 89\nSource: https://www.threads.com/@nabung.antam/post/Dg86Ijdk71H/harga-emas-naik-rp-desember-usd-oz-rp-usd\nSource ID: src_665a68f34d\n\n[2026-12-15 | 0d ago | STANDARD] Silver price today, December 15, 2026: Silver under downward pressure.\nThe world silver price is currently at 1,124,000 VND/ounce (buying price) and 1,129,000 VND/ounce (selling price). Specific\nSource IDs: src_665a68f34d, src_da60f5d227, src_ad91d40051",
+      "source_ids": [
+        "src_665a68f34d",
+        "src_da60f5d227",
+        "src_ad91d40051"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-15T17:33:16+07:00"
+    }
+  },
+  "top_movers": "[2026-12-15 | 0d ago | TRUSTED] Gerak IHSG Selasa 15 Desember 2026: Potensi Turun Lagi\nIndeks harga saham gabungan (IHSG) diprediksi akan bergerak melemah dengan menguji support 5.100 pada perdagangan Selasa (15/12/2026).\nSource: https://investor.id/market/465729/gerak-ihsg-selasa-15-desember-2026-potensi-turun-lagi\nSource ID: src_b8c59abe44\n\n[Mon, 14 Dec 2026 11:00:00 GMT | freshness: unknown | TRUSTED] IHSG Turun 0,46% saat Bursa Kawasan Asia Menguat (Senin, 14 ...\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 0,46% ke level 5.170,50 pada penutupan perdagangan Senin (14/12/2026).\nSource: https://databoks.katadata.co.id/pasar/statistik/6b1fb7f0eaabe/ihsg-turun-046-saat-bursa-kawasan-asia-menguat-senin-14-desember-2026\nSource ID: src_a78c218071\n\n[2026-12-14 | 1d ago | STANDARD] SAT SET CUAN | MARKET CLOSE Senin, 14 Desember 2026\nIHSG ditutup di 5.352,62 (−0,10%) setelah sempat menguat ke 5.394. Indeks bergerak di rentang 5.328–5.394, dengan 392 saham turun dan 246 saham naik.\nSource: https://www.threads.com/@satsetcuan/post/Dg7QCSJkzmI/sat-set-cuan-market-close-senin-desember-ihsg-melemah-gagal-pertahankan\nSource ID: src_572de1672c\n\n[Tue, 15 Dec 2026 06:00:00 GMT | freshness: unknown | STANDARD] Best Performing Stocks in December 2026 - Monthly Gainers\nRepublic Power Group Limited (RPGL) +313% leads December 2026 stock gains. 4340 companies above $100 million ranked on their gain for the month.\nSource: https://www.stocktitan.net/rankings/stock-gains-monthly/2026/december\nSource ID: src_1b4d946630\n\nSource IDs: src_b8c59abe44, src_a78c218071, src_572de1672c, src_1b4d946630",
+  "sector_performance": "[Mon, 14 Dec 2026 11:00:00 GMT | freshness: unknown | TRUSTED] IHSG Turun 0,46% saat Bursa Kawasan Asia Menguat (Senin, 14 ...\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 0,46% ke level 5.170,50 pada penutupan perdagangan Senin (14/12/2026).\nSource: https://databoks.katadata.co.id/pasar/statistik/6b1fb7f0eaabe/ihsg-turun-046-saat-bursa-kawasan-asia-menguat-senin-14-desember-2026\nSource ID: src_a78c218071\n\n[Mon, 14 Dec 2026 11:00:00 GMT | freshness: unknown | TRUSTED] 9 Sektor Saham Melemah, Teknologi dan Energi Terbawah (Senin, 14 ...\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 0,46% ke level 5.170,50 pada penutupan perdagangan Senin (14/12/2026).\nSource: https://databoks.katadata.co.id/pasar/statistik/6b1fb91e8cfc0/9-sektor-saham-melemah-teknologi-dan-energi-terbawah-senin-14-desember-2026\nSource ID: src_cc8341c6bb\n\n[Mon, 14 Dec 2026 21:00:00 GMT | freshness: unknown | TRUSTED] Simak Prediksi IHSG dan Rekomendasi Saham Hari Ini (15/12)\nIndeks Harga Saham Gabungan (IHSG) turun 23,99 poin atau 0,46% menjadi 5.170,50 pada perdagangan Senin (14/12). IHSG mengakumulasi pelemahan 3,5% dalam sepekan\nSource: https://insight.kontan.co.id/news/simak-prediksi-ihsg-dan-rekomendasi-saham-hari-ini-1512\nSource ID: src_e8afc270a6\n\n[Mon, 14 Dec 2026 11:00:00 GMT | freshness: unknown | TRUSTED] IHSG Turun 5.170 Hari Ini (14/12), Masih Ada Net Buy Asing di Saham- ...\nSenin (14/12), IHSG turun 23,99 poin atau 0,46% menjadi 5.170,50 pada perdagangan di Bursa Efek Indonesia (BEI).\nSource: https://pusatdata.kontan.co.id/news/ihsg-turun-5170-hari-ini-1412-masih-ada-net-buy-asing-di-saham-saham-ini\nSource ID: src_0f79dd22e8\n\nSource IDs: src_a78c218071, src_cc8341c6bb, src_e8afc270a6, src_0f79dd22e8",
+  "foreign_flow_raw": "[Tue, 15 Dec 2026 05:00:00 GMT | freshness: unknown | TRUSTED] Dana Asing Kabur Rp44,8 Miliar di Sesi I, Asing Lepas 10 Saham Ini\nIHSG melemah 0,66% ke level 5.136,16 dengan 621 saham turun. Investor asing mencatat aksi jual bersih Rp44,88 miliar di sesi I.\nSource: https://www.cnbcindonesia.com/market/20261215125510-17-794328/dana-asing-kabur-rp448-miliar-di-sesi-i-asing-lepas-10-saham-ini\nSource ID: src_a4a5df89ac\n\n[2026-12-15 | 0d ago | STANDARD] Sempat Dibuka Hijau, IHSG Berbalik Melemah 0,98 Persen\nImage 2: Masuk tirto.idMasuk tirto.id\n\nDaftar keanggotaan tirto untuk mendapatkan fitur Mode gelap & Teks besar\n\nMode gelap- [x]  Teks besar- [x]  \n\nDengan mendaftar keanggotaan tirto.id, Anda dianggap telah memahami dan menyepakati Kebijakan Privasi.\n\nImage 3\n\nBerandaBisnisInsiderEkonomi\n\n# Sempat Dibuka Hijau, IHSG Berbalik Melemah 0,98 Persen\n\nIHSG hari ini Selasa 15 Desember 2026 berbalik melemah 0,98 persen ke level 5.119,90 usai sempat dibuka hijau. Simak proyeksi pergerakan sahamnya. [...] tirto.id - Indeks Harga Saham Gabungan (IHSG) berbalik melemah ke level 5.119,905 usai sempat dibuka menguat pada perdagangan Selasa (15/12/2026) pagi.\n\nImage 5\n\nMengutip data RTI Business pukul 09.16 WIB, indeks terkoreksi 50,596 poin atau sebesar 0,98 persen dari penutupan sebelumnya, setelah sempat dibuka di zona hijau pada posisi 5.176,124. [...] Sementara itu, pada perdagangan sebelumnya, Senin (14/12/2026), IHSG ditutup melemah 0,46 persen ke level 5.170,50. Investor asing mencat",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": -0.2528,
+    "raw_figure": "252.79 miliar",
+    "direction": "Sell",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": -0.2528,
+    "all_market_net_trillion": null,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-15",
+    "target_date": "2026-12-15",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-15, target=2026-12-15",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-15, target=2026-12-15",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-15",
+        "retrieved_at": "2026-12-15T17:33:10+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-15",
+        "retrieved_at": "2026-12-15T17:33:10+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-15",
+        "retrieved_at": "2026-12-15T17:33:22+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-15",
+        "retrieved_at": "2026-12-15T17:33:22+07:00",
+        "valid": true
+      }
+    }
+  }
+}

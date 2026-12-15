@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-15",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 50,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -0.97,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Stagnant",
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
+  "sector_accuracy": {
+    "Consumer Goods / Staple": null,
+    "Energy & Basic Materials": true,
+    "Banking": null
+  },
+  "error_rate_pct": 0,
+  "accuracy_score": 100,
+  "rca_unanticipated": [
+    "Tekanan nilai tukar rupiah yang semakin mendekati level kritis Rp18.415/USD",
+    "Aksi jual bersih asing yang terus berlanjut di sesi I sebesar Rp44,88 miliar di tengah sentimen hawkish The Fed"
+  ],
+  "rca_overestimated": [
+    "Ekspektasi rebound dari sentimen global Wall Street futures yang naik 0.57% gagal menyelamatkan pasar domestik"
+  ],
+  "rca_underestimated": [
+    "Sensitivitas pasar yang tinggi terhadap defisit APBN 1,4% dan penantian keputusan suku bunga BI-Rate"
+  ],
+  "rca_info_delay": [
+    "Rilis data aktual foreign flow sesi I yang menunjukkan aksi jual Rp44,88 miliar baru terkonfirmasi setelah pembukaan"
+  ],
+  "rca_inverse_correlation": [
+    "Meskipun futures S&P 500 naik 0.57%, IHSG tetap tertekan -0.97% karena dominannya faktor domestik pelemahan Rupiah ke Rp18.415/USD."
+  ],
+  "lessons": [
+    "Ketika IHSG diprediksi Bearish di tengah tekanan depresiasi Rupiah mendekati Rp18.415/USD, maka IHSG terbukti terkoreksi -0.97% ke level 5120.5.",
+    "Ketika sentimen global menunjukkan kenaikan S&P 500 futures 0.57%, tetapi tekanan domestik defisit APBN dan Rupiah mendominasi, maka IHSG tetap mengalami pelemahan signifikan sebesar -0.97%."
+  ],
+  "summary": "Prediksi morning brief yang menyatakan IHSG berstatus Bearish terbukti akurat dengan indeks ditutup merosot -0.97% ke level 5120.5 di tengah tekanan Rupiah ke Rp18.415/USD dan aliran modal asing yang tetap stagnan.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18415.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 76.68,
+      "previous_close": 77.52,
+      "change_pct": -1.08,
+      "signal": "Down",
+      "retrieved_at": "2026-12-15T17:33:10+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-15"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 82.2,
+      "previous_close": 84.78,
+      "change_pct": -3.04,
+      "signal": "Down",
+      "retrieved_at": "2026-12-15T17:33:10+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-15"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.89,
+      "previous_close": 3.94,
+      "change_pct": -1.24,
+      "signal": "Down",
+      "retrieved_at": "2026-12-15T17:33:10+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-15"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-15T17:33:12+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-14 | 1d ago | STANDARD] Rupiah Melemah dan IHSG Turun, Investor Cemas Jelang Keputusan BI?\nBerbeda dengan saham emas, saham perkebunan justru menguat mengikuti pergerakan harga minyak kelapa sawit mentah atau crude palm oil (CPO). ... 14 Desember 2026\nSource: https://money.kompas.com/read/2026/12/15/071300726/rupiah-melemah-dan-ihsg-turun-investor-cemas-jelang-keputusan-bi\nSource ID: src_67ea27ec12\n\n[Mon, 14 Dec 2026 13:00:00 GMT | freshness: unknown | STANDARD] Crude Oil Prices December 2026: MCX Oil Rises 1.15%\nCrude oil prices December 2026: MCX crude rises 1.15% to ₹7228 per barre\nSource IDs: src_67ea27ec12, src_aa8730885d",
+      "source_ids": [
+        "src_67ea27ec12",
+        "src_aa8730885d"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-15T17:33:15+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-15 | 0d ago | STANDARD] Harga emas naik Rp 5.469 📆 15 Desember 2026 – 09.01 USD/oz\nHarga emas naik Rp 5.469 15 Desember 2026 – 09.01 USD/oz: $3.675,26 Rp 18.330 / USD — Harga EMAS REALTIME 10 Menit (GLOBAL SPOT) (@nabung.antam). 89\nSource: https://www.threads.com/@nabung.antam/post/Dg86Ijdk71H/harga-emas-naik-rp-desember-usd-oz-rp-usd\nSource ID: src_665a68f34d\n\n[2026-12-15 | 0d ago | STANDARD] Silver price today, December 15, 2026: Silver under downward pressure.\nThe world silver price is currently at 1,124,000 VND/ounce (buying price) and 1,129,000 VND/ounce (selling price). Specific\nSource IDs: src_665a68f34d, src_da60f5d227, src_ad91d40051",
+      "source_ids": [
+        "src_665a68f34d",
+        "src_da60f5d227",
+        "src_ad91d40051"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-15T17:33:16+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "no_matching_date",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": 0.038,
+    "stored_usdidr_change_pct": 0.082,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": 0.082,
+  "rupiah_signal": "Weakened"
+}

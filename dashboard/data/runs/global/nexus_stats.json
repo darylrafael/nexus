@@ -1,5 +1,5 @@
 {
-  "total_sessions": 60,
+  "total_sessions": 61,
   "processed_dates": [
     "2026-09-22",
     "2026-09-23",
@@ -60,50 +60,51 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
   ],
   "is_sample_sufficient": true,
-  "sample_size_n": 60,
+  "sample_size_n": 61,
   "sample_warning": null,
-  "direction_accuracy_pct": 41.7,
-  "direction_correct_count": 25,
-  "direction_scorable_sessions": 60,
+  "direction_accuracy_pct": 42.6,
+  "direction_correct_count": 26,
+  "direction_scorable_sessions": 61,
   "direction_info": {
-    "pct": 41.7,
-    "n": 60,
-    "correct": 25,
-    "label": "n = 60",
+    "pct": 42.6,
+    "n": 61,
+    "correct": 26,
+    "label": "n = 61",
     "is_sufficient": true
   },
   "direction_ci_95": {
-    "lower_pct": 30.1,
-    "upper_pct": 54.3,
+    "lower_pct": 31.0,
+    "upper_pct": 55.1,
     "confidence_level": 0.95
   },
   "baselines": {
-    "always_bearish_pct": 51.7,
-    "always_bearish_count": 31,
-    "always_bearish_total": 60,
-    "always_bullish_pct": 43.3,
+    "always_bearish_pct": 52.5,
+    "always_bearish_count": 32,
+    "always_bearish_total": 61,
+    "always_bullish_pct": 42.6,
     "always_bullish_count": 26,
-    "always_bullish_total": 60,
-    "majority_class_pct": 51.7,
-    "persistence_pct": 50.8,
-    "persistence_correct_count": 30,
-    "persistence_scorable_sessions": 59
+    "always_bullish_total": 61,
+    "majority_class_pct": 52.5,
+    "persistence_pct": 51.7,
+    "persistence_correct_count": 31,
+    "persistence_scorable_sessions": 60
   },
   "calibration": {
-    "average_stated_confidence_pct": 69.2,
-    "calibrated_confidence_pct": 41.7,
-    "sample_size_n": 60,
+    "average_stated_confidence_pct": 68.9,
+    "calibrated_confidence_pct": 42.6,
+    "sample_size_n": 61,
     "prior_pct": 55.0,
     "prior_strength_n0": 30,
     "empirical_weight": 1.0,
-    "realized_hit_rate_pct": 41.7,
+    "realized_hit_rate_pct": 42.6,
     "status_label": "calibrated",
-    "brier_score": 0.3298,
+    "brier_score": 0.3285,
     "brier_interpretation": "Brier score measures probabilistic error (0.0 is perfect, 0.25 is random coin flip).",
-    "confidence_label": "Calibrated confidence (41.7%, n = 60)",
+    "confidence_label": "Calibrated confidence (42.6%, n = 61)",
     "formula": "w * (k / n * 100) + (1 - w) * min(stated_conf, 55.0), where w = min(n / 30, 1.0)"
   },
   "payoff": {
@@ -111,11 +112,11 @@
     "long_only_total_bps": -374.0,
     "long_only_avg_bps": -46.8,
     "long_only_trades": 8,
-    "short_only_total_bps": 1734.0,
-    "short_only_avg_bps": 36.9,
-    "short_only_trades": 47,
+    "short_only_total_bps": 1831.0,
+    "short_only_avg_bps": 38.1,
+    "short_only_trades": 48,
     "short_side_note": "theoretical, not retail-tradable",
-    "long_short_total_bps": 1360.0,
+    "long_short_total_bps": 1457.0,
     "note": "Theoretical index performance before commissions, financing, borrow fees, and execution slippage. Not retail trading returns."
   },
   "flow_accuracy_pct": 57.9,
@@ -128,18 +129,18 @@
     "label": "n = 19, sample too small",
     "is_sufficient": false
   },
-  "sector_accuracy_pct": 43.1,
-  "sector_correct_count": 72,
-  "sector_verifiable_count": 167,
+  "sector_accuracy_pct": 43.5,
+  "sector_correct_count": 73,
+  "sector_verifiable_count": 168,
   "sector_info": {
-    "pct": 43.1,
-    "n": 167,
-    "correct": 72,
-    "label": "n = 167",
+    "pct": 43.5,
+    "n": 168,
+    "correct": 73,
+    "label": "n = 168",
     "is_sufficient": true
   },
-  "rolling_avg_accuracy": 40.4,
-  "rolling_20_accuracy": 48.0,
+  "rolling_avg_accuracy": 41.4,
+  "rolling_20_accuracy": 49.5,
   "all_lessons": [
     "Ketika IHSG diproyeksikan bearish dengan sentimen outflow, tetapi probabilitas kenaikan suku bunga The Fed melonjak ke 71%-72%, maka IHSG tertekan turun -1.69% ke level 6277.04.",
     "Ketika rupiah melemah menembus level kritis dengan USD/IDR di 17878.0 (+0.393%), maka sebanyak 533 saham ditutup melemah di tengah aksi jual institusional domestik.",
@@ -234,7 +235,9 @@
     "Ketika asing mencatatkan aliran dana yang stagnan/keluar, tetapi sektor energi didukung kenaikan harga batu bara 0,95%, maka sektor energi berhasil menjadi penopang utama penguatan indeks.",
     "Ketika sektor energi dan basic materials diantisipasi melemah, tetapi aksi jual asing meluas di berbagai sektor utama, maka sektor Energy terkoreksi 2,66% dan Basic Materials terkoreksi 2,29% tanpa ada sektor yang mencatat penguatan.",
     "Ketika sentimen bearish dan tekanan jual asing diproyeksikan mendominasi, tetapi sikap wait-and-see menjelang RDG BI mendominasi pasar, maka IHSG tetap terkoreksi tipis sebesar -0,46% ke level 5.170,50.",
-    "Ketika pelemahan Rupiah mendekati level kritis Rp18.408,0 terjadi di tengah kekhawatiran defisit APBN 1,4%, maka IHSG tertekan turun 23,98 poin ke 5.170,50."
+    "Ketika pelemahan Rupiah mendekati level kritis Rp18.408,0 terjadi di tengah kekhawatiran defisit APBN 1,4%, maka IHSG tertekan turun 23,98 poin ke 5.170,50.",
+    "Ketika IHSG diprediksi Bearish di tengah tekanan depresiasi Rupiah mendekati Rp18.415/USD, maka IHSG terbukti terkoreksi -0.97% ke level 5120.5.",
+    "Ketika sentimen global menunjukkan kenaikan S&P 500 futures 0.57%, tetapi tekanan domestik defisit APBN dan Rupiah mendominasi, maka IHSG tetap mengalami pelemahan signifikan sebesar -0.97%."
   ],
   "missed_factor_counts": {
     "The Fed rate hike probability surge to 71%-72% driven by producer inflation and Brent crude spikes": 1,
@@ -507,12 +510,15 @@
     "Asian stocks sliding heavily on AI jitters and regional tech sell-off, with Nikkei dropping 3.76%": 1,
     "Persistent foreign capital outflow reaching Rp1,05 triliun to Rp2,4 triliun intraday, accelerating the index drop": 1,
     "Defisit APBN tercatat sebesar 1,4% terhadap PDB menjelang RDG BI": 1,
-    "Sentimen pelemahan nilai tukar rupiah mendekati level psikologis kritis Rp18.408/USD yang memperdalam koreksi IHSG": 1
+    "Sentimen pelemahan nilai tukar rupiah mendekati level psikologis kritis Rp18.408/USD yang memperdalam koreksi IHSG": 1,
+    "Tekanan nilai tukar rupiah yang semakin mendekati level kritis Rp18.415/USD": 1,
+    "Aksi jual bersih asing yang terus berlanjut di sesi I sebesar Rp44,88 miliar di tengah sentimen hawkish The Fed": 1,
+    "Sensitivitas pasar yang tinggi terhadap defisit APBN 1,4% dan penantian keputusan suku bunga BI-Rate": 1
   },
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-15",
   "scoring_version": "2.2.0",
-  "history_rescored_at": "2026-12-14",
-  "history_rescore_note": "Rescored across 60 genuine sessions (2026-09-22 to 2026-12-14) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
+  "history_rescored_at": "2026-12-15",
+  "history_rescore_note": "Rescored across 61 genuine sessions (2026-09-22 to 2026-12-15) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1927,14 +1933,40 @@
         "BEARISH_TREND"
       ],
       "last_observed": "2026-12-14"
+    },
+    {
+      "id": "rule-95",
+      "rule": "Ketika IHSG diprediksi Bearish di tengah tekanan depresiasi Rupiah mendekati Rp18.415/USD, maka IHSG terbukti terkoreksi -0.97% ke level 5120.5.",
+      "status": "ACTIVE",
+      "observed": 1,
+      "validated": 1,
+      "contradicted": 0,
+      "validation_rate": 100.0,
+      "regimes": [
+        "BEARISH_TREND"
+      ],
+      "last_observed": "2026-12-15"
+    },
+    {
+      "id": "rule-96",
+      "rule": "Ketika sentimen global menunjukkan kenaikan S&P 500 futures 0.57%, tetapi tekanan domestik defisit APBN dan Rupiah mendominasi, maka IHSG tetap mengalami pelemahan signifikan sebesar -0.97%.",
+      "status": "ACTIVE",
+      "observed": 1,
+      "validated": 1,
+      "contradicted": 0,
+      "validation_rate": 100.0,
+      "regimes": [
+        "BEARISH_TREND"
+      ],
+      "last_observed": "2026-12-15"
     }
   ],
-  "active_heuristics_count": 36,
+  "active_heuristics_count": 38,
   "superseded_heuristics_count": 0,
   "hypothesis_heuristics_count": 58,
-  "ihsg_accuracy_pct": 41.7,
-  "ihsg_correct_count": 25,
+  "ihsg_accuracy_pct": 42.6,
+  "ihsg_correct_count": 26,
   "ff_accuracy_pct": 57.9,
   "ff_correct_count": 11,
-  "total_accuracy_sum": 2426.0
+  "total_accuracy_sum": 2526.0
 }
