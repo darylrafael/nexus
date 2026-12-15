@@ -1,11 +1,11 @@
 {
   "stats": {
-    "totalRuns": 25,
-    "successfulRuns": 25,
+    "totalRuns": 26,
+    "successfulRuns": 26,
     "failedRuns": 0,
     "successRate": "100.0",
-    "avgDurationMs": 58017,
-    "runsToday": 2
+    "avgDurationMs": 57845,
+    "runsToday": 1
   },
   "agentBreakdown": [
     {
@@ -17,13 +17,22 @@
     },
     {
       "agent": "market_agent",
-      "total_calls": 12,
-      "avg_duration_ms": 50851.9,
+      "total_calls": 13,
+      "avg_duration_ms": 51058.2,
       "success_rate_pct": 100.0,
       "error_count": 0
     }
   ],
   "sessions": [
+    {
+      "id": 1,
+      "timestamp": "2026-12-16T00:06:29.017565+07:00",
+      "agent": "market_agent",
+      "model": "llm_client",
+      "success": 1,
+      "error_msg": null,
+      "duration_ms": 53534
+    },
     {
       "id": 1,
       "timestamp": "2026-12-15T17:33:29.288290+07:00",
@@ -250,5 +259,5 @@
       "duration_ms": 43327
     }
   ],
-  "exported_at": "2026-12-15T17:33:29.290306+07:00"
+  "exported_at": "2026-12-16T00:06:29.019146+07:00"
 }
