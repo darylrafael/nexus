@@ -64,7 +64,6 @@
     "2026-12-15",
     "2026-12-16"
   ],
-  "rejected_mock_dates": [],
   "is_sample_sufficient": true,
   "sample_size_n": 62,
   "sample_warning": null,
@@ -521,6 +520,9 @@
     "Tekanan jual lanjutan dari investor asing yang memperparah penurunan indeks ke level 5076.": 1
   },
   "last_updated": "2026-12-16",
+  "scoring_version": "2.2.0",
+  "history_rescored_at": "2026-12-16",
+  "history_rescore_note": "Rescored across 62 genuine sessions (2026-09-22 to 2026-12-16) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -1983,6 +1985,5 @@
   "ihsg_correct_count": 27,
   "ff_accuracy_pct": 55.0,
   "ff_correct_count": 11,
-  "total_accuracy_sum": 2597.0,
-  "schema_version": 1
+  "total_accuracy_sum": 2597.0
 }
