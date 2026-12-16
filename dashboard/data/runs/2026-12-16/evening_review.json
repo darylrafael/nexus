@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-16",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 67,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -1.83,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Distribution",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": false,
+  "sector_accuracy": {
+    "Infrastructure": null,
+    "Financials & Energy": null,
+    "Basic Materials": null
+  },
+  "error_rate_pct": 29,
+  "accuracy_score": 71,
+  "rca_unanticipated": [
+    "Tekanan eksternal dari Wall Street yang terkoreksi dan sikap hawkish The Fed menekan pasar lebih dalam."
+  ],
+  "rca_overestimated": [
+    "Dampak langsung dari level kritis tukar Rupiah terhadap penurunan IHSG secara spesifik."
+  ],
+  "rca_underestimated": [
+    "Tekanan jual lanjutan dari investor asing yang memperparah penurunan indeks ke level 5076."
+  ],
+  "rca_info_delay": [
+    "Detail hasil akhir RDG Bank Indonesia yang baru keluar setelah sesi perdagangan pagi."
+  ],
+  "rca_inverse_correlation": [
+    "Brief mengasumsikan Rupiah yang mendekati level kritis Rp18.415/USD akan memicu pelemahan ekstrem, namun USD/IDR justru menguat tipis 0.092% ke 18390.0, sementara IHSG tetap terkoreksi tajam 1.83% akibat sentimen global."
+  ],
+  "lessons": [
+    "Ketika investor asing melakukan distribusi di pasar reguler, tetapi aliran dana tercatat relatif stagnan di seluruh pasar, maka IHSG tetap mengalami tekanan jual yang membawa indeks turun 94,5 poin."
+  ],
+  "summary": "Prediksi morning brief yang menyatakan arah Bearish terbukti akurat seiring IHSG terkoreksi 1,83% ke level 5076,0 di tengah tekanan eksternal dan sentimen RDG Bank Indonesia.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18390.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 76.47,
+      "previous_close": 76.08,
+      "change_pct": 0.51,
+      "signal": "Up",
+      "retrieved_at": "2026-12-16T17:20:26+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-16"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 82.33,
+      "previous_close": 83.17,
+      "change_pct": -1.01,
+      "signal": "Down",
+      "retrieved_at": "2026-12-16T17:20:26+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-16"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.95,
+      "previous_close": 3.85,
+      "change_pct": 2.47,
+      "signal": "Up",
+      "retrieved_at": "2026-12-16T17:20:26+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-16"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-16T17:20:28+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Wed, 16 Dec 2026 07:00:00 GMT | freshness: unknown | TRUSTED] Harga Minyak Turun, Ini Peluang dan Risiko ke Saham Energi dan ...\nIndonesian Crude Price (ICP) sebesar US$ 80 per barel pada 2027, lebih rendah dibandingkan sekitar US$94 per barel pada 2026. minyak kelapa sawit mentah atau\nSource: https://investor.id/market/466010/harga-minyak-turun-ini-peluang-dan-risiko-ke-saham-energi-dan-komoditas\nSource ID: src_c6482f5bec\n\nSource IDs: src_c6482f5bec",
+      "source_ids": [
+        "src_c6482f5bec"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-16T17:20:30+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-16T17:20:32+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-16, target=2026-12-16",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-16, target=2026-12-16",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-16",
+        "retrieved_at": "2026-12-16T17:20:25+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-16",
+        "retrieved_at": "2026-12-16T17:20:26+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-16",
+        "retrieved_at": "2026-12-16T17:20:38+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-16",
+        "retrieved_at": "2026-12-16T17:20:38+07:00",
+        "valid": true
+      }
+    }
+  },
+  "divergence_alert": null,
+  "schema_version": 1
+}

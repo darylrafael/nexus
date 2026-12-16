@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-16",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_c6482f5bec",
+    "src_6a41cec367",
+    "src_b4846c5b42",
+    "src_6ab0ae4eec",
+    "src_5722181511",
+    "src_0b9c068862",
+    "src_0b9c068862",
+    "src_b5a84f7830",
+    "src_be5a089161",
+    "src_3b6d3ba785",
+    "src_52facedb05",
+    "src_b5444a346f",
+    "src_bd30a713ca",
+    "src_5115d64c6c",
+    "src_0dcc1b9e89"
+  ],
+  "target_date": "2026-12-16",
+  "ihsg": {
+    "status": "ok",
+    "close": 5076.0,
+    "prev": 5170.5,
+    "change_pct": -1.83,
+    "change_pts": -94.5,
+    "signal": "Bearish",
+    "open": 5106.04,
+    "high": 5122.46,
+    "low": 5057.18,
+    "volume": 0,
+    "candle_date": "2026-12-16",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-16T17:20:25+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18390.0,
+    "prev": 18407.0,
+    "change_pct": -0.092,
+    "signal": "Strengthened",
+    "candle_date": "2026-12-16",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-16T17:20:26+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5076.0,
+  "ihsg_prev": 5170.5,
+  "ihsg_change_pct": -1.83,
+  "ihsg_change_pts": -94.5,
+  "ihsg_signal": "Bearish",
+  "ihsg_open": 5106.04,
+  "ihsg_high": 5122.46,
+  "ihsg_low": 5057.18,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 84.9,
+  "dynamic_s1": 4991.1,
+  "dynamic_r1": 5160.9,
+  "dynamic_s2": 4906.2,
+  "dynamic_r2": 5245.8,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-16T17:20:25+07:00",
+  "usdidr_rate": 18390.0,
+  "usdidr_prev": 18407.0,
+  "usdidr_change_pct": -0.092,
+  "rupiah_signal": "Strengthened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-16T17:20:26+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 76.47,
+      "previous_close": 76.08,
+      "change_pct": 0.51,
+      "signal": "Up",
+      "retrieved_at": "2026-12-16T17:20:26+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-16"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 82.33,
+      "previous_close": 83.17,
+      "change_pct": -1.01,
+      "signal": "Down",
+      "retrieved_at": "2026-12-16T17:20:26+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-16"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.95,
+      "previous_close": 3.85,
+      "change_pct": 2.47,
+      "signal": "Up",
+      "retrieved_at": "2026-12-16T17:20:26+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-16"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-16T17:20:28+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Wed, 16 Dec 2026 07:00:00 GMT | freshness: unknown | TRUSTED] Harga Minyak Turun, Ini Peluang dan Risiko ke Saham Energi dan ...\nIndonesian Crude Price (ICP) sebesar US$ 80 per barel pada 2027, lebih rendah dibandingkan sekitar US$94 per barel pada 2026. minyak kelapa sawit mentah atau\nSource: https://investor.id/market/466010/harga-minyak-turun-ini-peluang-dan-risiko-ke-saham-energi-dan-komoditas\nSource ID: src_c6482f5bec\n\nSource IDs: src_c6482f5bec",
+      "source_ids": [
+        "src_c6482f5bec"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-16T17:20:30+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-16T17:20:32+07:00"
+    }
+  },
+  "top_movers": "[2026-12-16 | 0d ago | TRUSTED] Jelang Putusan BI-Rate, IHSG Sesi I (16/12) Drop 0,51 Persen di 5.094\nIHSG sesi I 16 Desember 2026 ditutup melemah 0,51 persen ke 5.094,277, seluruh sektor merah, Kisi Sekuritas Research menyoroti support 4.950-5.000.\nSource: https://www.emitennews.com/news/jelang-putusan-bi-rate-ihsg-sesi-i-1612-drop-051-persen-di-5094\nSource ID: src_6a41cec367\n\n[2026-12-15 | 1d ago | TRUSTED] IHSG Kembali Melemah ke Level 5.120 (Selasa, 15 Desember 2026)\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 0,97% ke level 5.120,50 pada penutupan perdagangan Selasa (15/12/2026).\nSource: https://databoks.katadata.co.id/pasar/statistik/6b210c76c290d/ihsg-kembali-melemah-ke-level-5120-selasa-15-desember-2026\nSource ID: src_b4846c5b42\n\n[Wed, 16 Dec 2026 02:00:00 GMT | freshness: unknown | TRUSTED] IHSG Melemah 0,21% ke 5.109,9 di Pagi Ini (16/12), Top Losers LQ45\nPT Hartadinata Abadi Tbk (HRTA) turun 2,89% · PT Telkom Indonesia Tbk (TLKM) turun 1,83% · PT Semen Indonesia Tbk (SMGR) turun 1,71%.\nSource: https://investasi.kontan.co.id/news/ihsg-melemah-021-ke-51099-di-pagi-ini-1612-top-losers-lq45-hrta-tlkm-smgr\nSource ID: src_6ab0ae4eec\n\n[Tue, 15 Dec 2026 12:00:00 GMT | freshness: unknown | TRUSTED] IHSG Turun ke 5.120, Simak Proyeksi dan Saham Rekomendasi Analis ...\nSelasa (15/12/2026), Turun ke 5.120, IHSG ditutup turun 0,97% atau 50 poin ke level 5.120. nilai transaksi saham tercatat sebesar Rp 7,82 triliun.\nSource: https://investasi.kontan.co.id/news/ihsg-turun-ke-5120-simak-proyeksi-dan-saham-rekomendasi-analis-untuk-rabu-1612\nSource ID: src_5722181511\n\n[Tue, 15 Dec 2026 11:00:00 GMT | freshness: unknown | TRUSTED] 10 Sektor Saham Turun, Barang Konsumen Primer Paling Dalam ...\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 0,97% ke level 5.120,50 pada penutupan perdagangan Selasa (15/12/2026).\nSource: https://databoks.katadata.co.id/pasar/statistik/6b21090fb58ec/10-sektor-saham-turun-bara\nSource IDs: src_6a41cec367, src_b4846c5b42, src_6ab0ae4eec, src_5722181511, src_0b9c068862",
+  "sector_performance": "[Tue, 15 Dec 2026 11:00:00 GMT | freshness: unknown | TRUSTED] 10 Sektor Saham Turun, Barang Konsumen Primer Paling Dalam ...\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 0,97% ke level 5.120,50 pada penutupan perdagangan Selasa (15/12/2026).\nSource: https://databoks.katadata.co.id/pasar/statistik/6b21090fb58ec/10-sektor-saham-turun-barang-konsumen-primer-paling-dalam-selasa-15-desember-2026\nSource ID: src_0b9c068862\n\n[Wed, 16 Dec 2026 06:00:00 GMT | freshness: unknown | TRUSTED] Bursa Saham RI Menanti Keajaiban Natal, Santa Claus Rally Jadi Harapan\npenutupan Bursa Efek Indonesia (BEI) pada Selasa (15/12/2026), IHSG berakhir di level 5.120,50. IHSG terpantau masih 5.084,61 atau turun 0,70% dari penutupan\nSource: https://www.cnbcindonesia.com/research/20261216100705-128-794634/bursa-saham-ri-menanti-keajaiban-natal-santa-claus-rally-jadi-harapan\nSource ID: src_b5a84f7830\n\n[2026-12-16 | 0d ago | STANDARD] Wall Street Gagal Bangkit, 3 Indeks Utama Terkoreksi\nDikutip dari Investing, Rabu, 16 Desember 2026, Indeks Nasdaq Composite yang didominasi saham teknologi turun 0,9 persen untuk ditutup pada level 23.106,43\nSource: https://www.metrotvnews.com/read/K5nC148r-wall-street-gagal-bangkit-3-indeks-utama-terkoreksi\nSource ID: src_be5a089161\n\nSource IDs: src_0b9c068862, src_b5a84f7830, src_be5a089161",
+  "foreign_flow_raw": "[Wed, 16 Dec 2026 00:00:00 GMT | freshness: unknown | TRUSTED] Investor Asing Net Sell Rp100 M, Ini Daftar Saham yang Djual - Market\nSeiringan tren bearish IHSG, investor asing melangsungkan jual bersih (net sell) mencapai Rp106,35 miliar di perdagangan saham pasar reguler. Di seluruh pasar\nSource: https://www.bloombergtechnoz.com/detail-news/130795/investor-asing-net-sell-rp100-m-ini-daftar-saham-yang-djual\nSource ID: src_3b6d3ba785\n\n[2026-12-16 | 0d ago | STANDARD] Market update Rabu, 16 Desember 2026\nDi tengah pelemahan indeks, investor asing mulai mencatatkan net buy sebesar Rp39,26 miliar, dengan akumulasi terbesar pada saham BBCA, TLKM, dan MEDC. Meski\nSource: https://www.threads.com/@sucorsekuritas/post/Dg_ePwCH5Mj/market-update-rabu-desember\nSource ID: src_52facedb05\n\n[2026-12-16 | 0d ago | STANDARD] Indonesia's IHSG fell 0.51% in Wednesday's firs...\nIndonesia's IHSG fell 0.51% in Wednesday's first session as foreign investors recorded Rp288.66 billion in net selling. Market News. 16 Dec 2026, 12:40 WIB. ·.\nSource: https://pluang.com/en/news-feed/investor-asing-jual-saham-saat-ihsg-melemah-jelang-bi-rate\nSource ID: src_b5444a346f\n\n[2026-12-15 | 1d ago | STANDARD] IHSG Diproyeksikan Melemah, Tekanan Pasar Global dan Regional ...\nBerdasarkan aktivitas investor asing pada perdagangan 15 Desember 2026, saham yang mencatatkan net foreign buy terbesar antara lain BBCA, BRMS, dan BMRI.\nSource: https://www.topbusiness.id/142312/ihsg-diproyeksikan-melemah-tekanan-pasar-global-",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": 0.0393,
+    "raw_figure": "39.26 miliar",
+    "direction": "Buy",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": 0.0393,
+    "all_market_net_trillion": null,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-16",
+    "target_date": "2026-12-16",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-16, target=2026-12-16",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-16, target=2026-12-16",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-16",
+        "retrieved_at": "2026-12-16T17:20:25+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-16",
+        "retrieved_at": "2026-12-16T17:20:26+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-16",
+        "retrieved_at": "2026-12-16T17:20:38+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-16",
+        "retrieved_at": "2026-12-16T17:20:38+07:00",
+        "valid": true
+      }
+    }
+  }
+}
