@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-17",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 67,
+  "ihsg_actual": "Bearish",
+  "ihsg_actual_pct": -0.29,
+  "ihsg_correct": true,
+  "foreign_flow_predicted": "Distribution",
+  "foreign_flow_actual": "Stagnant",
+  "foreign_flow_correct": false,
+  "sector_accuracy": {
+    "Energy / Oil & Gas": false,
+    "Consumer Goods & Pharmaceuticals": null,
+    "Technology / Growth Stocks": null,
+    "Banking": null
+  },
+  "error_rate_pct": 50,
+  "accuracy_score": 50,
+  "rca_unanticipated": [
+    "Bank Indonesia menaikkan BI Rate sebesar 25 bps menjadi 6,25% dalam RDG Desember 2026"
+  ],
+  "rca_overestimated": [],
+  "rca_underestimated": [
+    "Tekanan depresiasi nilai tukar Rupiah di atas level psikologis Rp18.400/USD yang mendorong pelemahan lanjutan ke level Rp18.425/USD"
+  ],
+  "rca_info_delay": [
+    "Keputusan resmi kenaikan suku bunga BI Rate sebesar 25 bps menjadi 6,25% yang dirilis pada saat atau setelah pembukaan pasar"
+  ],
+  "rca_inverse_correlation": [
+    "Sektor Energi (minyak mentah WTI naik +2.03%) diprediksi bullish tetapi sektor energi aktualnya turun -0.33% karena tertekan sentimen makroekonomi domestik dan kenaikan suku bunga."
+  ],
+  "lessons": [
+    "Ketika sektor energi diprediksi bullish di tengah kenaikan harga minyak WTI sebesar +2,03%, tetapi terjadi pengetatan likuiditas domestik, maka sektor energi justru melemah 0,33%."
+  ],
+  "summary": "Prediksi pergerakan Bearish IHSG terbukti akurat dengan penurunan 0,29% ke level 5.061,28 yang diperparah oleh aksi jual asing serta kejutan kenaikan BI Rate sebesar 25 bps menjadi 6,25%.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18425.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 79.93,
+      "previous_close": 78.34,
+      "change_pct": 2.03,
+      "signal": "Up",
+      "retrieved_at": "2026-12-17T20:01:03+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-17"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 86.6,
+      "previous_close": 86.18,
+      "change_pct": 0.49,
+      "signal": "Up",
+      "retrieved_at": "2026-12-17T20:01:04+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-17"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.77,
+      "previous_close": 3.9,
+      "change_pct": -3.36,
+      "signal": "Down",
+      "retrieved_at": "2026-12-17T20:01:04+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-17"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-17 | 0d ago | STANDARD] Bubble at Night We Met, Thu 17 Dec - Guestlist Ticket\nBubble at Night We Met in Nashville, Thursday 17 December 2026. Doors open at 9:00 PM CST. Guests must be 21 or older. Details and more nights at Night We…\nSource: https://guestlistticket.com/events/bubble-ae9f6f8a\nSource ID: src_4e4248c9d1\n\n[date unknown | freshness: unknown | STANDARD] Untitled\nNo information is available for this page.\nSource: https://www.dunhilltraveldeals.com/c/d/28448\nSource ID: src_6365d27324\n\nSource IDs: src_4e4248c9d1, src_6365d27324",
+      "source_ids": [
+        "src_4e4248c9d1",
+        "src_6365d27324"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-17T20:01:07+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": 1500.0,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Thu, 17 Dec 2026 09:00:00 GMT | freshness: unknown | STANDARD] SOP (5126) Overview - SARAWAK OIL PALMS BHD | I3investor\nGlobal crude palm oil (CPO) prices could surge to as high as $1,500 per metric ton in the second half of 2026, crude palm oil (CPO) prices.\nSource: https://klse.i3investor.com/web/stock/overview/5126\nSource ID: src_2b07864b49\n\n[Thu, 17 Dec 2026 03:00:00 GMT | freshness: unknown | STANDARD] Harga Komoditas: Minyak Mentah Melesat 3,6%, Nikel Turun 0,94%\ncrude palm oil (CPO) USD 86,18 per barel, naik USD 3,01 atau 3,62 … crude palm oil (CPO) naik pada penutupan perdagangan Rabu\nSource IDs: src_2b07864b49, src_ad88fe8776, src_9747a2abf9",
+      "source_ids": [
+        "src_2b07864b49",
+        "src_ad88fe8776",
+        "src_9747a2abf9"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-17T20:01:09+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-17T20:01:12+07:00"
+    }
+  },
+  "market_regime": "BEARISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": true,
+    "flow_reason": "classified_successfully",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": 0.19,
+    "stored_usdidr_change_pct": 0.13,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": 0.13,
+  "rupiah_signal": "Weakened"
+}

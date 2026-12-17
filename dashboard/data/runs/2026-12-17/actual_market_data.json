@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-17",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_4e4248c9d1",
+    "src_6365d27324",
+    "src_2b07864b49",
+    "src_ad88fe8776",
+    "src_9747a2abf9",
+    "src_9d92e653bb",
+    "src_d62ff08d4e",
+    "src_da76d813e8",
+    "src_35212c6dd3",
+    "src_9bcdffb243",
+    "src_35212c6dd3",
+    "src_c1d79d8893",
+    "src_d0e9c1e61b",
+    "src_35b050098b"
+  ],
+  "target_date": "2026-12-17",
+  "ihsg": {
+    "status": "ok",
+    "close": 5061.28,
+    "prev": 5076.0,
+    "change_pct": -0.29,
+    "change_pts": -14.72,
+    "signal": "Bearish",
+    "open": 5088.52,
+    "high": 5100.19,
+    "low": 5036.22,
+    "volume": 0,
+    "candle_date": "2026-12-17",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-17T20:01:03+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18425.0,
+    "prev": 18401.0,
+    "change_pct": 0.13,
+    "signal": "Weakened",
+    "candle_date": "2026-12-17",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-17T20:01:03+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5061.28,
+  "ihsg_prev": 5076.0,
+  "ihsg_change_pct": -0.29,
+  "ihsg_change_pts": -14.72,
+  "ihsg_signal": "Bearish",
+  "ihsg_open": 5088.52,
+  "ihsg_high": 5100.19,
+  "ihsg_low": 5036.22,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 86.89,
+  "dynamic_s1": 4974.39,
+  "dynamic_r1": 5148.17,
+  "dynamic_s2": 4887.5,
+  "dynamic_r2": 5235.06,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-17T20:01:03+07:00",
+  "usdidr_rate": 18425.0,
+  "usdidr_prev": 18401.0,
+  "usdidr_change_pct": 0.13,
+  "rupiah_signal": "Weakened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-17T20:01:03+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 79.93,
+      "previous_close": 78.34,
+      "change_pct": 2.03,
+      "signal": "Up",
+      "retrieved_at": "2026-12-17T20:01:03+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-17"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 86.6,
+      "previous_close": 86.18,
+      "change_pct": 0.49,
+      "signal": "Up",
+      "retrieved_at": "2026-12-17T20:01:04+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-17"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.77,
+      "previous_close": 3.9,
+      "change_pct": -3.36,
+      "signal": "Down",
+      "retrieved_at": "2026-12-17T20:01:04+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-17"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-17 | 0d ago | STANDARD] Bubble at Night We Met, Thu 17 Dec - Guestlist Ticket\nBubble at Night We Met in Nashville, Thursday 17 December 2026. Doors open at 9:00 PM CST. Guests must be 21 or older. Details and more nights at Night We…\nSource: https://guestlistticket.com/events/bubble-ae9f6f8a\nSource ID: src_4e4248c9d1\n\n[date unknown | freshness: unknown | STANDARD] Untitled\nNo information is available for this page.\nSource: https://www.dunhilltraveldeals.com/c/d/28448\nSource ID: src_6365d27324\n\nSource IDs: src_4e4248c9d1, src_6365d27324",
+      "source_ids": [
+        "src_4e4248c9d1",
+        "src_6365d27324"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-17T20:01:07+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": 1500.0,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Thu, 17 Dec 2026 09:00:00 GMT | freshness: unknown | STANDARD] SOP (5126) Overview - SARAWAK OIL PALMS BHD | I3investor\nGlobal crude palm oil (CPO) prices could surge to as high as $1,500 per metric ton in the second half of 2026, crude palm oil (CPO) prices.\nSource: https://klse.i3investor.com/web/stock/overview/5126\nSource ID: src_2b07864b49\n\n[Thu, 17 Dec 2026 03:00:00 GMT | freshness: unknown | STANDARD] Harga Komoditas: Minyak Mentah Melesat 3,6%, Nikel Turun 0,94%\ncrude palm oil (CPO) USD 86,18 per barel, naik USD 3,01 atau 3,62 … crude palm oil (CPO) naik pada penutupan perdagangan Rabu\nSource IDs: src_2b07864b49, src_ad88fe8776, src_9747a2abf9",
+      "source_ids": [
+        "src_2b07864b49",
+        "src_ad88fe8776",
+        "src_9747a2abf9"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-17T20:01:09+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-17T20:01:12+07:00"
+    }
+  },
+  "top_movers": "No fresh results found for today.",
+  "sector_performance": "[2026-12-17 | 0d ago | TRUSTED] Ringkasan Saham\n17 Desember 2026|07:00 WIB. Data Pasar · Produk & Layanan · Perusahaan Tercatat · IDX Syariah · Anggota Bursa & Partisipan · Berita · Peraturan · Investor\nSource: https://www.idx.co.id/id/data-pasar/ringkasan-perdagangan/ringkasan-saham\nSource ID: src_9d92e653bb\n\n[Thu, 17 Dec 2026 10:00:00 GMT | freshness: unknown | TRUSTED] 7 Sektor Saham Turun, Keuangan Jatuh Paling Dalam (Kamis, 17 ...\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) turun 0,29% ke level 5.061,28 pada penutupan perdagangan Kamis (17/12/2026).\nSource: https://databoks.katadata.co.id/pasar/statistik/6b23abf7b9a65/7-sektor-saham-turun-keuangan-jatuh-paling-dalam-kamis-17-desember-2026\nSource ID: src_d62ff08d4e\n\n[Thu, 17 Dec 2026 07:00:00 GMT | freshness: unknown | TRUSTED] JP Morgan Harap Reformasi Pasar Modal Dorong IHSG pada Tahun 2027\nSebagai informasi, IHSG ditutup melemah 9,09 poin atau 0,18% ke 5.066,91 pada akhir perdagangan sesi I hari ini, Kamis (17/12/2026). Sebanyak 252 saham naik,\nSource: https://investasi.kontan.co.id/news/jp-morgan-harap-reformasi-pasar-modal-dorong-ihsg-pada-tahun-2027\nSource ID: src_da76d813e8\n\n[Thu, 17 Dec 2026 11:00:00 GMT | freshness: unknown | TRUSTED] IHSG Turun 5 Hari Berturut-turut, Net Sell Asing Berlanjut Hingga Kamis ...\nSektor transportasi dan logistik terpangkas 0,51%. Sektor properti dan real estat turun 0,50%. Sektor infrastruktur melemah 0,45%. Sektor energi turun 0,33%.\nSource: https://pusatdata.kontan.co.id/news/ihsg-turun-5-hari-berturut-turut-net-sell-asing-berlanjut-hingga-kamis-1712\nSource ID: src_35212c6dd3\n\n[Thu, 17 Dec 2026 02:00:00 GMT | freshness: unknown | TRUSTED] Siap Cuan kala IHSG Merah? Simak 5 Saham Pilihan Hari Ini\nSejumlah saham masih mencatatkan penguatan dan menjadi penopang indeks, di antaranya BBCA yang naik 0,44%, TPIA menguat 3,08%, serta IMPC melonjak 7,35%.\nSource: https://www.cnbcindonesia.com/market/20261217082859-17-794956/siap-cuan-kala-ihsg-merah-simak-5-saham-pilihan-hari-ini\nSource ID: src_9bcdffb243\n\nSource IDs: src_9d92e653bb, src_d62ff08d4e, src_da76d813e8, src_35212c6dd3, src_9bcdffb243",
+  "foreign_flow_raw": "[2026-12-17 | 0d ago | TRUSTED] IHSG Turun 5 Hari Berturut-turut, Net Sell Asing Berlanjut Hingga Kamis ...\n17 Desember 2026. Investor asing mencatat net sell atau jual bersih Rp 409 miliar di seluruh pasar saat IHSG turun. Net sell asing di pasar reguler sebesar Rp\nSource: https://pusatdata.kontan.co.id/news/ihsg-turun-5-hari-berturut-turut-net-sell-asing-berlanjut-hingga-kamis-1712\nSource ID: src_35212c6dd3\n\n[Thu, 17 Dec 2026 07:00:00 GMT | freshness: unknown | TRUSTED] Dana Asing Keluar Rp225,3 Miliar, Asing Lepas 10 Saham Ini\nInvestor asing mencatatkan net sell sebesar Rp225,38 miliar pada perdagangan sesi I Kamis (17/12/2026). Mengutip Stockbit Sekuritas, berdasarkan data Foreign\nSource: https://www.cnbcindonesia.com/market/20261217132101-17-795090/dana-asing-keluar-rp2253-miliar-asing-lepas-10-saham-ini\nSource ID: src_c1d79d8893\n\n[Thu, 17 Dec 2026 08:00:00 GMT | freshness: unknown | STANDARD] Rp 1,23 Triliun Dana Asing Keluar dari Bursa RI, Saham Perbankan Banyak ...\nAksi jual bersih atau net sell investor asing mencapai Rp 225,38 miliar pada perdagangan sesi pertama, Kamis (17/12/2026).\nSource: https://money.kompas.com/read/2026/12/17/145319826/rp-123-triliun-dana-asing-keluar-dari-bursa-ri-saham-perbankan-banyak-dijual\nSource ID: src_d0e9c1e61b\n\n[Thu, 17 Dec 2026 08:00:00 GMT | freshness: unknown | STANDARD] Bos Bursa Pede Dana Asing Rp 101 Triliun Masuk Pasar Saham, Ini ...\nIndeks Harga Saham Gabungan (IHSG) terus mencatatkan aksi jual bersih investor asing (net fore",
+  "foreign_flow": {
+    "signal": "Stagnant",
+    "net_trillion": -0.409,
+    "raw_figure": "409 miliar",
+    "direction": "Sell",
+    "market_scope": "regular",
+    "is_all_market": false,
+    "regular_net_trillion": -0.409,
+    "all_market_net_trillion": -0.409,
+    "divergence_alert": null,
+    "reason": "classified_successfully",
+    "matched_date": "2026-12-17",
+    "target_date": "2026-12-17",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Stagnant",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=2026-12-17, target=2026-12-17",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=2026-12-17, target=2026-12-17",
+      "sector_data_is_close": true
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-17",
+        "retrieved_at": "2026-12-17T20:01:03+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-17",
+        "retrieved_at": "2026-12-17T20:01:03+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-17",
+        "retrieved_at": "2026-12-17T20:01:19+07:00",
+        "valid": true,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-17",
+        "retrieved_at": "2026-12-17T20:01:19+07:00",
+        "valid": true
+      }
+    }
+  }
+}
