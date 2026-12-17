@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-17",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 67,
+  "foreign_flow_signal": "Distribution",
+  "foreign_flow_net": "Net Sell Rp356,28 miliar di seluruh pasar (Net Sell pasar reguler sebesar Rp369,86 miliar) [src_da270bd62b].",
+  "sector_bullish": [
+    "Energy / Oil & Gas"
+  ],
+  "sector_bearish": [
+    "Consumer Goods & Pharmaceuticals",
+    "Technology / Growth Stocks"
+  ],
+  "sector_neutral": [
+    "Banking"
+  ],
+  "recommended_tickers": [
+    "BBCA",
+    "GOTO",
+    "KLBF",
+    "MEDC",
+    "AALI",
+    "ADRO",
+    "INCO",
+    "MDKA",
+    "TINS",
+    "WGSH"
+  ],
+  "key_risk": "Risiko utama hari ini adalah kelanjutan tekanan depresiasi nilai tukar Rupiah di atas level psikologis Rp18.400/USD serta aksi jual lanjutan investor asing di pasar reguler yang dapat mendorong IHSG menguji level *support* kritis di bawah 5,050.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_063b7fc553",
+    "src_52e15f0543",
+    "src_57b13ac701",
+    "src_6fb913120e",
+    "src_97b3ac4b31",
+    "src_9d92e653bb",
+    "src_aaa5536c77",
+    "src_abee7d5bde",
+    "src_b4846c5b42",
+    "src_da270bd62b",
+    "src_e388fa0cc5",
+    "src_e56052edf2",
+    "src_fff4160e6a"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 43.5,
+  "lock_hash": "feb370dbacb6943a",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-17",
+  "created_at": "2026-12-17T07:31:22+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-17T07:31:22+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
