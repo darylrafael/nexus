@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-18",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 65,
+  "foreign_flow_signal": "Distribution",
+  "foreign_flow_net": "Net Sell Rp356,28 Miliar di seluruh pasar (Net Sell di pasar reguler sebesar Rp369,86 miliar, sementara di pasar tunai dan negosiasi tercatat net buy Rp13,58 miliar) [src_da270bd62b].",
+  "sector_bullish": [
+    "Energy / Oil & Gas Upstream"
+  ],
+  "sector_bearish": [
+    "Banking & Financials",
+    "Infrastructure & Utilities"
+  ],
+  "sector_neutral": [
+    "Mining / Metals"
+  ],
+  "recommended_tickers": [
+    "BBNI",
+    "BBRI",
+    "BRMS",
+    "AMMN",
+    "BBCA",
+    "BMRI",
+    "ELSA",
+    "MEDC",
+    "TLKM",
+    "INDY"
+  ],
+  "key_risk": "Tekanan lanjutan dari depresiasi nilai tukar rupiah dan tingginya aksi jual bersih asing pada saham-saham *blue chip* perbankan pasca kenaikan BI-Rate menjadi 6,25% berpotensi menyeret IHSG menguji batas *support* terdekatnya.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_0cbd9319bf",
+    "src_3778a2ffb8",
+    "src_37b953796e",
+    "src_531507809e",
+    "src_9e4c07a36f",
+    "src_ab11554d99",
+    "src_b38e776320",
+    "src_d3bd1e9dbe",
+    "src_da270bd62b",
+    "src_f3ba47e290"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 44.4,
+  "lock_hash": "4f1ac5e67e153cca",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-18",
+  "created_at": "2026-12-18T07:31:30+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-18T07:31:30+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
