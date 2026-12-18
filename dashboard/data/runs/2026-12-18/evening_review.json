@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-18",
+  "ihsg_predicted": "Bearish",
+  "ihsg_confidence": 65,
+  "ihsg_actual": "Bullish",
+  "ihsg_actual_pct": 2.57,
+  "ihsg_correct": false,
+  "foreign_flow_predicted": "Distribution",
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
+  "sector_accuracy": {
+    "Energy / Oil & Gas Upstream": true,
+    "Banking & Financials": false,
+    "Infrastructure & Utilities": null,
+    "Mining / Metals": null
+  },
+  "error_rate_pct": 81,
+  "accuracy_score": 19,
+  "rca_unanticipated": [
+    "Pelonjakan pasar global mengikuti reli kuat di Wall Street dan sektor teknologi/AI Asia yang mendorong sentimen positif lintas regional"
+  ],
+  "rca_overestimated": [
+    "Dampak negatif kenaikan BI-Rate menjadi 6,25% yang sebelumnya diprediksi akan terus menyeret IHSG ke zona merah"
+  ],
+  "rca_underestimated": [
+    "Ketahanan dan aksi beli pada saham bank besar yang justru menjadi penopang kebangkitan IHSG di sesi perdagangan"
+  ],
+  "rca_info_delay": [
+    "Data reli Wall Street dan pemulihan tajam bursa Asia yang terjadi sesaat sebelum pembukaan pasar"
+  ],
+  "rca_inverse_correlation": [
+    "Pagi hari diantisipasi bearish akibat kenaikan suku bunga dan pelemahan rupiah, namun pasar justru berbalik arah (rebound) melonjak 2,57% ditopang sektor energi dan perbankan besar."
+  ],
+  "lessons": [
+    "Ketika sentimen negatif dari kenaikan BI-Rate menjadi 6,25% mendominasi ekspektasi pagi, tetapi reli kuat bursa global dan sektor teknologi terjadi, maka IHSG justru melompat 2,57% ke level 5.191,5.",
+    "Ketika pasar dihadapkan pada tekanan distribusi asing dan pelemahan rupiah ke 18.405, tetapi saham-saham perbankan besar dan sektor energi memimpin penguatan, maka IHSG berhasil mencatat kinerja terbaik di bursa Asia dengan kenaikan 2,57%."
+  ],
+  "summary": "Pagi hari diprediksi bearish akibat kenaikan BI-Rate dan tekanan rupiah, namun IHSG justru berbalik melonjak 2,57% ke 5.191,5 didorong oleh sentimen positif reli pasar global dan pemulihan saham-saham pilihan di sektor energi dan perbankan.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18405.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 80.27,
+      "previous_close": 81.51,
+      "change_pct": -1.52,
+      "signal": "Down",
+      "retrieved_at": "2026-12-18T20:00:59+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-18"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 87.24,
+      "previous_close": 89.66,
+      "change_pct": -2.7,
+      "signal": "Down",
+      "retrieved_at": "2026-12-18T20:00:59+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-18"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.53,
+      "previous_close": 3.61,
+      "change_pct": -2.13,
+      "signal": "Down",
+      "retrieved_at": "2026-12-18T20:00:59+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-18"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[Thu, 17 Dec 2026 23:00:00 GMT | freshness: unknown | TRUSTED] ​Saham Lapis Kedua Lebih Tangguh dari IHSG, Ini Sektor dan Saham Pilihan 2027\n​Saham Lapis Kedua Lebih Tangguh dari IHSG, Ini Sektor dan Saham Pilihan 2027\nSource: https://investasi.kontan.co.id/news/saham-lapis-kedua-lebih-tangguh-dari-ihsg-ini-sektor-dan-saham-pilihan-2027\nSource ID: src_34586ec6a4\n\n[Thu, 17 Dec 2026 22:00:00 GMT | freshness: unknown | TRUSTED] Cek Rekomendasi Saham Second Liner Pilihan Saat Pasar Lesu Jelang Akhir Tahun\nCek Rekomendasi Saham Second Liner Pilihan Saat Pasar Lesu Jelang Akhir Tahun\nSource: https:/\nSource IDs: src_34586ec6a4, src_6625a5f365, src_87b79dbf88, src_a595385113, src_cbc604b18c",
+      "source_ids": [
+        "src_34586ec6a4",
+        "src_6625a5f365",
+        "src_87b79dbf88",
+        "src_a595385113",
+        "src_cbc604b18c"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-18T20:01:00+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-31 | 0d ago | STANDARD] Harga TBS Sawit Bangka Belitung Tercatat Turun Periode 16-31 Desember 2026\nHarga TBS Sawit Bangka Belitung Tercatat Turun Periode 16-31 Desember 2026\nSource: https://www.sawitsetara.co/artikel/Harga%20TBS/harga-tbs-sawit-bangka-belitung-tercatat-turun-periode-16-31-desember-2026\nSource ID: src_3bda38ef6e\n\n[Fri, 18 Dec 2026 07:00:00 GMT | freshness: unknown | STANDARD] Harga TBS Sumut Naik hingga Rp87/Kg, APKASINDO Soroti Pembatasan Angkutan Sawit Jelang dan Saat Nataru: Kenaikan Tidak Ada Artinya!\nHarga TBS Sumut Naik hingga Rp87/Kg, APKASINDO Soroti Pembatasan\nSource IDs: src_3bda38ef6e, src_c114f033e6",
+      "source_ids": [
+        "src_3bda38ef6e",
+        "src_c114f033e6"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-18T20:01:04+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-18T20:01:08+07:00"
+    }
+  },
+  "market_regime": "BULLISH_TREND",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "midday_session_rejected",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": -0.109,
+    "stored_usdidr_change_pct": 0.033,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": 0.033,
+  "rupiah_signal": "Weakened"
+}
