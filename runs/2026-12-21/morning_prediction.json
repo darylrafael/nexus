@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-21",
+  "ihsg_signal": "Bullish",
+  "ihsg_confidence": 61,
+  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_net": "Net Sell Rp315,22 miliar di seluruh pasar (Net Sell Pasar Reguler sebesar Rp221,20 miliar; Net Sell Pasar Tunai & Negosiasi sebesar Rp94,02 miliar) [src_36612f0ac6].",
+  "sector_bullish": [
+    "Keuangan (Financials)",
+    "Teknologi (Technology)"
+  ],
+  "sector_bearish": [
+    "Infrastruktur & Barang Baku"
+  ],
+  "sector_neutral": [
+    "Energi (Energy)"
+  ],
+  "recommended_tickers": [
+    "BBCA",
+    "BBRI",
+    "BRIS",
+    "BMRI",
+    "GOTO",
+    "TLKM",
+    "UNTR",
+    "EMTK",
+    "RAJA"
+  ],
+  "key_risk": "Potensi peningkatan volatilitas akibat menipisnya likuiditas pasar menjelang libur panjang akhir tahun yang dikombinasikan dengan bayang-bayang eskalasi geopolitik di Timur Tengah dan angka aliran dana asing yang masih berada dalam fase distribusi tipis di pasar reguler.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_2e2dd1c744",
+    "src_36612f0ac6",
+    "src_547bcaa1e2",
+    "src_86f8199cf9",
+    "src_8e6ba612ee",
+    "src_8f1db379ca",
+    "src_9facdb89cc",
+    "src_e449c9d614",
+    "src_ff3f3823c6"
+  ],
+  "raw_ihsg_signal": "Bullish",
+  "calibrated_confidence": 43.8,
+  "lock_hash": "aa02be4e31f4d57d",
+  "locked_at": "06:55 WIB",
+  "lock_status": "locked_pre_open",
+  "hash_computed_at": "2026-12-21",
+  "created_at": "2026-12-21T07:31:38+07:00",
+  "out_of_sample_verified": true,
+  "lock_note": "Locked pre-open at 2026-12-21T07:31:38+07:00",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
