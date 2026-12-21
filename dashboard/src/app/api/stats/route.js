@@ -212,20 +212,50 @@ function formatWatchlistNote(ticker, rawLine) {
 function cleanWatchlist(tickers, briefText) {
   if (!Array.isArray(tickers) || tickers.length === 0) return [];
   const lines = briefText ? briefText.split('\n') : [];
+  const tickerSet = new Set(tickers.map((t) => String(t).toUpperCase()));
 
-  return tickers.map(ticker => {
+  const countOtherTickers = (segment, currentTicker) => {
+    const upper = segment.toUpperCase();
+    let count = 0;
+    for (const t of tickerSet) {
+      if (t === currentTicker) continue;
+      if (new RegExp(`\\b${t}\\b`).test(upper)) count += 1;
+    }
+    return count;
+  };
+
+  return tickers.map((ticker) => {
+    const tUpper = String(ticker).toUpperCase();
     let note = "Sector catalyst from morning brief — research only";
     if (lines.length > 0) {
-      const matchLine = lines.find(l => {
-        const regex = new RegExp(`(?:^|[#*\\s-])${ticker}\\b`, 'i');
-        return regex.test(l);
-      });
-      if (matchLine) {
-        note = formatWatchlistNote(ticker, matchLine);
+      // 1. Prefer a line dedicated specifically to this ticker
+      const dedicatedRegex = new RegExp(`^\\s*(?:[-*•#]+\\s*)?(?:\\*\\*)?${tUpper}(?:\\*\\*)?\\s*[:\\-–—]`, 'i');
+      const dedicatedLine = lines.find((l) => dedicatedRegex.test(l));
+      if (dedicatedLine) {
+        note = formatWatchlistNote(tUpper, dedicatedLine);
+      } else {
+        // 2. Otherwise search for a ticker-scoped clause inside Affected Stocks / narrative lines
+        for (const l of lines) {
+          if (!new RegExp(`\\b${tUpper}\\b`, 'i').test(l)) continue;
+          const strippedPrefix = l.replace(/^\s*(?:[-*•]+\s*)?(?:\*\*)?(?:Affected Stocks|Top Accumulated|Top Distributed)(?:\*\*)?\s*:\s*/i, '');
+          const clauses = strippedPrefix.split(/[;•|]/).map((c) => c.trim()).filter(Boolean);
+          const ownClause = clauses.find(
+            (c) => new RegExp(`\\b${tUpper}\\b`, 'i').test(c) && countOtherTickers(c, tUpper) === 0
+          );
+          if (ownClause && ownClause.length >= 12) {
+            note = formatWatchlistNote(tUpper, ownClause);
+            break;
+          }
+          // Single-ticker line fallback (only when no other watchlist ticker shares the same line)
+          if (countOtherTickers(strippedPrefix, tUpper) === 0 && strippedPrefix.length >= 12 && !/^\s*###/.test(l)) {
+            note = formatWatchlistNote(tUpper, strippedPrefix);
+            break;
+          }
+        }
       }
     }
     return {
-      ticker,
+      ticker: tUpper,
       sector: "IDX Focus",
       bias: "MONITORED",
       note
@@ -299,25 +329,27 @@ export async function GET(request) {
       }
     }
 
-    // Current Jakarta date & time (supports deterministic test override via ?today=YYYY-MM-DD or NEXUS_TODAY_KEY)
-    const nowJktStr = new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" });
-    const nowJkt = new Date(nowJktStr);
-    const todayYear = nowJkt.getFullYear();
-    const todayMonth = String(nowJkt.getMonth() + 1).padStart(2, '0');
-    const todayDay = String(nowJkt.getDate()).padStart(2, '0');
-    const computedTodayKey = `${todayYear}-${todayMonth}-${todayDay}`;
+    // Current Jakarta date (deterministic en-CA YYYY-MM-DD; supports ?today=YYYY-MM-DD or NEXUS_TODAY_KEY)
+    const computedTodayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
     const todayKey = (todayParam && /^\d{4}-\d{2}-\d{2}$/.test(todayParam))
       ? todayParam
       : (process.env.NEXUS_TODAY_KEY || computedTodayKey);
     const minDate = process.env.NEXUS_MIN_DATE || null;
+
+    const provenanceCache = new Map();
+    const getProvenance = (date) => {
+      if (!provenanceCache.has(date)) {
+        provenanceCache.set(date, checkRunDirProvenance(path.join(runsDir, date)));
+      }
+      return provenanceCache.get(date);
+    };
 
     if (fs.existsSync(runsDir)) {
       const dates = fs.readdirSync(runsDir);
       for (const date of dates) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
         if (minDate && date < minDate) continue;
-        const runDirPath = path.join(runsDir, date);
-        const { isMock, reasons } = checkRunDirProvenance(runDirPath);
+        const { isMock, reasons } = getProvenance(date);
         if (isMock) {
           detectedMockRuns.push({ date, reasons });
           continue;
@@ -454,10 +486,27 @@ export async function GET(request) {
             const nextSessionIsTrueAtr = isTrueAtr;
             const nextSessionVolLabel = volatilityLabel;
             const hashComputedAt = predData.hash_computed_at || data.hash_computed_at || null;
+            const explicitReasons = Array.isArray(predData.degraded_reasons)
+              ? [...predData.degraded_reasons]
+              : (Array.isArray(data.degraded_reasons) ? [...data.degraded_reasons] : []);
+            if (isWebFallback && !explicitReasons.includes('web_fallback_price')) explicitReasons.push('web_fallback_price');
+            if (data.foreign_flow_actual === 'Unknown' && isUnscorable && !explicitReasons.includes('unverified_closing_flow')) {
+              explicitReasons.push('unverified_closing_flow');
+            }
+            const rawPredSignal = predData.ihsg_signal || data.ihsg_predicted || '';
+            const derivedStatus = predData.prediction_status
+              || data.prediction_status
+              || (String(rawPredSignal).toLowerCase() === 'insufficient data'
+                ? 'insufficient_data'
+                : (isWebFallback || explicitReasons.length > 0 ? 'degraded' : 'ok'));
 
             reviews.push({
               date,
               ...data,
+              prediction_status: derivedStatus,
+              degraded_reasons: explicitReasons,
+              as_of_wib: predData.as_of_wib || predData.created_at || data.created_at || null,
+              target_session_wib: predData.target_session_wib || date,
               premarket_summary: premarketSummary,
               _next_atr: nextSessionAtr,
               _next_is_true_atr: nextSessionIsTrueAtr,
@@ -517,9 +566,8 @@ export async function GET(request) {
             let yesterdayUsdIdr = null;
             let yesterdayCommodities = null;
 
-            const mockDateSet = new Set(detectedMockRuns.map(m => m.date));
             const sortedPastDates = dates
-              .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < date && (!minDate || d >= minDate) && !mockDateSet.has(d) && !checkRunDirProvenance(path.join(runsDir, d)).isMock)
+              .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < date && (!minDate || d >= minDate) && !getProvenance(d).isMock)
               .sort()
               .reverse();
 
@@ -566,11 +614,19 @@ export async function GET(request) {
               ? (pred.locked_at || "06:55 WIB")
               : null;
 
+            const predReasons = Array.isArray(pred.degraded_reasons) ? [...pred.degraded_reasons] : [];
+            const isInsufficient = pred.prediction_status === 'insufficient_data' || String(pred.ihsg_signal || '').toLowerCase() === 'insufficient data';
+            const predStatus = pred.prediction_status || (isInsufficient ? 'insufficient_data' : (predReasons.length > 0 ? 'degraded' : 'ok'));
+
             reviews.push({
               date,
-              ihsg_predicted: pred.ihsg_signal || "Neutral",
-              ihsg_confidence: pred.ihsg_confidence || null,
-              calibrated_confidence: nexusStats?.calibration?.calibrated_confidence_pct ?? pred.calibrated_confidence ?? null,
+              ihsg_predicted: pred.ihsg_signal || (isInsufficient ? "Insufficient Data" : "Unavailable"),
+              ihsg_confidence: pred.ihsg_confidence ?? null,
+              prediction_status: predStatus,
+              degraded_reasons: predReasons,
+              as_of_wib: pred.as_of_wib || pred.created_at || null,
+              target_session_wib: pred.target_session_wib || date,
+              calibrated_confidence: isInsufficient ? null : (nexusStats?.calibration?.calibrated_confidence_pct ?? pred.calibrated_confidence ?? null),
               lock_hash: pred.lock_hash || null,
               locked_at: predLockedAt,
               lock_status: predLockStatus,
@@ -764,6 +820,6 @@ export async function GET(request) {
     
   } catch (error) {
     console.error("API Error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: "Internal data feed error" }, { status: 500 });
   }
 }

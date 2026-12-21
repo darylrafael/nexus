@@ -58,13 +58,21 @@ export default function PayoffTrajectoryChart({ reviews = [], payoffStats = {} }
     return points;
   }, [reviews]);
 
+  const xAxisTicks = useMemo(() => {
+    const count = trajectoryData.length;
+    if (count <= 5) return trajectoryData.map((d) => d.shortDate);
+    const idxs = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(f * (count - 1)));
+    const uniqueIdxs = [...new Set(idxs)];
+    return uniqueIdxs.map((idx) => trajectoryData[idx].shortDate);
+  }, [trajectoryData]);
+
   if (trajectoryData.length < 2) {
     return null;
   }
 
   const width = 760;
-  const height = 180;
-  const padding = { top: 18, right: 24, bottom: 30, left: 54 };
+  const height = 168;
+  const padding = { top: 14, right: 10, bottom: 10, left: 6 };
 
   const activeKey =
     selectedStrategy === 'combined'
@@ -97,7 +105,9 @@ export default function PayoffTrajectoryChart({ reviews = [], payoffStats = {} }
 
   const latestVal = values[values.length - 1] || 0;
   const isPositive = latestVal >= 0;
-  const yTicks = [yMin, yMin + (yMax - yMin) * 0.33, yMin + (yMax - yMin) * 0.66, yMax];
+  const yTicks = [yMax, yMin + (yMax - yMin) * 0.66, yMin + (yMax - yMin) * 0.33, yMin];
+
+  const bandWidth = (width - padding.left - padding.right) / Math.max(1, trajectoryData.length - 1);
 
   const lastPt = trajectoryData[trajectoryData.length - 1] || {};
   const combinedBps = Number(payoffStats?.long_short_total_bps ?? lastPt.cumCombined ?? 0);
@@ -121,22 +131,22 @@ export default function PayoffTrajectoryChart({ reviews = [], payoffStats = {} }
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '8px',
-          marginBottom: '10px',
+          marginBottom: '12px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span className="font-mono text-xs font-bold" style={{ color: 'var(--accent-cyan)', letterSpacing: '0.04em' }}>
+          <span className="font-mono text-xs font-bold" style={{ color: 'var(--accent-brand)', letterSpacing: '0.04em' }}>
             CUMULATIVE PAYOFF CURVE
           </span>
-          <span className="font-mono text-xs" style={{ background: 'var(--surface-well)', padding: '2px 6px', borderRadius: '3px' }}>
+          <span className="font-mono text-xs" style={{ background: 'var(--surface-well)', color: 'var(--text-secondary)', padding: '3px 8px', borderRadius: '6px' }}>
             {trajectoryData.length} Sessions · 100 bps = 1.00%
           </span>
         </div>
 
-        <div className="filter-tabs" style={{ flexWrap: 'wrap' }}>
+        <div className="chapters-tabs" style={{ maxWidth: '100%' }}>
           <button
             type="button"
-            className={`filter-tab-btn font-mono text-xs ${selectedStrategy === 'long' ? 'active' : ''}`}
+            className={`chapter-tab-btn tnum ${selectedStrategy === 'long' ? 'active' : ''}`}
             onClick={() => setSelectedStrategy('long')}
             title={`Realizable Long-Only Headline Payoff: ${fmtBps(longBps)} (${fmtPct(longBps)})`}
           >
@@ -144,7 +154,7 @@ export default function PayoffTrajectoryChart({ reviews = [], payoffStats = {} }
           </button>
           <button
             type="button"
-            className={`filter-tab-btn font-mono text-xs ${selectedStrategy === 'combined' ? 'active' : ''}`}
+            className={`chapter-tab-btn tnum ${selectedStrategy === 'combined' ? 'active' : ''}`}
             onClick={() => setSelectedStrategy('combined')}
             title={`Theoretical Combined Long/Short: ${fmtBps(combinedBps)} (${fmtPct(combinedBps)})`}
           >
@@ -152,7 +162,7 @@ export default function PayoffTrajectoryChart({ reviews = [], payoffStats = {} }
           </button>
           <button
             type="button"
-            className={`filter-tab-btn font-mono text-xs ${selectedStrategy === 'short' ? 'active' : ''}`}
+            className={`chapter-tab-btn tnum ${selectedStrategy === 'short' ? 'active' : ''}`}
             onClick={() => setSelectedStrategy('short')}
             title={`Theoretical Short-Only: ${fmtBps(shortBps)} (${fmtPct(shortBps)})`}
           >
@@ -161,32 +171,110 @@ export default function PayoffTrajectoryChart({ reviews = [], payoffStats = {} }
         </div>
       </div>
 
+      {/* Live readout bar (responsive & never clips off-screen on 390px mobile) */}
       <div
-        tabIndex={0}
+        className="tnum"
+        style={{
+          minHeight: '36px',
+          padding: '7px 12px',
+          marginBottom: '8px',
+          borderRadius: '10px',
+          background: 'var(--surface-subtle)',
+          border: '1px solid var(--border-subtle)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '10px',
+          flexWrap: 'wrap',
+          fontSize: '12px',
+        }}
+      >
+        {hoveredPoint ? (() => {
+          const activeTradeBps = getActiveTradeBps(hoveredPoint);
+          return (
+            <>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+                {hoveredPoint.date} · Call:{' '}
+                <span style={{ color: hoveredPoint.pred === 'Bullish' ? 'var(--matched-text)' : hoveredPoint.pred === 'Bearish' ? 'var(--missed-text)' : 'var(--text-secondary)' }}>
+                  {hoveredPoint.pred}
+                </span>
+                {' '}· Actual: {hoveredPoint.actualPct > 0 ? `+${hoveredPoint.actualPct}%` : `${hoveredPoint.actualPct}%`}
+              </span>
+              <span style={{ color: 'var(--text-secondary)' }}>
+                Session:{' '}
+                {activeTradeBps === null ? (
+                  <strong>0 bps (flat)</strong>
+                ) : (
+                  <strong style={{ color: activeTradeBps >= 0 ? 'var(--matched-text)' : 'var(--missed-text)' }}>
+                    {fmtPct(activeTradeBps)}
+                  </strong>
+                )}
+                {' · '}Cum:{' '}
+                <strong style={{ color: hoveredPoint[activeKey] >= 0 ? 'var(--matched-text)' : 'var(--missed-text)' }}>
+                  {fmtPct(hoveredPoint[activeKey])} ({fmtBps(hoveredPoint[activeKey])})
+                </strong>
+              </span>
+            </>
+          );
+        })() : (
+          <span style={{ color: 'var(--text-secondary)' }}>
+            Hover or tap any column to inspect session payoff · Latest cumulative:{' '}
+            <strong style={{ color: latestVal >= 0 ? 'var(--matched-text)' : 'var(--missed-text)' }}>
+              {fmtPct(latestVal)} ({fmtBps(latestVal)})
+            </strong>
+          </span>
+        )}
+      </div>
+
+      {/* Crisp HTML Y-axis + responsive SVG plot + Crisp HTML X-axis (always >= 11px on 390px mobile) */}
+      <div
         role="region"
         aria-label="Interactive performance trajectory chart"
-        style={{ position: 'relative', width: '100%' }}
+        onMouseLeave={() => setHoveredPoint(null)}
+        style={{ display: 'flex', alignItems: 'stretch', gap: '8px', width: '100%' }}
       >
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
+        <div
+          className="font-mono tnum"
+          aria-hidden="true"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            padding: '6px 0 24px 0',
+            fontSize: '11px',
+            color: 'var(--text-secondary)',
+            textAlign: 'right',
+            minWidth: '46px',
+            flexShrink: 0,
+            lineHeight: 1,
+          }}
         >
-          <defs>
-            <linearGradient id="payoffPositiveGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--matched-text)" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="var(--matched-text)" stopOpacity="0.0" />
-            </linearGradient>
-            <linearGradient id="payoffNegativeGrad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stopColor="var(--missed-text)" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="var(--missed-text)" stopOpacity="0.0" />
-            </linearGradient>
-          </defs>
+          {yTicks.map((tickVal, i) => (
+            <span key={i}>{tickVal > 0 ? `+${(tickVal / 100).toFixed(1)}%` : `${(tickVal / 100).toFixed(1)}%`}</span>
+          ))}
+        </div>
 
-          {yTicks.map((tickVal, i) => {
-            const yPos = getY(tickVal);
-            return (
-              <g key={i}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+          >
+            <defs>
+              <linearGradient id="payoffPositiveGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--matched-text)" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="var(--matched-text)" stopOpacity="0.0" />
+              </linearGradient>
+              <linearGradient id="payoffNegativeGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stopColor="var(--missed-text)" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="var(--missed-text)" stopOpacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            {yTicks.map((tickVal, i) => {
+              const yPos = getY(tickVal);
+              return (
                 <line
+                  key={i}
                   x1={padding.left}
                   y1={yPos}
                   x2={width - padding.right}
@@ -195,138 +283,120 @@ export default function PayoffTrajectoryChart({ reviews = [], payoffStats = {} }
                   strokeDasharray="3 3"
                   strokeWidth="1"
                 />
-                <text
-                  x={padding.left - 8}
-                  y={yPos + 4}
-                  fill="var(--text-tertiary)"
-                  fontSize="11"
-                  fontFamily="var(--font-mono)"
-                  textAnchor="end"
-                >
-                  {tickVal > 0 ? `+${(tickVal / 100).toFixed(1)}%` : `${(tickVal / 100).toFixed(1)}%`}
-                </text>
-              </g>
-            );
-          })}
+              );
+            })}
 
-          <line
-            x1={padding.left}
-            y1={zeroY}
-            x2={width - padding.right}
-            y2={zeroY}
-            stroke="var(--border-strong)"
-            strokeWidth="1.5"
-            strokeDasharray="4 2"
-          />
+            <line
+              x1={padding.left}
+              y1={zeroY}
+              x2={width - padding.right}
+              y2={zeroY}
+              stroke="var(--border-strong)"
+              strokeWidth="1.5"
+              strokeDasharray="4 2"
+            />
 
-          <polygon
-            points={areaString}
-            fill={isPositive ? 'url(#payoffPositiveGrad)' : 'url(#payoffNegativeGrad)'}
-          />
+            <polygon
+              points={areaString}
+              fill={isPositive ? 'url(#payoffPositiveGrad)' : 'url(#payoffNegativeGrad)'}
+            />
 
-          <polyline
-            fill="none"
-            stroke={isPositive ? 'var(--matched-text)' : 'var(--missed-text)'}
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            points={pointsString}
-          />
+            <polyline
+              fill="none"
+              stroke={isPositive ? 'var(--matched-text)' : 'var(--missed-text)'}
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={pointsString}
+            />
 
-          {trajectoryData.map((d, i) => {
-            const cx = getX(i);
-            const cy = getY(d[activeKey]);
-            const isHovered = hoveredPoint?.date === d.date;
-            const tradeBps = getActiveTradeBps(d);
-            const dotFill =
-              tradeBps === null
-                ? 'var(--text-tertiary)'
-                : tradeBps >= 0
-                  ? 'var(--matched-text)'
-                  : 'var(--missed-text)';
-            const radius = tradeBps === null ? (isHovered ? 4.5 : 2.5) : isHovered ? 6 : 3.5;
+            {hoveredPoint && (() => {
+              const activeIdx = trajectoryData.findIndex((pt) => pt.date === hoveredPoint.date);
+              if (activeIdx < 0) return null;
+              const hx = getX(activeIdx);
+              return (
+                <line
+                  x1={hx}
+                  y1={padding.top}
+                  x2={hx}
+                  y2={height - padding.bottom}
+                  stroke="var(--accent-brand)"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                  opacity="0.85"
+                />
+              );
+            })()}
 
-            return (
-              <g
-                key={d.date}
-                onMouseEnter={() => setHoveredPoint(d)}
-                onMouseLeave={() => setHoveredPoint(null)}
-              >
+            {trajectoryData.map((d, i) => {
+              const cx = getX(i);
+              const cy = getY(d[activeKey]);
+              const isHovered = hoveredPoint?.date === d.date;
+              const tradeBps = getActiveTradeBps(d);
+              const dotFill =
+                tradeBps === null
+                  ? 'var(--text-tertiary)'
+                  : tradeBps >= 0
+                    ? 'var(--matched-text)'
+                    : 'var(--missed-text)';
+              const radius = tradeBps === null ? (isHovered ? 5 : 2.5) : isHovered ? 6.5 : 3.5;
+
+              return (
                 <circle
+                  key={`dot-${d.date}`}
                   cx={cx}
                   cy={cy}
                   r={radius}
                   fill={dotFill}
                   stroke="var(--surface)"
                   strokeWidth="1.5"
-                  style={{ transition: 'r 0.15s ease' }}
+                  style={{ transition: 'r 0.14s ease', pointerEvents: 'none' }}
                 />
-                {(i % 4 === 0 || i === trajectoryData.length - 1) && (
-                  <text
-                    x={cx}
-                    y={height - 10}
-                    fill="var(--text-tertiary)"
-                    fontSize="11"
-                    fontFamily="var(--font-mono)"
-                    textAnchor="middle"
-                  >
-                    {d.shortDate}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-        </svg>
+              );
+            })}
 
-        {hoveredPoint && (() => {
-          const activeTradeBps = getActiveTradeBps(hoveredPoint);
-          return (
-            <div
-              style={{
-                position: 'absolute',
-                top: '8px',
-                right: '12px',
-                background: 'var(--surface-well)',
-                border: '1px solid var(--border-strong)',
-                borderRadius: '6px',
-                padding: '8px 12px',
-                fontSize: '11.5px',
-                fontFamily: 'var(--font-mono)',
-                boxShadow: 'var(--shadow-raised)',
-                pointerEvents: 'none',
-                zIndex: 20,
-              }}
-            >
-              <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '3px' }}>
-                Session: {hoveredPoint.date}
-              </div>
-              <div>
-                Call:{' '}
-                <strong style={{ color: hoveredPoint.pred === 'Bullish' ? 'var(--matched-text)' : hoveredPoint.pred === 'Bearish' ? 'var(--missed-text)' : 'var(--text-secondary)' }}>
-                  {hoveredPoint.pred}
-                </strong>
-                {' · '}Actual:{' '}
-                <strong>{hoveredPoint.actualPct > 0 ? `+${hoveredPoint.actualPct}%` : `${hoveredPoint.actualPct}%`}</strong>
-              </div>
-              <div>
-                Session Payoff:{' '}
-                {activeTradeBps === null ? (
-                  <strong className="text-muted">No active {selectedStrategy} position (0 bps)</strong>
-                ) : (
-                  <strong style={{ color: activeTradeBps >= 0 ? 'var(--matched-text)' : 'var(--missed-text)' }}>
-                    {fmtPct(activeTradeBps)} ({fmtBps(activeTradeBps)})
-                  </strong>
-                )}
-              </div>
-              <div style={{ borderTop: '1px solid var(--border-subtle)', marginTop: '4px', paddingTop: '4px' }}>
-                Cumulative:{' '}
-                <strong style={{ color: hoveredPoint[activeKey] >= 0 ? 'var(--matched-text)' : 'var(--missed-text)' }}>
-                  {fmtPct(hoveredPoint[activeKey])} ({fmtBps(hoveredPoint[activeKey])})
-                </strong>
-              </div>
-            </div>
-          );
-        })()}
+            {/* Full-height nearest-X crosshair hit bands (hover, tap & keyboard focus) */}
+            {trajectoryData.map((d, i) => {
+              const cx = getX(i);
+              const bandX = Math.max(0, cx - bandWidth / 2);
+              return (
+                <rect
+                  key={`hit-${d.date}`}
+                  x={bandX}
+                  y={0}
+                  width={bandWidth}
+                  height={height}
+                  fill="transparent"
+                  tabIndex={i === 0 || i === trajectoryData.length - 1 ? 0 : -1}
+                  role="button"
+                  aria-label={`${d.date}: ${fmtPct(d[activeKey])}`}
+                  style={{ cursor: 'crosshair', outline: 'none' }}
+                  onMouseEnter={() => setHoveredPoint(d)}
+                  onClick={() => setHoveredPoint(d)}
+                  onFocus={() => setHoveredPoint(d)}
+                />
+              );
+            })}
+          </svg>
+
+          <div
+            className="font-mono tnum"
+            aria-hidden="true"
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginTop: '6px',
+              padding: '0 2px',
+              fontSize: '11px',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {xAxisTicks.map((lbl) => (
+              <span key={lbl}>{lbl}</span>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div
@@ -334,15 +404,26 @@ export default function PayoffTrajectoryChart({ reviews = [], payoffStats = {} }
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          fontSize: '11px',
-          color: 'var(--text-tertiary)',
-          marginTop: '8px',
+          fontSize: '11.5px',
+          color: 'var(--text-secondary)',
+          marginTop: '10px',
           flexWrap: 'wrap',
-          gap: '6px',
+          gap: '8px',
         }}
       >
-        <span>
-          ● Positive trade · ● Negative trade · ● No position · <strong>100 bps = 1.00%</strong>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ width: '7px', height: '7px', borderRadius: '9999px', background: 'var(--matched-text)', display: 'inline-block' }} aria-hidden="true" />
+            Positive trade
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ width: '7px', height: '7px', borderRadius: '9999px', background: 'var(--missed-text)', display: 'inline-block' }} aria-hidden="true" />
+            Negative trade
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ width: '7px', height: '7px', borderRadius: '9999px', background: 'var(--text-tertiary)', display: 'inline-block' }} aria-hidden="true" />
+            No position
+          </span>
         </span>
         <span>* Gross cash index simulation ex-fees; IDX cash index cannot be directly shorted by retail accounts.</span>
       </div>

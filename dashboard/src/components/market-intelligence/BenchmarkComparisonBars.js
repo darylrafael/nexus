@@ -55,7 +55,7 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
       score: persistencePct,
       count: `${persistenceCount}/${persistenceTotal}`,
       ...persistenceMeta,
-      barColor: '#f59e0b',
+      barColor: 'var(--warning-text)',
       isModel: false,
     },
     {
@@ -64,7 +64,7 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
       score: bearishPct,
       count: `${bearishCount}/${bearishTotal}`,
       ...bearishMeta,
-      barColor: '#ef4444',
+      barColor: 'var(--missed-text)',
       isModel: false,
     },
     {
@@ -73,7 +73,7 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
       score: bullishPct,
       count: `${bullishCount}/${bullishTotal}`,
       ...bullishMeta,
-      barColor: '#3b82f6',
+      barColor: 'var(--accent-blue)',
       isModel: false,
     },
     {
@@ -84,7 +84,7 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
       delta: 'Active Model',
       deltaType: 'neutral',
       explanation: `95% Wilson CI: [${lowerCI}%, ${upperCI}%]`,
-      barColor: 'var(--accent-cyan)',
+      barColor: 'var(--accent-brand)',
       isModel: true,
     },
   ];
@@ -92,7 +92,7 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
   return (
     <div className="benchmark-comparison-module" style={{ padding: '8px 0 0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
-        <span className="font-mono text-xs font-bold" style={{ color: 'var(--accent-cyan)', letterSpacing: '0.05em' }}>
+        <span className="font-mono text-xs font-bold" style={{ color: 'var(--accent-brand)', letterSpacing: '0.05em' }}>
           NAIVE BASELINE BENCHMARKS (n={totalSessions})
         </span>
         {totalSessions < 30 && (
@@ -101,7 +101,7 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
             border: '1px solid var(--warning-border)',
             color: 'var(--warning-text)',
             padding: '3px 8px',
-            borderRadius: '4px',
+            borderRadius: '8px',
           }}>
             n={totalSessions} &lt; 30 (Wide CI Band)
           </span>
@@ -114,15 +114,15 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
             key={item.id}
             style={{
               background: item.isModel ? 'var(--surface-well)' : 'var(--surface-subtle)',
-              border: item.isModel ? '1.5px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
-              borderRadius: '6px',
-              padding: '9px 12px',
+              border: item.isModel ? '1.5px solid var(--accent-brand)' : '1px solid var(--border-subtle)',
+              borderRadius: '12px',
+              padding: '10px 14px',
               position: 'relative',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', flexWrap: 'wrap', gap: '6px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', flexWrap: 'wrap', gap: '6px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="font-mono text-xs font-bold" style={{ color: item.isModel ? 'var(--accent-cyan)' : 'var(--text-primary)' }}>
+                <span className="font-mono text-xs font-bold" style={{ color: item.isModel ? 'var(--accent-brand)' : 'var(--text-primary)' }}>
                   {item.label}
                 </span>
                 <span className="font-mono text-xs text-muted">
@@ -130,7 +130,7 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="font-mono text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                <span className="font-mono text-sm font-bold tnum" style={{ color: 'var(--text-primary)' }}>
                   {item.score}%
                 </span>
                 {item.deltaType === 'lag' && (
@@ -166,12 +166,12 @@ export default function BenchmarkComparisonBars({ nStats = {} }) {
             </div>
 
             {item.isModel ? (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '5px', fontSize: '11px', fontFamily: 'var(--font-mono)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px', fontSize: '11.5px', fontFamily: 'var(--font-mono)', flexWrap: 'wrap', gap: '6px' }}>
                 <span style={{ color: 'var(--text-secondary)' }}>{item.explanation}</span>
-                <span style={{ color: 'var(--accent-cyan)' }}>CI Span: {(upperCI - lowerCI).toFixed(1)}%</span>
+                <span style={{ color: 'var(--accent-brand)' }}>CI Span: {(upperCI - lowerCI).toFixed(1)}%</span>
               </div>
             ) : (
-              <div style={{ marginTop: '4px', fontSize: '11px', color: 'var(--text-tertiary)' }}>
+              <div style={{ marginTop: '5px', fontSize: '11.5px', color: 'var(--text-secondary)' }}>
                 {item.explanation}
               </div>
             )}

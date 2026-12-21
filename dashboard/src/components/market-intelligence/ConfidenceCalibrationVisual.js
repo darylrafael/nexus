@@ -15,15 +15,15 @@ export default function ConfidenceCalibrationVisual({ calibration = {} }) {
   return (
     <div className="confidence-calibration-module" style={{ padding: '8px 0 0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
-        <span className="font-mono text-xs font-bold" style={{ color: 'var(--accent-cyan)', letterSpacing: '0.05em' }}>
+        <span className="font-mono text-xs font-bold" style={{ color: 'var(--accent-brand)', letterSpacing: '0.05em' }}>
           CONFIDENCE CALIBRATION &amp; BRIER SCORE
         </span>
-        <span className="font-mono text-xs font-bold" style={{
+        <span className="font-mono text-xs font-bold tnum" style={{
           background: 'var(--surface-well)',
           border: '1px solid var(--border-default)',
           color: 'var(--text-primary)',
           padding: '3px 8px',
-          borderRadius: '4px',
+          borderRadius: '8px',
         }}>
           Prior N₀={priorN0} · Cap {priorCap}% · w={empWeight}
         </span>
@@ -33,14 +33,14 @@ export default function ConfidenceCalibrationVisual({ calibration = {} }) {
         <div style={{
           background: 'var(--surface-subtle)',
           border: '1px solid var(--border-subtle)',
-          borderRadius: '6px',
-          padding: '10px 12px',
+          borderRadius: '12px',
+          padding: '12px 14px',
         }}>
           <div className="font-mono text-xs text-muted font-bold">RAW LLM CONFIDENCE</div>
-          <div className="font-mono text-xl font-bold" style={{ color: 'var(--text-tertiary)', margin: '4px 0 2px' }}>
+          <div className="font-mono text-xl font-bold tnum" style={{ color: 'var(--text-secondary)', margin: '4px 0 2px' }}>
             {statedConf !== null ? `${statedConf}%` : '—'}
           </div>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
+          <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
             Uncalibrated average across n={sampleN} sessions.
           </div>
         </div>
@@ -48,31 +48,31 @@ export default function ConfidenceCalibrationVisual({ calibration = {} }) {
         <div style={{
           background: 'var(--surface-subtle)',
           border: '1px solid var(--border-subtle)',
-          borderRadius: '6px',
-          padding: '10px 12px',
+          borderRadius: '12px',
+          padding: '12px 14px',
         }}>
           <div className="font-mono text-xs text-muted font-bold">REALIZED HIT RATE</div>
-          <div className="font-mono text-xl font-bold" style={{ color: 'var(--text-primary)', margin: '4px 0 2px' }}>
+          <div className="font-mono text-xl font-bold tnum" style={{ color: 'var(--text-primary)', margin: '4px 0 2px' }}>
             {realizedHit !== null ? `${realizedHit}%` : '—'}
           </div>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
+          <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
             Actual IHSG direction accuracy on IDX close.
           </div>
         </div>
 
         <div style={{
           background: 'var(--surface-well)',
-          border: `1.5px solid ${calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-cyan)'}`,
-          borderRadius: '6px',
-          padding: '10px 12px',
+          border: `1.5px solid ${calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-brand)'}`,
+          borderRadius: '12px',
+          padding: '12px 14px',
         }}>
-          <div className="font-mono text-xs font-bold" style={{ color: calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-cyan)' }}>
+          <div className="font-mono text-xs font-bold" style={{ color: calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-brand)' }}>
             CALIBRATED CONFIDENCE
           </div>
-          <div className="font-mono text-xl font-bold" style={{ color: calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-cyan)', margin: '4px 0 2px' }}>
+          <div className="font-mono text-xl font-bold tnum" style={{ color: calibratedConf !== null && calibratedConf >= 50 ? 'var(--matched-text)' : 'var(--accent-brand)', margin: '4px 0 2px' }}>
             {calibratedConf !== null ? `${calibratedConf.toFixed(1)}%` : '—'}
           </div>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
+          <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
             Shrinkage blend (w={empWeight} empirical, {(1 - Number(empWeight)).toFixed(2)} prior).
           </div>
         </div>
@@ -80,14 +80,14 @@ export default function ConfidenceCalibrationVisual({ calibration = {} }) {
         <div style={{
           background: 'var(--surface-subtle)',
           border: '1px solid var(--border-subtle)',
-          borderRadius: '6px',
-          padding: '10px 12px',
+          borderRadius: '12px',
+          padding: '12px 14px',
         }}>
           <div className="font-mono text-xs text-muted font-bold">BRIER SCORE</div>
-          <div className="font-mono text-xl font-bold" style={{ color: brierColor, margin: '4px 0 2px' }}>
+          <div className="font-mono text-xl font-bold tnum" style={{ color: brierColor, margin: '4px 0 2px' }}>
             {brierScore !== null ? brierScore.toFixed(4) : '—'}
           </div>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
+          <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
             0.00 = perfect · 0.25 = random · {brierScore !== null && brierScore > 0.25 ? 'Overconfident (>0.25)' : 'Calibrated'}
           </div>
         </div>

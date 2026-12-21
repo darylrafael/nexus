@@ -83,7 +83,7 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
             <span>{review.foreign_flow_actual || 'N/A'}</span>
             {review.foreign_flow_correct !== undefined && review.foreign_flow_correct !== null && (
               <span className={`font-semibold ${review.foreign_flow_correct ? 'text-matched' : 'text-missed'}`}>
-                ({review.foreign_flow_correct ? '✓' : '✗'})
+                ({review.foreign_flow_correct ? 'Match' : 'Miss'})
               </span>
             )}
           </div>

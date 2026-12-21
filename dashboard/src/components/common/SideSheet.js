@@ -38,11 +38,15 @@ export default function SideSheet({ isOpen, onClose, title, subtitle, tag, child
             {subtitle && <p className="sidesheet-subtitle font-mono">{subtitle}</p>}
           </div>
           <button 
+            type="button"
             className="sidesheet-close-btn" 
             onClick={onClose}
             aria-label="Close panel"
           >
-            ✕
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
           </button>
         </div>
         <div className="sidesheet-body">

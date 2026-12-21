@@ -3,7 +3,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Optional, Union
 from core.paths import get_data_dir
-from core.time import jakarta_now
+from core.time import JAKARTA_TZ, jakarta_now
 
 HOLIDAYS_PATH: Optional[Path] = None
 
@@ -132,4 +132,74 @@ def get_next_trading_day(
     while not is_idx_trading_day(cur):
         cur += timedelta(days=1)
     return cur.strftime("%Y-%m-%d")
+
+
+def resolve_target_session_wib(as_of_wib: Union[datetime, str, None] = None) -> dict:
+    """Resolve the target BEI/IDX trading session date and session phase in Asia/Jakarta (WIB).
+
+    Post-close (>= 16:00 WIB), weekend, and holiday timestamps roll forward deterministically
+    to the next official IDX trading day (skipping weekends and data/idx_holidays.json).
+    """
+    if as_of_wib is None:
+        dt_wib = jakarta_now()
+    elif isinstance(as_of_wib, str):
+        raw = as_of_wib.strip()
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        parsed = datetime.fromisoformat(raw)
+        dt_wib = parsed.astimezone(JAKARTA_TZ) if parsed.tzinfo is not None else parsed.replace(tzinfo=JAKARTA_TZ)
+    elif isinstance(as_of_wib, datetime):
+        dt_wib = as_of_wib.astimezone(JAKARTA_TZ) if as_of_wib.tzinfo is not None else as_of_wib.replace(tzinfo=JAKARTA_TZ)
+    else:
+        raise ValueError(f"Unsupported as_of_wib type: {type(as_of_wib).__name__}")
+
+    d = dt_wib.date()
+    weekday = d.weekday()
+    holidays = load_idx_holidays()
+    date_str = d.strftime("%Y-%m-%d")
+    total_min = dt_wib.hour * 60 + dt_wib.minute
+
+    if weekday >= 5:
+        phase = "weekend"
+    elif date_str in holidays:
+        phase = "holiday"
+    elif weekday == 4:
+        # Friday BEI hours: Session 1 (09:00-11:30), Break (11:30-14:00), Session 2 (14:00-16:00)
+        if total_min < 540:
+            phase = "pre_open"
+        elif total_min < 690:
+            phase = "session_1"
+        elif total_min < 840:
+            phase = "midday_break"
+        elif total_min < 960:
+            phase = "session_2"
+        else:
+            phase = "post_close"
+    else:
+        # Mon-Thu BEI hours: Session 1 (09:00-12:00), Break (12:00-13:30), Session 2 (13:30-16:00)
+        if total_min < 540:
+            phase = "pre_open"
+        elif total_min < 720:
+            phase = "session_1"
+        elif total_min < 810:
+            phase = "midday_break"
+        elif total_min < 960:
+            phase = "session_2"
+        else:
+            phase = "post_close"
+
+    if phase in ("weekend", "holiday", "post_close"):
+        target_date_str = get_next_trading_day(d, include_today=False)
+        rolled = True
+    else:
+        target_date_str = date_str
+        rolled = False
+
+    return {
+        "target_session_date": target_date_str,
+        "target_session_wib": f"{target_date_str} BEI Session",
+        "as_of_wib": dt_wib.isoformat(timespec="seconds"),
+        "session_phase": phase,
+        "rolled_to_next_session": rolled,
+    }
 

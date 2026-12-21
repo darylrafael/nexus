@@ -18,8 +18,13 @@ export default function RunDetailDrawer({ isOpen, onClose, run }) {
         <div className="evidence-metrics-grid">
           <div className="evidence-metric-item">
             <span className="font-mono text-xs text-muted">Status</span>
-            <span className={`font-mono text-base font-bold ${run.success ? 'text-matched' : 'text-missed'}`}>
-              {run.success ? '✓ SUCCESS' : '✕ FAILED'}
+            <span className={`font-mono text-base font-bold ${run.success ? 'text-matched' : 'text-missed'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              {run.success ? (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+              )}
+              <span>{run.success ? 'SUCCESS' : 'FAILED'}</span>
             </span>
           </div>
           <div className="evidence-metric-item">

@@ -73,6 +73,8 @@ def init_db(force: bool = False):
                 agents_used     TEXT    DEFAULT '{}'
             )
         """)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_sessions_timestamp ON sessions(timestamp);")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_sessions_agent ON sessions(agent);")
     setattr(mod, "_DB_INITIALIZED", active_path)
 
 

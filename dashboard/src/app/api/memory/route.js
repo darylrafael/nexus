@@ -329,6 +329,6 @@ export async function GET(request) {
     return response;
   } catch (error) {
     console.error('Memory API Error:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal memory feed error' }, { status: 500 });
   }
 }

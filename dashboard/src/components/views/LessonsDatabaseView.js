@@ -75,7 +75,8 @@ export default function LessonsDatabaseView({ theme, toggleTheme, embedded = fal
   const PAGE_SIZE = 8;
 
   useEffect(() => {
-    fetch('/api/memory')
+    const controller = new AbortController();
+    fetch('/api/memory', { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -83,12 +84,15 @@ export default function LessonsDatabaseView({ theme, toggleTheme, embedded = fal
       .then((json) => {
         if (!json.success) throw new Error(json.error || 'Failed parsing memory data');
         setData(json);
+        setLoading(false);
       })
       .catch((err) => {
+        if (err?.name === 'AbortError') return;
         console.error(err);
         setError(err.message);
-      })
-      .finally(() => setLoading(false));
+        setLoading(false);
+      });
+    return () => controller.abort();
   }, []);
 
   const stats = data?.stats || {};
@@ -335,8 +339,9 @@ export default function LessonsDatabaseView({ theme, toggleTheme, embedded = fal
                       <DomainBadge category={h.category} />
                       <span className="font-mono text-xs text-muted">{h.originDate}</span>
                     </div>
-                    <span className="font-mono text-xs text-matched font-bold">
-                      ✓ {h.validationRate ?? 0}% ({h.validated}/{h.observed} checks)
+                    <span className="font-mono text-xs text-matched font-bold" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span>{h.validationRate ?? 0}% ({h.validated}/{h.observed} checks)</span>
                     </span>
                   </div>
                   {h.trigger && h.outcome ? (

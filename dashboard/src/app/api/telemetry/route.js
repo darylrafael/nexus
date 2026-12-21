@@ -4,7 +4,17 @@ import path from 'path';
 import { getRunsDirectory } from '../../../lib/nexusData.js';
 
 function getTodayWibDateKey() {
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+}
+
+function getSessionWibDateKey(timestamp) {
+  if (!timestamp) return '';
+  const raw = String(timestamp).trim();
+  const parsed = new Date(raw);
+  if (!Number.isNaN(parsed.getTime()) && (raw.endsWith('Z') || /[+-]\d{2}:?\d{2}$/.test(raw))) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(parsed);
+  }
+  return raw.slice(0, 10);
 }
 
 function defaultTaskQuery(session) {
@@ -40,14 +50,27 @@ export async function GET() {
 
     const content = fs.readFileSync(telemetryPath, 'utf8');
     const telemetry = JSON.parse(content);
-    const sessions = Array.isArray(telemetry.sessions)
-      ? telemetry.sessions.map((s) => ({ ...s, query: defaultTaskQuery(s) }))
-      : [];
+    const rawSessions = Array.isArray(telemetry.sessions) ? telemetry.sessions : [];
+    const seenIds = new Set();
+    let hasDuplicateIds = false;
+    for (const s of rawSessions) {
+      if (s?.id != null && seenIds.has(s.id)) {
+        hasDuplicateIds = true;
+        break;
+      }
+      if (s?.id != null) seenIds.add(s.id);
+    }
+    const sessions = rawSessions.map((s, idx) => ({
+      ...s,
+      raw_id: s?.id ?? null,
+      id: hasDuplicateIds ? (rawSessions.length - idx) : (s?.id ?? (rawSessions.length - idx)),
+      query: defaultTaskQuery(s),
+    }));
     const todayWib = getTodayWibDateKey();
-    const runsToday = sessions.filter((s) => String(s.timestamp || '').startsWith(todayWib)).length;
+    const runsToday = sessions.filter((s) => getSessionWibDateKey(s.timestamp) === todayWib).length;
     const rawStats = telemetry.stats || {};
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
       isAvailable: true,
       stats: {
@@ -61,12 +84,14 @@ export async function GET() {
       agentBreakdown: telemetry.agentBreakdown || [],
       sessions,
     });
+    response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    return response;
   } catch (error) {
     console.error('Telemetry API Error:', error);
     return NextResponse.json(
       {
         success: false,
-        error: error.message,
+        error: 'Internal telemetry feed error',
         isAvailable: false,
       },
       { status: 500 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LessonsDatabaseView from "../components/views/LessonsDatabaseView";
 import ExecutionTelemetryView from "../components/views/ExecutionTelemetryView";
 import SideSheet from "../components/common/SideSheet";
@@ -71,9 +71,19 @@ const formatFlowLabel = (raw) => {
   return String(raw).replace("/", " / ");
 };
 
-const getIdxMarketStatus = () => {
+const getIdxMarketStatus = (holidays = {}) => {
   try {
     const now = new Date();
+    const todayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(now);
+    if (holidays && typeof holidays === "object" && holidays[todayKey]) {
+      return {
+        isOpen: false,
+        status: "closed",
+        label: "IDX Closed (Holiday)",
+        detail: String(holidays[todayKey]),
+      };
+    }
+
     const wibStr = now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" });
     const wib = new Date(wibStr);
     const day = wib.getDay();
@@ -148,47 +158,123 @@ function formatSourceLabel(url) {
   }
 }
 
+function sanitizeHttpUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.href;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function SignalIcon({ variant, size = 11 }) {
+  if (variant === "up") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M7 17 17 7" />
+        <path d="M8 7h9v9" />
+      </svg>
+    );
+  }
+  if (variant === "down") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M7 7 17 17" />
+        <path d="M17 8v9H8" />
+      </svg>
+    );
+  }
+  if (variant === "matched") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    );
+  }
+  if (variant === "missed") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    );
+  }
+  if (variant === "pending") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+    );
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+  );
+}
+
 function RenderWithSources({ text, sources = {} }) {
   if (!text || typeof text !== "string") return null;
 
-  const citationRegex = /([\(\[]?\s*(?:Source(?:\s*ID)?:?\s*)?(src_[a-zA-Z0-9_-]+)\s*[\)\]]?)/gi;
+  const citationRegex = /(\s*)([\(\[]?\s*(?:Source(?:\s*ID)?:?\s*)?(src_[a-zA-Z0-9_-]+)\s*[\)\]]?)([ \t]*[,.;:])?/gi;
   const parts = [];
   let lastIndex = 0;
+  let prevWasCitation = false;
   let match;
 
   while ((match = citationRegex.exec(text)) !== null) {
     const matchStart = match.index;
     const matchEnd = citationRegex.lastIndex;
-    const sourceId = match[2];
+    const leadingWs = match[1] || "";
+    const sourceId = match[3];
+    const trailingPunct = (match[4] || "").trim();
 
     if (matchStart > lastIndex) {
       parts.push(text.slice(lastIndex, matchStart));
+      prevWasCitation = false;
     }
 
     const sourceData = sources?.[sourceId] || sources?.[sourceId.replace("src_", "")];
-    const url = sourceData?.url;
+    const safeUrl = sanitizeHttpUrl(sourceData?.url);
     const title = sourceData?.title || "";
 
-    if (url) {
-      const displayLabel = formatSourceLabel(url);
+    if (trailingPunct) {
+      parts.push(trailingPunct);
+    }
+
+    if (safeUrl) {
+      const displayLabel = formatSourceLabel(safeUrl);
+      if (prevWasCitation || (!trailingPunct && leadingWs)) {
+        parts.push(" ");
+      } else if (trailingPunct) {
+        parts.push(" ");
+      }
 
       parts.push(
         <a
           key={`src-${sourceId}-${matchStart}`}
-          href={url}
+          href={safeUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="source-citation-pill"
-          title={title ? `${title}\n${url}` : url}
+          title={title ? `${title}\n${safeUrl}` : safeUrl}
         >
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg>
           <span>{displayLabel}</span>
-          <span className="source-citation-arrow">↗</span>
+          <span className="source-citation-arrow" aria-hidden="true">↗</span>
         </a>
       );
+      prevWasCitation = true;
+    } else if (!trailingPunct && leadingWs) {
+      parts.push(leadingWs);
     }
 
     lastIndex = matchEnd;
@@ -421,11 +507,15 @@ function MacroPulse({ review }) {
                   {hasPrice ? (
                     <>
                       <div className="macro-cell-val tnum">{formatCommodityPrice(item)}</div>
-                      {hasChange && (
+                      {hasChange ? (
                         <div className={`macro-cell-sub tnum ${isUp ? "text-matched" : "text-missed"}`}>
                           {formatPct(item.change_pct)} 1D
                         </div>
-                      )}
+                      ) : item.parse_confidence === "low" ? (
+                        <div className="macro-cell-sub" style={{ color: "var(--warning-text)" }} title="Extracted from web news snippet without direct futures quote">
+                          Web ref · low conf
+                        </div>
+                      ) : null}
                     </>
                   ) : (
                     <>
@@ -510,7 +600,7 @@ function ActionableMarketSetup({ review }) {
 
       {detailedTickers.length > 0 && (
         <div className="focus-ticker-grid" style={{ marginTop: "6px" }}>
-          {detailedTickers.slice(0, 4).map((item) => (
+          {detailedTickers.slice(0, 8).map((item) => (
             <div className="focus-ticker-cell" key={item.ticker}>
               <div className="ticker-cell-top">
                 <span className="ticker-symbol tnum">{item.ticker}</span>
@@ -722,8 +812,11 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
           {formatHeaderDate(review.date)}
         </td>
         <td style={{ whiteSpace: "nowrap" }}>
-          <span style={{ color: callColor, fontWeight: 600 }}>{review.ihsg_predicted || "Neutral"}</span>
-          {review.ihsg_confidence && (
+          <span style={{ color: callColor, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "4px" }}>
+            <SignalIcon variant={callLower.includes("bull") ? "up" : callLower.includes("bear") ? "down" : "flat"} size={11} />
+            <span>{review.ihsg_predicted || "Insufficient Data"}</span>
+          </span>
+          {review.ihsg_confidence != null && (
             <span className="tnum" style={{ color: "var(--text-tertiary)", marginLeft: "6px", fontSize: "12px" }}>
               {review.ihsg_confidence}%
             </span>
@@ -757,7 +850,7 @@ function HistoryRow({ review, isSelected, onSelectSession }) {
         </td>
         <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
           <span className="ledger-status-inline" style={{ color: verdictColor }}>
-            <span className="ledger-status-dot" aria-hidden="true" />
+            <SignalIcon variant={isPending ? "pending" : review.ihsg_correct ? "matched" : "missed"} size={11} />
             <span>{isPending ? "Live" : review.ihsg_correct ? "Matched" : "Missed"}</span>
           </span>
         </td>
@@ -939,6 +1032,37 @@ export default function Dashboard() {
     }
   };
 
+  const statsAbortRef = useRef(null);
+
+  const loadStats = useCallback(() => {
+    if (statsAbortRef.current) {
+      statsAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    statsAbortRef.current = controller;
+    setLoading(true);
+    setError(null);
+
+    fetch("/api/stats", { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((json) => {
+        if (!json.success) {
+          throw new Error(json.error || "Dashboard data unavailable");
+        }
+        setData(json);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (err?.name === "AbortError") return;
+        console.error(err);
+        setError(err.message || "Unable to reach data feed");
+        setLoading(false);
+      });
+  }, []);
+
   useEffect(() => {
     const savedTheme = localStorage.getItem("nexus-theme") || "dark";
     setTheme(savedTheme);
@@ -946,28 +1070,20 @@ export default function Dashboard() {
       applyThemeAtomically(savedTheme);
     }
 
-    fetch("/api/stats")
-      .then((res) => res.json())
-      .then((json) => {
-        if (!json.success) {
-          throw new Error(json.error || "Dashboard data unavailable");
-        }
-        setData(json);
-      })
-      .catch((err) => {
-        console.error(err);
-        setError(err.message);
-      })
-      .finally(() => setLoading(false));
-  }, []);
+    loadStats();
+    return () => {
+      if (statsAbortRef.current) statsAbortRef.current.abort();
+    };
+  }, [loadStats]);
 
   useEffect(() => {
-    setMarketStatus(getIdxMarketStatus());
+    const holidays = data?.holidays || {};
+    setMarketStatus(getIdxMarketStatus(holidays));
     const statusTimer = setInterval(() => {
-      setMarketStatus(getIdxMarketStatus());
+      setMarketStatus(getIdxMarketStatus(holidays));
     }, 15000);
     return () => clearInterval(statusTimer);
-  }, []);
+  }, [data?.holidays]);
 
   useEffect(() => {
     const handleGlobalKey = (e) => {
@@ -1018,8 +1134,42 @@ export default function Dashboard() {
 
   if (error || !dashboard) {
     return (
-      <main className="center-state">
-        <span className="text-missed font-medium">{error || "Unable to load dashboard data."}</span>
+      <main className="center-state" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", background: "var(--canvas)" }}>
+        <div
+          className="stage-card"
+          style={{
+            maxWidth: "460px",
+            width: "100%",
+            padding: "28px 24px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+            gap: "12px",
+          }}
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--missed-text)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <h1 style={{ fontSize: "17px", fontWeight: 600, color: "var(--text-primary)", margin: 0 }}>Dashboard Feed Unavailable</h1>
+          <p style={{ fontSize: "13px", color: "var(--text-secondary)", margin: 0, lineHeight: 1.5 }}>
+            {error || "Unable to load verified IDX market intelligence data."}
+          </p>
+          <button
+            type="button"
+            className="stage-pill-btn"
+            style={{ minHeight: "44px", padding: "0 20px", marginTop: "4px", color: "var(--text-primary)", borderColor: "var(--accent-border)", background: "var(--accent-soft)" }}
+            onClick={loadStats}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+            <span>Retry Connection</span>
+          </button>
+        </div>
       </main>
     );
   }
@@ -1044,26 +1194,59 @@ export default function Dashboard() {
       {/* Unified Top Masthead (Zero redundant Context Strip / Sidebar) */}
       <header className="stage-masthead">
         <div className="stage-masthead-inner">
-          <div
-            className="stage-brand"
-            onClick={() => setCurrentView("market")}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => { if (e.key === "Enter") setCurrentView("market"); }}
-          >
-            <div className="stage-brand-mark">Nx</div>
-            <div>
-              <div className="stage-brand-title">Nexus</div>
-              <div className="stage-brand-sub">IDX Accountability Terminal · {data?.pipelineHealth?.isStale ? "Feed Paused" : "Vault Synced"}</div>
+          <div className="stage-masthead-top">
+            <div
+              className="stage-brand"
+              onClick={() => setCurrentView("market")}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setCurrentView("market"); } }}
+            >
+              <div className="stage-brand-mark">Nx</div>
+              <div>
+                <h1 className="stage-brand-title" style={{ margin: 0 }}>Nexus</h1>
+                <div className="stage-brand-sub">IDX Accountability Terminal · {data?.pipelineHealth?.isStale ? "Feed Paused" : "Vault Synced"}</div>
+              </div>
+            </div>
+
+            <div className="stage-masthead-mobile-right">
+              <div
+                className={`market-status-chip is-${marketStatus.status}`}
+                title={marketStatus.detail || marketStatus.label}
+              >
+                <span className={`live-dot ${marketStatus.isOpen ? "dot-open" : (marketStatus.status === "recess" ? "dot-amber" : "dot-closed")}`} />
+                <span>{marketStatus.label}</span>
+              </div>
+
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                onClick={toggleTheme}
+                title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
+                aria-label="Toggle theme"
+              >
+                {theme === "dark" ? (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                  </svg>
+                ) : (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                )}
+              </button>
             </div>
           </div>
 
           <div className="stage-masthead-actions">
-            <div className={`market-status-chip is-${marketStatus.status}`}>
-              <span className={`live-dot ${marketStatus.isOpen ? "dot-open" : (marketStatus.status === "recess" ? "dot-amber" : "dot-closed")}`} />
-              <span>{marketStatus.label}</span>
-            </div>
-
             <button
               type="button"
               className="stage-pill-btn"
@@ -1104,37 +1287,25 @@ export default function Dashboard() {
             >
               Guide
             </button>
-
-            <button
-              type="button"
-              className="theme-toggle-btn"
-              onClick={toggleTheme}
-              title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="5" />
-                  <line x1="12" y1="1" x2="12" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="23" />
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                  <line x1="1" y1="12" x2="3" y2="12" />
-                  <line x1="21" y1="12" x2="23" y2="12" />
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                </svg>
-              ) : (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              )}
-            </button>
           </div>
         </div>
       </header>
 
       <main className="stage-container">
+        {(data?.pipelineHealth?.isStale || data?.pipelineHealth?.mockDataDetected) && (
+          <div className="pipeline-alert-strip" role="status">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--warning-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>
+              {data?.pipelineHealth?.staleMessage || ""}
+              {data?.pipelineHealth?.isStale && data?.pipelineHealth?.mockDataDetected ? " · " : ""}
+              {data?.pipelineHealth?.mockDataMessage || ""}
+            </span>
+          </div>
+        )}
         {currentView === "market" && (
           <>
             {/* 1. Interactive 49-Day Diverging Bar Scrubber */}
@@ -1180,7 +1351,11 @@ export default function Dashboard() {
                     className="scrubber-step-btn"
                     onClick={() => setActiveBenchTab(null)}
                   >
-                    Hide analytics ✕
+                    <span>Hide analytics</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
                   </button>
                 </div>
 

@@ -28,6 +28,48 @@ NEGATIVE_TERMS = [
 ]
 
 
+_ID_POSITIVE_SURPRISE_RE = re.compile(
+    r"(?:turun|melemah|susut|koreksi|terkoreksi).{0,55}"
+    r"(?:di\s+atas\s+konsensus|di\s+atas\s+ekspektasi|melampaui\s+konsensus|"
+    r"melampaui\s+estimasi|lebih\s+baik\s+dari\s+perkiraan)",
+    re.IGNORECASE,
+)
+_ID_POSITIVE_REDUCTION_RE = re.compile(
+    r"(?:rugi|kerugian|beban|utang|inflasi|defisit|npl).{0,35}"
+    r"(?:turun|menyusut|berkurang|melandai|menyempit|membaik)",
+    re.IGNORECASE,
+)
+_ID_MILD_MOVE_RE = re.compile(
+    r"\b(?:melemah\s+terbatas|terkoreksi\s+tipis|menguat\s+terbatas|naik\s+terbatas|stagnan\s+cenderung)\b",
+    re.IGNORECASE,
+)
+_ID_NEGATED_BULLISH_RE = re.compile(
+    r"\b(?:gagal\s+menguat|batal\s+naik|tidak\s+jadi\s+naik|urung\s+menguat|terhenti\s+reli)\b",
+    re.IGNORECASE,
+)
+_ID_NEGATED_BEARISH_RE = re.compile(
+    r"\b(?:tidak\s+lagi\s+tertekan|meredanya\s+tekanan|reda\s+tekanan|berbalik\s+menguat)\b",
+    re.IGNORECASE,
+)
+
+
+def detect_indonesian_financial_nuance(sentence: str) -> Optional[str]:
+    """Detect Indonesian financial nuance / negation phrases that invert naive polarity."""
+    if not sentence:
+        return None
+    if _ID_POSITIVE_SURPRISE_RE.search(sentence):
+        return "positive_surprise"
+    if _ID_POSITIVE_REDUCTION_RE.search(sentence):
+        return "positive_reduction"
+    if _ID_MILD_MOVE_RE.search(sentence):
+        return "mild_move"
+    if _ID_NEGATED_BULLISH_RE.search(sentence):
+        return "negated_bullish"
+    if _ID_NEGATED_BEARISH_RE.search(sentence):
+        return "negated_bearish"
+    return None
+
+
 def check_numeric_consistency(
     text: str,
     reference_data: Optional[dict[str, Any]] = None
@@ -35,7 +77,8 @@ def check_numeric_consistency(
     """Verify sign/direction word consistency per clause in Indonesian and English.
 
     FLAGS inconsistencies rather than mutating LLM text silently.
-    Checks clause-level to avoid false positives on compound contrast sentences.
+    Checks clause-level to avoid false positives on compound contrast sentences
+    and Indonesian financial nuance/negation phrases.
     """
     flags: list[dict[str, Any]] = []
     lines = text.splitlines()
@@ -57,6 +100,10 @@ def check_numeric_consistency(
         flagged_ref_entities: set[str] = set()
 
         for clause in clauses:
+            nuance = detect_indonesian_financial_nuance(clause)
+            if nuance in ("positive_surprise", "positive_reduction", "mild_move", "negated_bullish", "negated_bearish"):
+                continue
+
             clause_lower = clause.lower()
             has_negative_pct = bool(re.search(r'[‑\-]\s*\d+(?:[.,]\d+)?\s*%', clause))
             has_positive_pct = bool(re.search(r'\+\s*\d+(?:[.,]\d+)?\s*%', clause))
@@ -195,10 +242,7 @@ def check_ticker_grounding(
         line_lower = line_clean.lower()
         target_slice = None
         if any(marker in line_lower for marker in ("affected stocks", "top accumulated", "top distributed")):
-            if ":" in line_clean:
-                target_slice = line_clean.split(":", 1)[1]
-            else:
-                target_slice = line_clean
+            target_slice = line_clean
         elif in_sector_section and line_clean.startswith("-"):
             if "—" in line_clean:
                 target_slice = line_clean.rsplit("—", 1)[1]
@@ -208,7 +252,8 @@ def check_ticker_grounding(
         if not target_slice:
             continue
 
-        for tok in re.findall(r"\b[A-Z]{4}\b", target_slice):
+        from agents.prediction_extractor import extract_tickers_from_text
+        for tok in extract_tickers_from_text(target_slice, valid_tickers=set(), max_tickers=50):
             if tok in _STOPWORD_ACRONYMS:
                 continue
             if tok not in context_tickers:

@@ -183,7 +183,8 @@ export default function ExecutionTelemetryView({ theme, toggleTheme, embedded = 
   const PAGE_SIZE = 10;
 
   useEffect(() => {
-    fetch('/api/telemetry')
+    const controller = new AbortController();
+    fetch('/api/telemetry', { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -191,12 +192,15 @@ export default function ExecutionTelemetryView({ theme, toggleTheme, embedded = 
       .then((json) => {
         if (!json.success) throw new Error(json.error || 'Failed parsing telemetry data');
         setData(json);
+        setLoading(false);
       })
       .catch((err) => {
+        if (err?.name === 'AbortError') return;
         console.error(err);
         setError(err.message);
-      })
-      .finally(() => setLoading(false));
+        setLoading(false);
+      });
+    return () => controller.abort();
   }, []);
 
   const stats = data?.stats || {};

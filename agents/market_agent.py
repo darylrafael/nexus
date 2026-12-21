@@ -8,7 +8,9 @@ from agents.validator import (
     validate,
     validate_brief_grounding,
 )
-from agents.web_agent import clear_source_registry, get_source_registry, search_multiple, search_web
+from agents.web_agent import clear_source_registry, get_last_search_trace, get_source_registry, search_multiple, search_web
+from core.calendar import resolve_target_session_wib
+from core.time import JAKARTA_TZ
 from data_sources.market_data import (
     fetch_all_commodities,
     fetch_usdidr_snapshot,
@@ -67,12 +69,48 @@ def run_market_brief(target_date: str = None, allow_non_trading: bool = False) -
         raise
 
 
+def assess_pipeline_readiness(
+    kept_articles: int,
+    ihsg_ok: bool,
+    usdidr_ok: bool,
+    commodity_ok_count: int = 0,
+) -> tuple[str, list[str]]:
+    """Classify input completeness honestly instead of generating silent fake Neutral forecasts."""
+    reasons: list[str] = []
+    if kept_articles <= 0:
+        reasons.append("zero_news_articles")
+    if not ihsg_ok:
+        reasons.append("market_data_unavailable")
+    if not usdidr_ok:
+        reasons.append("usdidr_unavailable")
+    if commodity_ok_count <= 0:
+        reasons.append("commodity_data_unavailable")
+
+    if kept_articles <= 0 and not ihsg_ok and not usdidr_ok:
+        return "insufficient_data", reasons
+    if kept_articles <= 0 or not ihsg_ok or not usdidr_ok:
+        return "degraded", reasons
+    return "ok", []
+
+
+def _accumulate_trace(total: dict[str, int], chunk: dict[str, int]) -> None:
+    for k in total:
+        total[k] += int(chunk.get(k, 0))
+
+
 def _run_market_brief_internal(start: float, target_date: str = None) -> str:
     clear_source_registry()
     from datetime import datetime
     ref_dt = datetime.strptime(target_date, "%Y-%m-%d") if target_date else None
     cal_info = get_market_calendar_info(ref_dt=ref_dt)
     date_key = target_date or cal_info["today_key"]
+    now_wib = jakarta_now()
+    as_of_wib = (
+        datetime.strptime(target_date, "%Y-%m-%d").replace(hour=6, minute=55, tzinfo=JAKARTA_TZ)
+        if target_date and target_date != now_wib.strftime("%Y-%m-%d")
+        else now_wib
+    )
+    session_meta = resolve_target_session_wib(as_of_wib)
     current_date = cal_info["today_en"]
     today_label = cal_info["today_label"]
     today_date_id = cal_info["today_date_id"]
@@ -126,11 +164,17 @@ def _run_market_brief_internal(start: float, target_date: str = None) -> str:
     # Economics engine treats negative as 'rupiah weakened' and positive as 'rupiah strengthened'.
     # USD/IDR rising (+%) means Rupiah depreciated/weakened (-%). Pass None when unavailable.
     try:
-        usdidr_snap = fetch_usdidr_snapshot()
+        usdidr_snap = fetch_usdidr_snapshot(target_date=last_trading_key)
         usdidr_pct = usdidr_snap.get("usdidr_change_pct") if usdidr_snap else None
         rupiah_change = -float(usdidr_pct) if usdidr_pct is not None else None
+        usdidr_ok = bool(usdidr_snap and usdidr_snap.get("usdidr") is not None)
     except Exception:
+        usdidr_snap = None
         rupiah_change = None
+        usdidr_ok = False
+
+    ihsg_ok = bool(ihsg_text and ihsg_text.strip() and "unavailable" not in ihsg_text.lower())
+    commodity_ok_count = sum(1 for v in commodity_changes.values() if v is not None)
 
     economics_context = build_economics_context(
         commodity_changes=commodity_changes,
@@ -139,12 +183,23 @@ def _run_market_brief_internal(start: float, target_date: str = None) -> str:
         search_days=search_days,
     )
 
+    trace_stats = {
+        "raw_count": 0,
+        "dropped_future": 0,
+        "dropped_stale": 0,
+        "dropped_advertorial": 0,
+        "dropped_syndicated": 0,
+        "kept_count": 0,
+    }
+
     print(f"  [market_agent] Fetching IDX market movers for last session ({last_trading_label})...")
     try:
         top_movers = search_web(
             f"saham naik turun terbesar IHSG top gainer loser {last_trading_date_id}",
             days=search_days,
+            as_of_wib=as_of_wib,
         )
+        _accumulate_trace(trace_stats, get_last_search_trace())
         if len(top_movers.strip()) < 50:
             top_movers = f"No fresh market mover data found for {last_trading_label}."
     except Exception:
@@ -155,7 +210,9 @@ def _run_market_brief_internal(start: float, target_date: str = None) -> str:
         trending_stocks = search_web(
             f"saham paling aktif volume terbesar IDX BEI {last_trading_date_id}",
             days=search_days,
+            as_of_wib=as_of_wib,
         )
+        _accumulate_trace(trace_stats, get_last_search_trace())
         if len(trending_stocks.strip()) < 50:
             trending_stocks = f"No fresh trending stock data found for {last_trading_label}."
     except Exception:
@@ -166,17 +223,85 @@ def _run_market_brief_internal(start: float, target_date: str = None) -> str:
         foreign_flow = search_web(
             f"asing net buy sell IHSG pasar reguler seluruh pasar investor asing {last_trading_date_id}",
             days=search_days,
+            as_of_wib=as_of_wib,
         )
+        _accumulate_trace(trace_stats, get_last_search_trace())
         if len(foreign_flow.strip()) < 50:
             foreign_flow = f"No fresh foreign flow data found for {last_trading_label}."
     except Exception:
         foreign_flow = "Foreign flow data not available."
 
     print(f"  [market_agent] Running targeted macroeconomic searches (lookback {search_days} days)...")
-    raw_news = search_multiple(queries, days=search_days)
+    raw_news = search_multiple(queries, days=search_days, as_of_wib=as_of_wib)
+    _accumulate_trace(trace_stats, get_last_search_trace())
     for category in raw_news:
         if not raw_news[category] or len(raw_news[category].strip()) < 50:
             raw_news[category] = f"No major developments reported during {period_description_id}."
+
+    readiness_status, degraded_reasons = assess_pipeline_readiness(
+        kept_articles=trace_stats["kept_count"],
+        ihsg_ok=ihsg_ok,
+        usdidr_ok=usdidr_ok,
+        commodity_ok_count=commodity_ok_count,
+    )
+    source_stats = {
+        **trace_stats,
+        "market_data_ok": ihsg_ok,
+        "usdidr_ok": usdidr_ok,
+        "commodity_ok_count": commodity_ok_count,
+    }
+
+    if readiness_status == "insufficient_data":
+        insufficient_md = (
+            f"### 1. Insufficient Upstream Data ({today_label})\n"
+            f"- **Summary**: Automated pre-market ingestion returned zero valid news articles and failed to retrieve authoritative IHSG/USDIDR snapshots ({', '.join(degraded_reasons)}). No directional forecast was generated to avoid silent fallback bias.\n"
+            f"- **Market Impact**: Insufficient Data\n"
+            f"- **Target Session**: {session_meta['target_session_wib']}\n"
+        )
+        try:
+            from dataclasses import asdict
+            from core.locking import lock_morning_prediction
+            from schemas import MarketPrediction
+
+            pred = MarketPrediction(
+                date=date_key,
+                ihsg_signal="Insufficient Data",
+                ihsg_confidence=None,
+                foreign_flow_signal="Unavailable",
+                foreign_flow_net="",
+                raw_ihsg_signal="Insufficient Data",
+                calibrated_confidence=None,
+                prediction_status="insufficient_data",
+                degraded_reasons=degraded_reasons,
+                target_session_wib=session_meta["target_session_date"],
+                as_of_wib=session_meta["as_of_wib"],
+                source_stats=source_stats,
+            )
+            pred_dict = lock_morning_prediction(
+                asdict(pred),
+                created_at_iso=jakarta_now().isoformat(timespec="seconds"),
+            )
+            save_text_artifact(date_key, "morning_brief.md", insufficient_md)
+            save_json_artifact(date_key, "morning_prediction.json", pred_dict)
+            save_json_artifact(date_key, "sources.json", get_source_registry())
+            save_json_artifact(date_key, "pipeline_status.json", {
+                "stage": "morning_brief",
+                "status": "insufficient_data",
+                "date": date_key,
+                "degraded_reasons": degraded_reasons,
+                "source_stats": source_stats,
+                "completed_at": jakarta_now().isoformat(timespec="seconds"),
+            })
+        except Exception as exc:
+            print(f"  [market_agent] insufficient_data artifact save failed: {exc}")
+
+        print(
+            f"  [TRACE] raw={trace_stats['raw_count']} filtered_future={trace_stats['dropped_future']} "
+            f"filtered_adv={trace_stats['dropped_advertorial']} deduped={trace_stats['dropped_syndicated']} "
+            f"kept={trace_stats['kept_count']} -> status=insufficient_data signal=Insufficient Data "
+            f"target_session={session_meta['target_session_date']}"
+        )
+        return insufficient_md
 
     # 7. Assemble context
     context = "=== CORE MARKET DATA ===\n"
@@ -358,10 +483,24 @@ Categorize sectors dynamically based on available data:
         from dataclasses import asdict
         from core.locking import lock_morning_prediction
 
-        prediction = extract_predictions(final_output, date_key)
+        prediction = extract_predictions(
+            final_output,
+            date_key,
+            prediction_status=readiness_status,
+            degraded_reasons=degraded_reasons,
+            target_session_wib=session_meta["target_session_date"],
+            as_of_wib=session_meta["as_of_wib"],
+            source_stats=source_stats,
+        )
         pred_dict = lock_morning_prediction(
             asdict(prediction),
             created_at_iso=jakarta_now().isoformat(timespec="seconds"),
+        )
+        print(
+            f"  [TRACE] raw={trace_stats['raw_count']} filtered_future={trace_stats['dropped_future']} "
+            f"filtered_adv={trace_stats['dropped_advertorial']} deduped={trace_stats['dropped_syndicated']} "
+            f"kept={trace_stats['kept_count']} -> status={prediction.prediction_status} "
+            f"signal={prediction.ihsg_signal} target_session={session_meta['target_session_date']}"
         )
         save_text_artifact(date_key, "morning_brief.md", final_output)
         save_json_artifact(date_key, "morning_prediction.json", pred_dict)

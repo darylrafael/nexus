@@ -18,7 +18,13 @@ export function LegalDisclaimerBanner() {
         gap: "8px",
       }}
     >
-      <span style={{ fontSize: "14px", lineHeight: 1 }}>⚖️</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--warning-text)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true">
+        <path d="M12 3v18" />
+        <path d="M5 7h14" />
+        <path d="m7 7-3 7a3 3 0 0 0 6 0L7 7Z" />
+        <path d="m17 7-3 7a3 3 0 0 0 6 0l-3-7Z" />
+        <path d="M8 21h8" />
+      </svg>
       <div>
         <strong style={{ fontWeight: 600, color: "var(--warning-text)" }}>REGULATORY &amp; DATA DISCLAIMER: </strong>
         Not investment advice. All intelligence is autonomously generated for research, architectural demonstration, and educational purposes. Data is research-tier aggregated from public web APIs without a direct licensed IDX exchange feed. Historical performance does not guarantee future results. Independent research (DYOR) is strictly required.

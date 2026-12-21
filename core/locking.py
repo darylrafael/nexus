@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from core.paths import get_runs_dir
-from core.time import jakarta_now
+from core.time import JAKARTA_TZ, jakarta_now
 
 RUNS_DIR: Path | None = None
 LOCK_STALE_TIMEOUT_MINUTES = 30
@@ -66,13 +66,18 @@ def is_pre_market_open_wib(ts_iso: str, date_key: str) -> bool:
     if not ts_iso or not date_key:
         return False
     try:
-        dt = datetime.fromisoformat(str(ts_iso))
+        normalized = str(ts_iso).strip()
+        if normalized.endswith("Z"):
+            normalized = normalized[:-1] + "+00:00"
+        dt = datetime.fromisoformat(normalized)
+        if dt.tzinfo is not None:
+            dt = dt.astimezone(JAKARTA_TZ)
         dt_date = dt.strftime("%Y-%m-%d")
         if dt_date < str(date_key):
             return True
         if dt_date > str(date_key):
             return False
-        # Same calendar date: must be strictly before 09:00:00 WIB
+        # Same calendar date in WIB: must be strictly before 09:00:00 WIB
         return (dt.hour, dt.minute, dt.second) < (9, 0, 0)
     except Exception:
         return False

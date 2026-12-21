@@ -23,44 +23,51 @@ def _extract_signal_confidence(text: str, section_num: int) -> tuple[str | None,
     impact_m = re.search(r"(?:Market Impact|Arah|Signal|Sentimen|Proyeksi)\s*[:*]*\s*(Bullish|Bearish|Neutral|Mixed)", section, re.IGNORECASE)
     conf_m = re.search(r"Confidence\s*[:*]*\s*(\d+)", section, re.IGNORECASE)
 
-    raw_signal = impact_m.group(1).capitalize() if impact_m else "Neutral"
+    if not impact_m:
+        return None, None, None
+
+    raw_signal = impact_m.group(1).capitalize()
     normalized_signal = "Neutral" if raw_signal in ["Mixed", "Neutral"] else raw_signal
     if normalized_signal not in ["Bullish", "Bearish", "Neutral"]:
-        normalized_signal = "Neutral"
+        return None, None, None
 
-    raw_conf = int(conf_m.group(1)) if conf_m else 50
-    conf = max(0, min(100, raw_conf))
-
+    conf = max(0, min(100, int(conf_m.group(1)))) if conf_m else None
     return normalized_signal, conf, raw_signal
 
 
-def _extract_overall_ihsg(text: str) -> tuple[str, int, str]:
+def _extract_overall_ihsg(text: str) -> tuple[str, int | None, str]:
     section_weights = {1: 1.25, 2: 1.0, 3: 1.0, 4: 0.75}
     signals, confs, raw_signals = [], [], []
     bullish_w = 0.0
     bearish_w = 0.0
     weighted_conf_sum = 0.0
-    total_w = 0.0
+    conf_weight_sum = 0.0
 
     for i in range(1, 5):
         s, c, raw_s = _extract_signal_confidence(text, i)
-        if s is not None and c is not None:
+        if s is not None:
             signals.append(s)
-            confs.append(c)
             raw_signals.append(raw_s)
-            w = section_weights.get(i, 1.0) * max(0.1, float(c) / 100.0)
-            weighted_conf_sum += float(c) * w
-            total_w += w
+            eff_c = float(c) if c is not None else 50.0
+            w = section_weights.get(i, 1.0) * max(0.1, eff_c / 100.0)
+            if c is not None:
+                confs.append(c)
+                weighted_conf_sum += float(c) * w
+                conf_weight_sum += w
             if s == "Bullish":
                 bullish_w += w
             elif s == "Bearish":
                 bearish_w += w
 
     if not signals:
-        return "Neutral", 50, "Neutral"
+        return "Insufficient Data", None, "Insufficient Data"
 
-    avg_conf = int(round(weighted_conf_sum / total_w)) if total_w > 0 else int(round(sum(confs) / len(confs)))
-    avg_conf = max(0, min(100, avg_conf))
+    if conf_weight_sum > 0:
+        avg_conf: int | None = max(0, min(100, int(round(weighted_conf_sum / conf_weight_sum))))
+    elif confs:
+        avg_conf = max(0, min(100, int(round(sum(confs) / len(confs)))))
+    else:
+        avg_conf = None
 
     if bullish_w > bearish_w + 1e-9:
         overall = "Bullish"
@@ -182,24 +189,80 @@ def get_idx_universe() -> set[str]:
     return _IDX_TICKERS_CACHE
 
 
-def _extract_tickers(text: str, max_tickers: int = 10) -> list[str]:
-    """Extract valid IDX tickers from text.
+AMBIGUOUS_IDX_TICKERS = frozenset({
+    "BUMI", "BUKA", "AMAN", "MATA", "AUTO", "HERO", "KOTA", "FAST", "BIRD", "LIFE",
+    "MAIN", "JAYA", "MEGA", "NUSA", "PADA", "PANI", "RASA", "RODA", "SARI", "SHIP",
+    "SINI", "SOLA", "SURE", "TRUE", "UANG", "UNIT", "WIFI", "ZONE", "BOLA", "CAMP",
+    "CASH", "CITY", "DATA", "EAST", "EDGE", "FILM", "FOOD", "GOLD", "GOOD", "HOME",
+    "IDEA", "KAYA", "KING", "LAJU", "LAND", "LINK", "LUCK", "MARI", "MASA", "META",
+    "MIND", "NICE", "NINE", "NOTE", "PACK", "PLAN", "POOL", "PURE", "REAL", "RISE",
+    "ROCK", "SAFE", "SALE", "SAMA", "SATU", "SEMA", "STAR", "TECH", "TIME", "TOPS",
+    "TOUR", "TUNE", "VIVA", "WIDE", "WOOD", "WORK", "YELO",
+})
 
-    - Validates against official IDX universe in data/idx_tickers.json.
-    - Filters out stoplist words (e.g. DATE, XRPL, IHSG, etc.).
-    - Ranks deterministically by mention frequency (most frequent first, alphabetical tie-break).
-    - Caps at max_tickers (default 10).
+_STRUCTURED_TICKER_LINE_RE = re.compile(
+    r"(?:affected\s+stocks|monitored\s+stocks|focus\s+tickers|watchlist|tickers|"
+    r"top\s+accumulated(?:\s+stocks)?|top\s+distributed(?:\s+stocks)?)\s*[:*]",
+    re.IGNORECASE,
+)
+
+_EQUITY_CUE_PREFIX_RE = re.compile(
+    r"(?:\b(?:saham|emiten|kode|ticker|tbk)\b|\bPT\.?\s+[A-Za-z0-9\s.&]{2,25})$",
+    re.IGNORECASE,
+)
+
+
+def extract_tickers_from_text(
+    text: str,
+    valid_tickers: set[str] | None = None,
+    max_tickers: int = 10,
+) -> list[str]:
+    """Extract valid IDX tickers from text with context disambiguation for ambiguous words.
+
+    - Always requires uppercase [A-Z]{4}.
+    - Strips URLs and src_... citation tokens before matching.
+    - Tickers in AMBIGUOUS_IDX_TICKERS (e.g. BUMI, BUKA, AMAN, MATA) are accepted ONLY in
+      explicit equity contexts (structured ticker field line, BUMI.JK, IDX:BUMI, $BUMI,
+      (BUMI), or preceded by saham/emiten/kode/ticker/PT ...).
     """
-    universe = get_idx_universe()
-    raw_tokens = re.findall(r'\b([A-Z]{4})\b', text)
-    valid_candidates = []
+    if not text:
+        return []
+    universe = valid_tickers if valid_tickers is not None else get_idx_universe()
+    valid_candidates: list[str] = []
 
-    for t in raw_tokens:
-        if t in TICKER_STOPLIST:
+    for line in text.splitlines():
+        if not line.strip():
             continue
-        if universe and t not in universe:
-            continue
-        valid_candidates.append(t)
+        # Remove URLs and citation IDs so uppercase path segments never trigger false positives
+        cleaned_line = re.sub(r"https?://\S+", " ", line)
+        cleaned_line = re.sub(r"\bsrc_[a-zA-Z0-9_-]+\b", " ", cleaned_line)
+        is_structured_line = bool(_STRUCTURED_TICKER_LINE_RE.search(cleaned_line))
+
+        for m in re.finditer(r"(?<![A-Za-z0-9_])([A-Z]{4})(?![A-Za-z0-9_])", cleaned_line):
+            tok = m.group(1)
+            if tok in TICKER_STOPLIST:
+                continue
+            if universe and tok not in universe:
+                continue
+
+            if tok in AMBIGUOUS_IDX_TICKERS:
+                start, end = m.start(1), m.end(1)
+                prefix_window = cleaned_line[max(0, start - 32):start]
+                suffix_window = cleaned_line[end:min(len(cleaned_line), end + 6)]
+                char_before = cleaned_line[start - 1] if start > 0 else ""
+                char_after = cleaned_line[end] if end < len(cleaned_line) else ""
+
+                explicit_notation = (
+                    suffix_window.startswith(".JK")
+                    or prefix_window.upper().endswith("IDX:")
+                    or char_before == "$"
+                    or (char_before == "(" and char_after == ")")
+                )
+                has_equity_cue = bool(_EQUITY_CUE_PREFIX_RE.search(prefix_window.rstrip(" :(-")))
+                if not (is_structured_line or explicit_notation or has_equity_cue):
+                    continue
+
+            valid_candidates.append(tok)
 
     if not valid_candidates:
         return []
@@ -207,6 +270,11 @@ def _extract_tickers(text: str, max_tickers: int = 10) -> list[str]:
     counts = Counter(valid_candidates)
     ranked = sorted(counts.keys(), key=lambda t: (-counts[t], t))
     return ranked[:max_tickers]
+
+
+def _extract_tickers(text: str, max_tickers: int = 10) -> list[str]:
+    """Extract valid IDX tickers from text using context-aware disambiguation."""
+    return extract_tickers_from_text(text, valid_tickers=get_idx_universe(), max_tickers=max_tickers)
 
 
 def extract_ticker_reasons(text: str, tickers: list[str]) -> dict[str, str]:
@@ -249,10 +317,62 @@ def _extract_source_ids(text: str) -> list:
     return sorted(set(re.findall(r"\bsrc_[a-f0-9]{10}\b", text)))
 
 
-def extract_predictions(brief_text: str, date: str) -> "MarketPrediction":
+def extract_predictions(
+    brief_text: str,
+    date: str,
+    prediction_status: str | None = None,
+    degraded_reasons: list[str] | None = None,
+    target_session_wib: str | None = None,
+    as_of_wib: str | None = None,
+    source_stats: dict | None = None,
+) -> "MarketPrediction":
+    reasons = list(degraded_reasons or [])
+    if not brief_text or not str(brief_text).strip():
+        if "empty_brief" not in reasons:
+            reasons.append("empty_brief")
+        return MarketPrediction(
+            date=date,
+            ihsg_signal="Insufficient Data",
+            ihsg_confidence=None,
+            foreign_flow_signal="Unavailable",
+            foreign_flow_net="",
+            raw_ihsg_signal="Insufficient Data",
+            calibrated_confidence=None,
+            prediction_status="insufficient_data",
+            degraded_reasons=reasons,
+            target_session_wib=target_session_wib,
+            as_of_wib=as_of_wib,
+            source_stats=dict(source_stats or {}),
+        )
+
     ihsg_signal, ihsg_conf, raw_ihsg = _extract_overall_ihsg(brief_text)
     ff_signal, ff_net                 = _extract_foreign_flow(brief_text, target_date_str=date)
     bull, bear, neutral               = _extract_sector_block(brief_text)
+
+    if ihsg_signal == "Insufficient Data":
+        if "no_parsed_signals" not in reasons:
+            reasons.append("no_parsed_signals")
+        return MarketPrediction(
+            date=date,
+            ihsg_signal="Insufficient Data",
+            ihsg_confidence=None,
+            foreign_flow_signal="Unavailable" if ff_signal == "Unknown" else ff_signal,
+            foreign_flow_net=ff_net,
+            sector_bullish=[s.strip() for s in bull],
+            sector_bearish=[s.strip() for s in bear],
+            sector_neutral=[s.strip() for s in neutral],
+            recommended_tickers=_extract_tickers(brief_text),
+            key_risk=_extract_key_risk(brief_text),
+            commodities_predicted=_extract_commodity_signals(brief_text),
+            evidence_ids=_extract_source_ids(brief_text),
+            raw_ihsg_signal="Insufficient Data",
+            calibrated_confidence=None,
+            prediction_status="insufficient_data",
+            degraded_reasons=reasons,
+            target_session_wib=target_session_wib,
+            as_of_wib=as_of_wib,
+            source_stats=dict(source_stats or {}),
+        )
 
     from utils.stats import compute_empirical_calibrated_confidence
     from core.paths import get_memory_dir
@@ -271,9 +391,10 @@ def extract_predictions(brief_text: str, date: str) -> "MarketPrediction":
     cal_info = compute_empirical_calibrated_confidence(
         direction_correct=dir_correct,
         direction_scorable=dir_scorable,
-        stated_confidence_pct=ihsg_conf,
+        stated_confidence_pct=ihsg_conf if ihsg_conf is not None else 50,
     )
     calibrated_conf = cal_info["calibrated_confidence_pct"]
+    eff_status = prediction_status or ("degraded" if reasons else "ok")
 
     return MarketPrediction(
         date=date,
@@ -290,6 +411,11 @@ def extract_predictions(brief_text: str, date: str) -> "MarketPrediction":
         evidence_ids=_extract_source_ids(brief_text),
         raw_ihsg_signal=raw_ihsg,
         calibrated_confidence=calibrated_conf,
+        prediction_status=eff_status,
+        degraded_reasons=reasons,
+        target_session_wib=target_session_wib,
+        as_of_wib=as_of_wib,
+        source_stats=dict(source_stats or {}),
     )
 
 

@@ -1,10 +1,107 @@
 from datetime import date, datetime, timedelta
+import math
 import re
+import time
 from typing import Any
 import requests
 import yfinance as yf
 from utils.direction import classify_direction
 from core.time import JAKARTA_TZ, jakarta_now
+
+_RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
+
+
+def _http_get_with_retry(
+    url: str,
+    headers: dict[str, str] | None = None,
+    params: dict[str, Any] | None = None,
+    timeout: float = 12.0,
+    max_retries: int = 3,
+    backoff_base: float = 0.5,
+):
+    """Execute HTTP GET with bounded exponential backoff on transient 429/5xx/network failures."""
+    last_exc: Exception | None = None
+    last_res = None
+    for attempt in range(max_retries):
+        try:
+            res = requests.get(url, headers=headers, params=params, timeout=timeout)
+            last_res = res
+            if res.status_code not in _RETRYABLE_STATUS_CODES or attempt >= max_retries - 1:
+                return res
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            last_exc = exc
+            if attempt >= max_retries - 1:
+                raise
+        time.sleep(backoff_base * (2 ** attempt))
+    if last_res is not None:
+        return last_res
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError(f"HTTP GET failed without response: {url}")
+
+
+def _is_valid_positive_number(val: Any) -> bool:
+    if val is None:
+        return False
+    try:
+        num = float(val)
+        return math.isfinite(num) and num > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def select_valid_candle_for_date(
+    dates: list[str],
+    closes: list[Any],
+    target_date: str | None = None,
+    opens: list[Any] | None = None,
+    highs: list[Any] | None = None,
+    lows: list[Any] | None = None,
+    volumes: list[Any] | None = None,
+    exact_match: bool = True,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """Select the last valid non-NaN candle <= target_date (strict causal cutoff) and its prior valid candle."""
+    if not dates or not closes:
+        return None, None
+
+    valid_rows: list[dict[str, Any]] = []
+    limit = min(len(dates), len(closes))
+    for i in range(limit):
+        c_date = dates[i]
+        c_close = closes[i]
+        if target_date and c_date > target_date:
+            continue
+        if not _is_valid_positive_number(c_close):
+            continue
+        valid_rows.append({
+            "index": i,
+            "date": c_date,
+            "close": float(c_close),
+            "open": opens[i] if opens and i < len(opens) else None,
+            "high": highs[i] if highs and i < len(highs) else None,
+            "low": lows[i] if lows and i < len(lows) else None,
+            "volume": volumes[i] if volumes and i < len(volumes) else None,
+        })
+
+    if not valid_rows:
+        return None, None
+
+    pick_pos: int | None = None
+    if target_date:
+        matching_positions = [pos for pos, row in enumerate(valid_rows) if row["date"] == target_date]
+        if matching_positions:
+            pick_pos = matching_positions[-1]
+        elif not exact_match:
+            pick_pos = len(valid_rows) - 1
+    else:
+        pick_pos = len(valid_rows) - 1
+
+    if pick_pos is None:
+        return None, None
+
+    selected = valid_rows[pick_pos]
+    prev = valid_rows[pick_pos - 1] if pick_pos > 0 else None
+    return selected, prev
 
 INDONESIAN_MONTHS = {
     1: "Januari", 2: "Februari", 3: "Maret", 4: "April",
@@ -248,7 +345,7 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
     # 1. Direct Yahoo Finance Chart API
     try:
         url = "https://query1.finance.yahoo.com/v8/finance/chart/^JKSE?interval=1d&range=15d"
-        res = requests.get(url, headers=_BROWSER_HEADERS, timeout=8)
+        res = _http_get_with_retry(url, headers=_BROWSER_HEADERS, timeout=8, max_retries=3, backoff_base=0.4)
         if res.status_code == 200:
             result = res.json().get("chart", {}).get("result", [])
             if result:
@@ -256,41 +353,45 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
                 timestamps = d.get("timestamp", [])
                 quotes = d.get("indicators", {}).get("quote", [{}])[0]
                 closes = quotes.get("close", [])
+                open_vals = quotes.get("open", [])
+                high_vals = quotes.get("high", [])
+                low_vals = quotes.get("low", [])
+                vol_vals = quotes.get("volume", [])
 
                 if timestamps and closes:
                     candle_dates = [datetime.fromtimestamp(ts, tz=JAKARTA_TZ).strftime("%Y-%m-%d") for ts in timestamps]
 
-                    target_idx = None
-                    if target_date:
-                        if target_date in candle_dates:
-                            target_idx = candle_dates.index(target_date)
-                            assert candle_dates[target_idx] == target_date, f"Index date mismatch: {candle_dates[target_idx]} != {target_date}"
-                        else:
-                            # CRITICAL: DO NOT fall back to latest candle when target_date is not present
-                            raise ValueError(f"no candle for {target_date}")
-                    else:
-                        # Pick latest candle with non-null close
-                        # Exclude today's incomplete candle if current time is before market close (16:00 WIB)
+                    # Filter out today's incomplete candle if before 16:00 WIB close when live
+                    eff_dates = list(candle_dates)
+                    eff_closes = list(closes)
+                    if not target_date:
                         now_jkt = jakarta_now()
                         today_key = now_jkt.strftime("%Y-%m-%d")
-                        market_closed = now_jkt.hour >= 16
+                        if now_jkt.hour < 16:
+                            eff_closes = [
+                                (None if c_date >= today_key else c_val)
+                                for c_date, c_val in zip(eff_dates, eff_closes)
+                            ]
 
-                        for i in range(len(timestamps) - 1, -1, -1):
-                            c_date = candle_dates[i]
-                            if not market_closed and c_date >= today_key:
-                                continue
-                            if i < len(closes) and closes[i] is not None:
-                                target_idx = i
-                                break
+                    selected_candle, prev_candle = select_valid_candle_for_date(
+                        eff_dates,
+                        eff_closes,
+                        target_date=target_date,
+                        opens=open_vals,
+                        highs=high_vals,
+                        lows=low_vals,
+                        volumes=vol_vals,
+                        exact_match=True,
+                    )
 
-                    if target_idx is not None and closes[target_idx] is not None:
-                        close = float(closes[target_idx])
-                        # Walk backwards to nearest prior non-null close
-                        prev_close = None
-                        for p in range(target_idx - 1, -1, -1):
-                            if p < len(closes) and closes[p] is not None:
-                                prev_close = float(closes[p])
-                                break
+                    if target_date and selected_candle is None:
+                        # CRITICAL: DO NOT fall back to latest candle when target_date is not present
+                        raise ValueError(f"no candle for {target_date}")
+
+                    if selected_candle is not None:
+                        target_idx = selected_candle["index"]
+                        close = float(selected_candle["close"])
+                        prev_close = float(prev_candle["close"]) if prev_candle is not None else None
 
                         if prev_close is not None:
                             pct = _pct_change(close, prev_close)
@@ -311,13 +412,9 @@ def fetch_ihsg_snapshot(period: str = "5d", target_date: str = None) -> dict[str
                         raw_low = low_vals[target_idx] if target_idx < len(low_vals) and low_vals[target_idx] is not None else None
                         raw_vol = vol_vals[target_idx] if target_idx < len(vol_vals) and vol_vals[target_idx] is not None else None
 
-                        prev_o = None
-                        prev_h = None
-                        prev_l = None
-                        if target_idx > 0:
-                            prev_o = open_vals[target_idx - 1] if (target_idx - 1) < len(open_vals) else None
-                            prev_h = high_vals[target_idx - 1] if (target_idx - 1) < len(high_vals) else None
-                            prev_l = low_vals[target_idx - 1] if (target_idx - 1) < len(low_vals) else None
+                        prev_o = prev_candle.get("open") if prev_candle else None
+                        prev_h = prev_candle.get("high") if prev_candle else None
+                        prev_l = prev_candle.get("low") if prev_candle else None
 
                         is_ohlc_valid = validate_ohlc(raw_open, raw_high, raw_low, close, prev_o, prev_h, prev_l, prev_close)
 
@@ -567,7 +664,7 @@ def fetch_usdidr_snapshot(target_date: str | None = None) -> dict[str, Any]:
     try:
         range_str = "15d" if target_date else "5d"
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/USDIDR=X?interval=1d&range={range_str}"
-        res = requests.get(url, headers=_BROWSER_HEADERS, timeout=8)
+        res = _http_get_with_retry(url, headers=_BROWSER_HEADERS, timeout=8, max_retries=3, backoff_base=0.4)
         if res.status_code == 200:
             result = res.json().get("chart", {}).get("result", [])
             if result:
@@ -585,7 +682,7 @@ def fetch_usdidr_snapshot(target_date: str | None = None) -> dict[str, Any]:
                     valid_pairs = [
                         (datetime.fromtimestamp(ts, tz=JAKARTA_TZ).strftime("%Y-%m-%d"), float(c))
                         for ts, c in zip(timestamps, raw_closes)
-                        if c is not None and not (isinstance(c, float) and c != c)
+                        if _is_valid_positive_number(c) and (not target_date or datetime.fromtimestamp(ts, tz=JAKARTA_TZ).strftime("%Y-%m-%d") <= target_date)
                     ]
                     if target_date:
                         exact_idxs = [i for i, (c_d, _) in enumerate(valid_pairs) if c_d == target_date]

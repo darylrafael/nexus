@@ -44,7 +44,7 @@ class SectorCall:
 class MarketPrediction:
     date: str
     ihsg_signal: str
-    ihsg_confidence: int
+    ihsg_confidence: Optional[int]
     foreign_flow_signal: str
     foreign_flow_net: str
     sector_bullish: list[str] = field(default_factory=list)
@@ -56,6 +56,11 @@ class MarketPrediction:
     evidence_ids: list[str] = field(default_factory=list)
     raw_ihsg_signal: Optional[str] = None
     calibrated_confidence: Optional[float] = None
+    prediction_status: str = "ok"
+    degraded_reasons: list[str] = field(default_factory=list)
+    target_session_wib: Optional[str] = None
+    as_of_wib: Optional[str] = None
+    source_stats: dict[str, Any] = field(default_factory=dict)
     lock_hash: Optional[str] = None
     locked_at: Optional[str] = None
     lock_status: Optional[str] = None
