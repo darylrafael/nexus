@@ -1,5 +1,5 @@
 {
-  "total_sessions": 64,
+  "total_sessions": 65,
   "processed_dates": [
     "2026-09-22",
     "2026-09-23",
@@ -64,62 +64,63 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
   ],
   "is_sample_sufficient": true,
-  "sample_size_n": 64,
+  "sample_size_n": 65,
   "sample_warning": null,
-  "direction_accuracy_pct": 43.8,
+  "direction_accuracy_pct": 43.1,
   "direction_correct_count": 28,
-  "direction_scorable_sessions": 64,
+  "direction_scorable_sessions": 65,
   "direction_info": {
-    "pct": 43.8,
-    "n": 64,
+    "pct": 43.1,
+    "n": 65,
     "correct": 28,
-    "label": "n = 64",
+    "label": "n = 65",
     "is_sufficient": true
   },
   "direction_ci_95": {
-    "lower_pct": 32.3,
-    "upper_pct": 55.9,
+    "lower_pct": 31.8,
+    "upper_pct": 55.2,
     "confidence_level": 0.95
   },
   "baselines": {
-    "always_bearish_pct": 53.1,
+    "always_bearish_pct": 52.3,
     "always_bearish_count": 34,
-    "always_bearish_total": 64,
-    "always_bullish_pct": 42.2,
+    "always_bearish_total": 65,
+    "always_bullish_pct": 41.5,
     "always_bullish_count": 27,
-    "always_bullish_total": 64,
-    "majority_class_pct": 53.1,
-    "persistence_pct": 52.4,
+    "always_bullish_total": 65,
+    "majority_class_pct": 52.3,
+    "persistence_pct": 51.6,
     "persistence_correct_count": 33,
-    "persistence_scorable_sessions": 63
+    "persistence_scorable_sessions": 64
   },
   "calibration": {
-    "average_stated_confidence_pct": 68.8,
-    "calibrated_confidence_pct": 43.8,
-    "sample_size_n": 64,
+    "average_stated_confidence_pct": 68.6,
+    "calibrated_confidence_pct": 43.1,
+    "sample_size_n": 65,
     "prior_pct": 55.0,
     "prior_strength_n0": 30,
     "empirical_weight": 1.0,
-    "realized_hit_rate_pct": 43.8,
+    "realized_hit_rate_pct": 43.1,
     "status_label": "calibrated",
-    "brier_score": 0.3231,
+    "brier_score": 0.3238,
     "brier_interpretation": "Brier score measures probabilistic error (0.0 is perfect, 0.25 is random coin flip).",
-    "confidence_label": "Calibrated confidence (43.8%, n = 64)",
+    "confidence_label": "Calibrated confidence (43.1%, n = 65)",
     "formula": "w * (k / n * 100) + (1 - w) * min(stated_conf, 55.0), where w = min(n / 30, 1.0)"
   },
   "payoff": {
-    "headline_payoff_bps": -374.0,
-    "long_only_total_bps": -374.0,
-    "long_only_avg_bps": -46.8,
-    "long_only_trades": 8,
+    "headline_payoff_bps": -373.0,
+    "long_only_total_bps": -373.0,
+    "long_only_avg_bps": -41.4,
+    "long_only_trades": 9,
     "short_only_total_bps": 1786.0,
     "short_only_avg_bps": 35.0,
     "short_only_trades": 51,
     "short_side_note": "theoretical, not retail-tradable",
-    "long_short_total_bps": 1412.0,
+    "long_short_total_bps": 1413.0,
     "note": "Theoretical index performance before commissions, financing, borrow fees, and execution slippage. Not retail trading returns."
   },
   "flow_accuracy_pct": 52.4,
@@ -132,18 +133,18 @@
     "label": "n = 21, sample too small",
     "is_sufficient": false
   },
-  "sector_accuracy_pct": 43.3,
-  "sector_correct_count": 74,
-  "sector_verifiable_count": 171,
+  "sector_accuracy_pct": 42.9,
+  "sector_correct_count": 75,
+  "sector_verifiable_count": 175,
   "sector_info": {
-    "pct": 43.3,
-    "n": 171,
-    "correct": 74,
-    "label": "n = 171",
+    "pct": 42.9,
+    "n": 175,
+    "correct": 75,
+    "label": "n = 175",
     "is_sufficient": true
   },
-  "rolling_avg_accuracy": 41.7,
-  "rolling_20_accuracy": 43.3,
+  "rolling_avg_accuracy": 41.2,
+  "rolling_20_accuracy": 43.8,
   "all_lessons": [
     "Ketika IHSG diproyeksikan bearish dengan sentimen outflow, tetapi probabilitas kenaikan suku bunga The Fed melonjak ke 71%-72%, maka IHSG tertekan turun -1.69% ke level 6277.04.",
     "Ketika rupiah melemah menembus level kritis dengan USD/IDR di 17878.0 (+0.393%), maka sebanyak 533 saham ditutup melemah di tengah aksi jual institusional domestik.",
@@ -244,7 +245,9 @@
     "Ketika investor asing melakukan distribusi di pasar reguler, tetapi aliran dana tercatat relatif stagnan di seluruh pasar, maka IHSG tetap mengalami tekanan jual yang membawa indeks turun 94,5 poin.",
     "Ketika sektor energi diprediksi bullish di tengah kenaikan harga minyak WTI sebesar +2,03%, tetapi terjadi pengetatan likuiditas domestik, maka sektor energi justru melemah 0,33%.",
     "Ketika sentimen negatif dari kenaikan BI-Rate menjadi 6,25% mendominasi ekspektasi pagi, tetapi reli kuat bursa global dan sektor teknologi terjadi, maka IHSG justru melompat 2,57% ke level 5.191,5.",
-    "Ketika pasar dihadapkan pada tekanan distribusi asing dan pelemahan rupiah ke 18.405, tetapi saham-saham perbankan besar dan sektor energi memimpin penguatan, maka IHSG berhasil mencatat kinerja terbaik di bursa Asia dengan kenaikan 2,57%."
+    "Ketika pasar dihadapkan pada tekanan distribusi asing dan pelemahan rupiah ke 18.405, tetapi saham-saham perbankan besar dan sektor energi memimpin penguatan, maka IHSG berhasil mencatat kinerja terbaik di bursa Asia dengan kenaikan 2,57%.",
+    "Ketika sentimen bullish diprediksi pada sektor teknologi, tetapi terjadi aksi ambil untung di akhir tahun, maka sektor teknologi justru turun paling dalam 2,29%.",
+    "Ketika likuiditas pasar menipis menjelang libur panjang akhir tahun, maka IHSG hanya mampu bergerak flat naik tipis 0,01% ke level 5.191,83."
   ],
   "missed_factor_counts": {
     "The Fed rate hike probability surge to 71%-72% driven by producer inflation and Brent crude spikes": 1,
@@ -526,12 +529,14 @@
     "Bank Indonesia menaikkan BI Rate sebesar 25 bps menjadi 6,25% dalam RDG Desember 2026": 1,
     "Tekanan depresiasi nilai tukar Rupiah di atas level psikologis Rp18.400/USD yang mendorong pelemahan lanjutan ke level Rp18.425/USD": 1,
     "Pelonjakan pasar global mengikuti reli kuat di Wall Street dan sektor teknologi/AI Asia yang mendorong sentimen positif lintas regional": 1,
-    "Ketahanan dan aksi beli pada saham bank besar yang justru menjadi penopang kebangkitan IHSG di sesi perdagangan": 1
+    "Ketahanan dan aksi beli pada saham bank besar yang justru menjadi penopang kebangkitan IHSG di sesi perdagangan": 1,
+    "Sektor industri memimpin penguatan IHSG sebesar 2,81% di tengah pekan pendek menjelang libur Natal.": 1,
+    "Tekanan likuiditas pasar akibat libur panjang akhir tahun yang membatasi volume transaksi harian.": 1
   },
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-21",
   "scoring_version": "2.2.0",
-  "history_rescored_at": "2026-12-18",
-  "history_rescore_note": "Rescored across 64 genuine sessions (2026-09-22 to 2026-12-18) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
+  "history_rescored_at": "2026-12-21",
+  "history_rescore_note": "Rescored across 65 genuine sessions (2026-09-22 to 2026-12-21) with strict Indonesian D/M/Y date matching, geometric OHLC validation, FX convention & consecutive spot close verification, and scorable-only dynamic components.",
   "rejected_lessons": [
     {
       "date": "2026-09-28",
@@ -2024,14 +2029,40 @@
         "BULLISH_TREND"
       ],
       "last_observed": "2026-12-18"
+    },
+    {
+      "id": "rule-101",
+      "rule": "Ketika sentimen bullish diprediksi pada sektor teknologi, tetapi terjadi aksi ambil untung di akhir tahun, maka sektor teknologi justru turun paling dalam 2,29%.",
+      "status": "HYPOTHESIS",
+      "observed": 1,
+      "validated": 0,
+      "contradicted": 1,
+      "validation_rate": 0.0,
+      "regimes": [
+        "SIDEWAYS_VOLATILE"
+      ],
+      "last_observed": "2026-12-21"
+    },
+    {
+      "id": "rule-102",
+      "rule": "Ketika likuiditas pasar menipis menjelang libur panjang akhir tahun, maka IHSG hanya mampu bergerak flat naik tipis 0,01% ke level 5.191,83.",
+      "status": "HYPOTHESIS",
+      "observed": 1,
+      "validated": 0,
+      "contradicted": 1,
+      "validation_rate": 0.0,
+      "regimes": [
+        "SIDEWAYS_VOLATILE"
+      ],
+      "last_observed": "2026-12-21"
     }
   ],
   "active_heuristics_count": 40,
   "superseded_heuristics_count": 0,
-  "hypothesis_heuristics_count": 60,
-  "ihsg_accuracy_pct": 43.8,
+  "hypothesis_heuristics_count": 62,
+  "ihsg_accuracy_pct": 43.1,
   "ihsg_correct_count": 28,
   "ff_accuracy_pct": 52.4,
   "ff_correct_count": 11,
-  "total_accuracy_sum": 2666.0
+  "total_accuracy_sum": 2675.0
 }

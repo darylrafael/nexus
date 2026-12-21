@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-21",
+  "ihsg_predicted": "Bullish",
+  "ihsg_confidence": 61,
+  "ihsg_actual": "Neutral",
+  "ihsg_actual_pct": 0.01,
+  "ihsg_correct": false,
+  "foreign_flow_predicted": "Stagnant",
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
+  "sector_accuracy": {
+    "Keuangan (Financials)": false,
+    "Teknologi (Technology)": false,
+    "Infrastruktur": false,
+    "Barang Baku": true,
+    "Energi (Energy)": null
+  },
+  "error_rate_pct": 91,
+  "accuracy_score": 9,
+  "rca_unanticipated": [
+    "Sektor industri memimpin penguatan IHSG sebesar 2,81% di tengah pekan pendek menjelang libur Natal."
+  ],
+  "rca_overestimated": [
+    "Ekspektasi penguatan sektor Teknologi yang justru menjadi sektor dengan koreksi paling dalam sebesar 2,29%."
+  ],
+  "rca_underestimated": [
+    "Tekanan likuiditas pasar akibat libur panjang akhir tahun yang membatasi volume transaksi harian."
+  ],
+  "rca_info_delay": [
+    "Rilis data statistik mingguan BEI yang menunjukkan total net sell asing sebesar Rp1,36 triliun pada pekan tersebut."
+  ],
+  "rca_inverse_correlation": [
+    "Brief mengasumsikan sektor Keuangan dan Teknologi bergerak bullish, namun sektor Teknologi justru merosot 2,29% karena aksi ambil untung dan rotasi sektoral."
+  ],
+  "lessons": [
+    "Ketika sentimen bullish diprediksi pada sektor teknologi, tetapi terjadi aksi ambil untung di akhir tahun, maka sektor teknologi justru turun paling dalam 2,29%.",
+    "Ketika likuiditas pasar menipis menjelang libur panjang akhir tahun, maka IHSG hanya mampu bergerak flat naik tipis 0,01% ke level 5.191,83."
+  ],
+  "summary": "Prediksi pagi mengasumsikan pergerakan Bullish didukung sektor keuangan dan teknologi, namun kenyataannya IHSG ditutup netral naik tipis 0,01% dengan koreksi tajam pada sektor teknologi sebesar 2,29% di tengah tipisnya likuiditas pekan pendek libur Natal.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18393.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 81.16,
+      "previous_close": 81.25,
+      "change_pct": -0.11,
+      "signal": "Down",
+      "retrieved_at": "2026-12-21T20:00:58+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-21"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 88.21,
+      "previous_close": 90.02,
+      "change_pct": -2.01,
+      "signal": "Down",
+      "retrieved_at": "2026-12-21T20:00:58+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-21"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.48,
+      "previous_close": 3.57,
+      "change_pct": -2.44,
+      "signal": "Down",
+      "retrieved_at": "2026-12-21T20:00:58+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-21"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": 155.0,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-21 | 0d ago | TRUSTED] Ekonom AMP: Australia Kini Berada di Ambang Resesi\n21 December 2026 09:10 ... Bloomberg, Menurut AMP Ltd., perekonomian Australia sebenarnya sudah mulai mengalami kontraksi. Kenaikan harga dan suku bunga, serta\nSource: https://www.bloombergtechnoz.com/detail-news/131226/ekonom-amp-australia-kini-berada-di-ambang-resesi\nSource ID: src_812a30fcb8\n\n[2026-12-22 | 0d ago | STANDARD] Prediksi Harga Emas Antam Besok 22 Desember 2026\nMinggu–Senin, 20–21 Desember Rp2.458.000. Harga Batu Bara Naik 4 Pekan, Newcastle Tembus US$155 per Ton→\nSource: https://journalarta.com/n\nSource IDs: src_812a30fcb8, src_06e8a84e98, src_021d8fc5d2",
+      "source_ids": [
+        "src_812a30fcb8",
+        "src_06e8a84e98",
+        "src_021d8fc5d2"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-21T20:01:03+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-21 | 0d ago | STANDARD] CPO Bebas Tarif 0%: Ekspor Sawit Indonesia ke Amerika ...\nCPO Bebas Tarif. December 21, 2026 Berita. Ekspor minyak sawit mentah (crude palm oil/CPO) 16,66% menjadi US$30,95 miliar dari US$26,31 miliar pada 2024.\nSource: https://gapki.id/news/2026/12/21/cpo-bebas-tarif-0-persen-ekspor-sawit-amerika-serikat\nSource ID: src_c073c978dd\n\n[Mon, 21 Dec 2026 06:00:00 GMT | freshness: unknown | STANDARD] Harga CPO Rotterdam Tembus Rp28.187 per Kg, Indonesia Masih di Bawah Malaysia\nsawitsetara.co – Harga minyak sawit mentah atau Crude Palm Oil (CPO) di pasar internasional\nSource IDs: src_c073c978dd, src_54fd9cdf50, src_5951213164, src_4be88ae995",
+      "source_ids": [
+        "src_c073c978dd",
+        "src_54fd9cdf50",
+        "src_5951213164",
+        "src_4be88ae995"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-21T20:01:08+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-21 | 0d ago | TRUSTED] Silver Price Drops to US$43.411 per Troy Ounce (Monday, 21 December 2026)\n# Silver Price Drops to US$43.411 per Troy Ounce (Monday, 21 December 2026)\n1\n\nAgus Dwi Darmawan21/12/2026 10:03 WIB\n\ndataboks logo\n- A Small\n- A Medium\n- A Bigger [...] \nSilver is a globally traded precious metal that often moves in line with gold. Besides jewellery and investment, its industrial demand increases along with the expansion of solar energy and electronics.\n\n#### Why Can Silver Prices Rise or Fall Today?\n\nDaily silver prices are affected by gold movements, US central bank int\nSource IDs: src_698e3c7eef, src_8ce7ee1dac",
+      "source_ids": [
+        "src_698e3c7eef",
+        "src_8ce7ee1dac"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-21T20:01:12+07:00"
+    }
+  },
+  "market_regime": "SIDEWAYS_VOLATILE",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "no_matching_date",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": -0.065,
+    "stored_usdidr_change_pct": -0.19,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": -0.19,
+  "rupiah_signal": "Strengthened"
+}

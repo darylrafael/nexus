@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-21",
+  "schema_version": 2,
+  "evidence_ids": [
+    "src_812a30fcb8",
+    "src_06e8a84e98",
+    "src_021d8fc5d2",
+    "src_c073c978dd",
+    "src_54fd9cdf50",
+    "src_5951213164",
+    "src_4be88ae995",
+    "src_698e3c7eef",
+    "src_8ce7ee1dac",
+    "src_ba4b24a06f",
+    "src_17fbf92088",
+    "src_8e9e09eea6",
+    "src_7c0a67d631",
+    "src_5fa2cf48d0",
+    "src_a89283d12f",
+    "src_aaaa696f28"
+  ],
+  "target_date": "2026-12-21",
+  "ihsg": {
+    "status": "ok",
+    "close": 5191.83,
+    "prev": 5191.5,
+    "change_pct": 0.01,
+    "change_pts": 0.33,
+    "signal": "Neutral",
+    "open": 5198.04,
+    "high": 5205.34,
+    "low": 5161.71,
+    "volume": 0,
+    "candle_date": "2026-12-21",
+    "source": "yahoo_direct:^JKSE",
+    "retrieved_at": "2026-12-21T20:00:58+07:00",
+    "confidence": "normal"
+  },
+  "usdidr": {
+    "status": "ok",
+    "rate": 18393.0,
+    "prev": 18428.0,
+    "change_pct": -0.19,
+    "signal": "Strengthened",
+    "candle_date": "2026-12-21",
+    "source": "yahoo_direct:USDIDR=X",
+    "retrieved_at": "2026-12-21T20:00:58+07:00",
+    "confidence": "normal"
+  },
+  "ihsg_close": 5191.83,
+  "ihsg_prev": 5191.5,
+  "ihsg_change_pct": 0.01,
+  "ihsg_change_pts": 0.33,
+  "ihsg_signal": "Neutral",
+  "ihsg_open": 5198.04,
+  "ihsg_high": 5205.34,
+  "ihsg_low": 5161.71,
+  "ihsg_volume": 0,
+  "ihsg_atr14": 87.24,
+  "dynamic_s1": 5104.59,
+  "dynamic_r1": 5279.07,
+  "dynamic_s2": 5017.35,
+  "dynamic_r2": 5366.31,
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_confidence": "normal",
+  "ihsg_retrieved_at": "2026-12-21T20:00:58+07:00",
+  "usdidr_rate": 18393.0,
+  "usdidr_prev": 18428.0,
+  "usdidr_change_pct": -0.19,
+  "rupiah_signal": "Strengthened",
+  "usdidr_source": "yahoo_direct:USDIDR=X",
+  "usdidr_retrieved_at": "2026-12-21T20:00:58+07:00",
+  "commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 81.16,
+      "previous_close": 81.25,
+      "change_pct": -0.11,
+      "signal": "Down",
+      "retrieved_at": "2026-12-21T20:00:58+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-21"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 88.21,
+      "previous_close": 90.02,
+      "change_pct": -2.01,
+      "signal": "Down",
+      "retrieved_at": "2026-12-21T20:00:58+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-21"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.48,
+      "previous_close": 3.57,
+      "change_pct": -2.44,
+      "signal": "Down",
+      "retrieved_at": "2026-12-21T20:00:58+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-21"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": 155.0,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-21 | 0d ago | TRUSTED] Ekonom AMP: Australia Kini Berada di Ambang Resesi\n21 December 2026 09:10 ... Bloomberg, Menurut AMP Ltd., perekonomian Australia sebenarnya sudah mulai mengalami kontraksi. Kenaikan harga dan suku bunga, serta\nSource: https://www.bloombergtechnoz.com/detail-news/131226/ekonom-amp-australia-kini-berada-di-ambang-resesi\nSource ID: src_812a30fcb8\n\n[2026-12-22 | 0d ago | STANDARD] Prediksi Harga Emas Antam Besok 22 Desember 2026\nMinggu–Senin, 20–21 Desember Rp2.458.000. Harga Batu Bara Naik 4 Pekan, Newcastle Tembus US$155 per Ton→\nSource: https://journalarta.com/n\nSource IDs: src_812a30fcb8, src_06e8a84e98, src_021d8fc5d2",
+      "source_ids": [
+        "src_812a30fcb8",
+        "src_06e8a84e98",
+        "src_021d8fc5d2"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-21T20:01:03+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-21 | 0d ago | STANDARD] CPO Bebas Tarif 0%: Ekspor Sawit Indonesia ke Amerika ...\nCPO Bebas Tarif. December 21, 2026 Berita. Ekspor minyak sawit mentah (crude palm oil/CPO) 16,66% menjadi US$30,95 miliar dari US$26,31 miliar pada 2024.\nSource: https://gapki.id/news/2026/12/21/cpo-bebas-tarif-0-persen-ekspor-sawit-amerika-serikat\nSource ID: src_c073c978dd\n\n[Mon, 21 Dec 2026 06:00:00 GMT | freshness: unknown | STANDARD] Harga CPO Rotterdam Tembus Rp28.187 per Kg, Indonesia Masih di Bawah Malaysia\nsawitsetara.co – Harga minyak sawit mentah atau Crude Palm Oil (CPO) di pasar internasional\nSource IDs: src_c073c978dd, src_54fd9cdf50, src_5951213164, src_4be88ae995",
+      "source_ids": [
+        "src_c073c978dd",
+        "src_54fd9cdf50",
+        "src_5951213164",
+        "src_4be88ae995"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-21T20:01:08+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-21 | 0d ago | TRUSTED] Silver Price Drops to US$43.411 per Troy Ounce (Monday, 21 December 2026)\n# Silver Price Drops to US$43.411 per Troy Ounce (Monday, 21 December 2026)\n1\n\nAgus Dwi Darmawan21/12/2026 10:03 WIB\n\ndataboks logo\n- A Small\n- A Medium\n- A Bigger [...] \nSilver is a globally traded precious metal that often moves in line with gold. Besides jewellery and investment, its industrial demand increases along with the expansion of solar energy and electronics.\n\n#### Why Can Silver Prices Rise or Fall Today?\n\nDaily silver prices are affected by gold movements, US central bank int\nSource IDs: src_698e3c7eef, src_8ce7ee1dac",
+      "source_ids": [
+        "src_698e3c7eef",
+        "src_8ce7ee1dac"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-21T20:01:12+07:00"
+    }
+  },
+  "top_movers": "[2026-12-21 | 0d ago | TRUSTED] IHSG Naik Tipis ke Level 5.191 (Senin, 21 Desember 2026)\n# IHSG Naik Tipis ke Level 5.191 (Senin, 21 Desember 2026)\n1\n\nNabilah Muhamad21/12/2026 17:44 WIB\n\ndataboks logo\n- A Kecil\n- A Sedang\n- A Besar\nIndeks Harga Saham Gabungan (IHSG) naik tipis 0,01% ke level 5.191,83 pada penutupan perdagangan Senin (21/12/2026).\n\nBerdasarkan Indeks Sektoral IDX-IC, enam sektor saham menguat hari ini. Sektor industri memimpin dengan kenaikan hingga 2,81%, diikuti sektor infrastruktur dan sektor properti yang masing-masing naik 1,67% dan 0,49%. [...] Sementara, lima sektor saham terkoreksi. Sektor teknologi turun paling dalam 2,29%, diikuti sektor barang baku dan sektor kesehatan yang masing-masing turun 0,99% dan 0,75%.\n\nFrekuensi perdagangan saham dalam negeri hari ini 931.480 kali transaksi, total saham berpindah tangan 15,73 miliar lembar, dan nilai transaksi mencapai Rp7,26 triliun.\n\nSebanyak 389 saham ditutup melemah hari ini, 262 saham menguat, dan 182 saham stagnan. [...] Emiten top gainer hari ini adalah COCO yang melonjak 28,07%, diikuti BOLT dan CBPE yang masing-masing naik 24,81% dan 19,88%.\n\nAdapun MGLV menjadi emiten top loser setelah turun 9,76%, diikuti HBAT yang melemah 9,65% dan PLAN yang tertekan 8,11%.\n\nSejalan dengan IHSG, bursa kawasan Asia sore ini cenderung menguat. Indeks Nikkei naik 1,58% ke 61.438,76; indeks Hang Seng naik 0,95% ke 22.214,80; indeks Shanghai naik 0,12% ke 3.624,26; dan indeks Strait Times naik 1,47% ke 4.774,39.\nSource: https://databoks.katadata.co.id/pasar/statistik/6b28faf649fe9/ihsg-naik-tipis-ke-level-5191-senin-21-desember-2026\nSource ID: src_ba4b24a06f\n\n[2026-12-21 | 0d ago | TRUSTED] 6 Sektor Saham Naik, Industri Paling Atas (Senin, 21 Desember 2026)\n# 6 Sektor Saham Naik, Industri Paling Atas (Senin, 21 Desember 2026)\nMenurut data Bursa Efek Indonesia (BEI), Indeks Harga Saham Gabungan (IHSG) naik tipis 0,01% ke level 5.191,83 pada penutupan perdagangan Senin (21/12/2026).\n\nBerdasarkan Indeks Sekto\nSource IDs: src_ba4b24a06f, src_17fbf92088, src_8e9e09eea6",
+  "sector_performance": "[2026-12-25 | 0d ago | TRUSTED] IHSG Sepekan Turun 0,06%, Saham Bank Besar Tahan Koreksi\nBagi investor, pekan ini hanya ada tiga hari perdagangan (21–23 Desember) karena libur Natal pada 24–25 Desember. Rebound Jumat belum cukup menjadi tanda pemulihan, karena IHSG masih turun 39,96% sejak awal tahun dan arus dana asing belum berbalik. [...] Diurutkan dari kontribusi poin ke IHSG. Sumber: IDX Weekly Statistics 14–18 Desember 2026\n\nSeluruh 11 indeks sektoral turun dalam sepekan. Sektor keuangan paling tahan dengan penurunan 0,10%, sedangkan infrastruktur turun paling dalam 3,97%, disusul barang konsumen primer 3,87% dan transportasi 3,83%. Indeks saham bank pilihan IDX-PEFINDO Prime Bank justru naik 2,23%. [...] BBRI, TLKM, BMRI, BBCA, dan TPIA menjadi penyumbang poin terbesar. BBRI saja menyumbang 24,97 poin.\n\nAsing mencatat jual bersih Rp1,36 triliun, lebih kecil dari Rp3,35 triliun pada pekan sebelumnya. Sejak awal tahun, jual bersih asing mencapai Rp105,97 triliun.\n\nTiga hari, yaitu 21–23 Desember 2026. BEI libur pada 24–25 Desember 2026.\nSource: https://www.bareksa.com/berita/saham/2026-12-21/ihsg-sepekan-turun-006-saham-bank-besar-tahan-koreksi\nSource ID: src_7c0a67d631\n\n[Mon, 21 Dec 2026 12:00:00 GMT | freshness: unknown | TRUSTED] IHSG Naik Tipis Jadi 5.191 pada Senin (21/12) Meski Ada Net Sell Asing\nSenin (21/12), IHSG menguat tipis 0,33 poin atau 0,01% menjadi 5.191,83 pada perdagangan di Bursa Efek Indonesia (BEI).\nSource: https://pusatdata.kontan.co.id/news/ihsg-naik-tipis-jadi-5191-pada-senin-2112-meski-ada-net-sell-asing\nSource ID: src_5fa2cf48d0\n\nSource IDs: src_7c0a67d631, src_5fa2cf48d0",
+  "foreign_flow_raw": "[date unknown | freshness: unknown | STANDARD] WEEKLY PULSE ASING JUAL SAHAM RI RP105 TRILIUN! ...\nInvestor asing mencatat net sell saham Indonesia Rp105,66 triliun sepanjang 2026, mencapai Rp133,11 triliun di pasar reguler, jauh di atas Rp17,34 triliun\nSource: https://www.threads.com/@mncsekuritas/post/DhMeb4ZCV7C/video-weekly-pulse-asing-jual-saham-ri-rp-triliun-apakah-investor-global-sudah-kabur\nSource ID: src_a89283d12f\n\n[Mon, 21 Dec 2026 06:10:00 GMT | freshness: unknown | STANDARD] Indonesia’s IHSG slipped 0.02% to 5,190.39 in M... | Pluang\n# Indonesia’s IHSG slipped 0.06% in the week of Dec. 14–18, 2026, while every stock sector declined.\nIndonesia’s IHSG fell 0.06% to 5,191.499 during Dec. 14–18, 2026, and all sectors on the Indonesia Stock Exchange ended the week lower. Infrastructure fell the most, down 3.97%; BBRI was the largest index support, contributing 24.97 points as it rose...\nSource: https://pluang.com/en/news-feed/ihsg-melemah-asing-jual-saham-indonesia\nSource ID: src_aaaa696f28\n\nSource IDs: src_a89283d12f, src_aaaa696f28",
+  "foreign_flow": {
+    "signal": "Unknown",
+    "net_trillion": null,
+    "raw_figure": null,
+    "reason": "no_matching_date",
+    "matched_date": null,
+    "target_date": "2026-12-21",
+    "status": "ok"
+  },
+  "foreign_flow_signal": "Unknown",
+  "divergence_alert": null,
+  "data_quality": {
+    "overall_valid": true,
+    "flow_date_matched": "matched=none, target=2026-12-21",
+    "checks": {
+      "ohlc_valid": true,
+      "fx_consistent": true,
+      "flow_date_matched": "matched=none, target=2026-12-21",
+      "sector_data_is_close": false
+    },
+    "fields": {
+      "ihsg": {
+        "source": "yahoo_direct:^JKSE",
+        "date": "2026-12-21",
+        "retrieved_at": "2026-12-21T20:00:58+07:00",
+        "valid": true
+      },
+      "usdidr": {
+        "source": "yahoo_direct:USDIDR=X",
+        "date": "2026-12-21",
+        "retrieved_at": "2026-12-21T20:00:58+07:00",
+        "valid": true
+      },
+      "foreign_flow": {
+        "source": "news_search",
+        "date": "2026-12-21",
+        "retrieved_at": "2026-12-21T20:01:26+07:00",
+        "valid": false,
+        "scope": "regular"
+      },
+      "sectors": {
+        "source": "news_search",
+        "date": "2026-12-21",
+        "retrieved_at": "2026-12-21T20:01:26+07:00",
+        "valid": false
+      }
+    }
+  }
+}
