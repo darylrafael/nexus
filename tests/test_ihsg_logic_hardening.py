@@ -3,7 +3,6 @@
 from datetime import datetime
 from unittest.mock import MagicMock, patch
 
-import pytest
 import requests
 
 from agents.market_agent import assess_pipeline_readiness
@@ -221,3 +220,27 @@ def test_sqlite_session_indexes_created(tmp_path):
         assert "idx_sessions_agent" in idx_names
     finally:
         session_mod.set_db_path(old_db)
+
+
+def test_build_runs_index_is_idempotent_when_unchanged(tmp_path):
+    import json
+    import time
+    from core.provenance import build_runs_index
+
+    day_dir = tmp_path / "2026-12-21"
+    day_dir.mkdir(parents=True)
+    (day_dir / "morning_prediction.json").write_text(
+        json.dumps({"date": "2026-12-21", "ihsg_signal": "Bullish", "foreign_flow_signal": "Stagnant"}),
+        encoding="utf-8",
+    )
+
+    first = build_runs_index(tmp_path, write_file=True)
+    index_path = tmp_path / "index.json"
+    first_content = index_path.read_text(encoding="utf-8")
+    first_mtime = index_path.stat().st_mtime_ns
+
+    time.sleep(0.05)
+    second = build_runs_index(tmp_path, write_file=True)
+    assert second["generated_at"] == first["generated_at"]
+    assert index_path.read_text(encoding="utf-8") == first_content
+    assert index_path.stat().st_mtime_ns == first_mtime

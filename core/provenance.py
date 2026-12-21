@@ -193,8 +193,21 @@ def build_runs_index(runs_root: Path, write_file: bool = True) -> dict[str, Any]
         disk_payload["rejected_mock_dates"] = rejected_mock_dates
         disk_payload["rejected_mock_runs"] = rejected_mock_runs
 
-    if write_file:
-        index_path = runs_root / "index.json"
+    index_path = runs_root / "index.json"
+    unchanged = False
+    if index_path.exists():
+        try:
+            existing = json.loads(index_path.read_text(encoding="utf-8"))
+            if isinstance(existing, dict):
+                def _without_ts(obj: dict[str, Any]) -> dict[str, Any]:
+                    return {k: v for k, v in obj.items() if k != "generated_at"}
+                if _without_ts(existing) == _without_ts(disk_payload):
+                    disk_payload["generated_at"] = existing.get("generated_at", disk_payload["generated_at"])
+                    unchanged = True
+        except Exception:
+            pass
+
+    if write_file and not unchanged:
         index_path.write_text(json.dumps(disk_payload, indent=2), encoding="utf-8")
 
     return {
