@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-22",
+  "ihsg_predicted": "Bullish",
+  "ihsg_confidence": null,
+  "ihsg_actual": "Neutral",
+  "ihsg_actual_pct": -0.1,
+  "ihsg_correct": false,
+  "foreign_flow_predicted": "Stagnant",
+  "foreign_flow_actual": "Unknown",
+  "foreign_flow_correct": null,
+  "sector_accuracy": {
+    "Energi": true,
+    "Keuangan": null,
+    "Industri": true,
+    "Teknologi": true,
+    "Infrastruktur & Telekomunikasi": null
+  },
+  "error_rate_pct": 63,
+  "accuracy_score": 37,
+  "rca_unanticipated": [
+    "Pemerintah merencanakan kenaikan PTKP dalam paket stimulus Rp31,7 triliun"
+  ],
+  "rca_overestimated": [
+    "Sentimen positif dari reli teknikal akhir pekan lalu yang dinilai bisa berlanjut"
+  ],
+  "rca_underestimated": [
+    "Sikap wait and see investor menjelang libur Natal dan Tahun Baru serta penyesuaian indeks global"
+  ],
+  "rca_info_delay": [
+    "Rilis rincian paket stimulus PTKP dan sentimen wait-and-date libur panjang yang mendominasi sesi perdagangan"
+  ],
+  "rca_inverse_correlation": [],
+  "lessons": [
+    "Ketika IHSG diproyeksikan bullish setelah reli teknikal akhir pekan lalu, tetapi investor memilih sikap wait and see jelang libur Natal dan Tahun Baru, maka IHSG justru turun tipis 0,10% ke level 5.186,45 dengan sektor teknologi jatuh paling dalam 1,06%.",
+    "Ketika sektor energi diprediksi bullish di tengah sinyal komoditas, tetapi pasar dibayangi sentimen penyesuaian indeks global dan libur panjang bursa, maka sektor energi tetap mampu menguat 0,69% meskipun IHSG secara keseluruhan ditutup melemah 5,38 poin."
+  ],
+  "summary": "Meskipun brief memprediksi IHSG bergeser bullish, pasar justru ditutup netral melemah 0,10% ke level 5.186,45 akibat sikap wait and see investor menjelang libur Natal dan Tahun Baru.",
+  "ihsg_source": "yahoo_direct:^JKSE",
+  "ihsg_data_confidence": "normal",
+  "actual_usdidr": 18430.0,
+  "actual_commodities": {
+    "Crude Oil (WTI)": {
+      "name": "Crude Oil (WTI)",
+      "ticker": "CL=F",
+      "price": 83.28,
+      "previous_close": 81.94,
+      "change_pct": 1.64,
+      "signal": "Up",
+      "retrieved_at": "2026-12-22T20:01:01+07:00",
+      "source": "yahoo_direct:CL=F",
+      "candle_date": "2026-12-22"
+    },
+    "Brent Crude": {
+      "name": "Brent Crude",
+      "ticker": "BZ=F",
+      "price": 90.4,
+      "previous_close": 90.61,
+      "change_pct": -0.23,
+      "signal": "Down",
+      "retrieved_at": "2026-12-22T20:01:01+07:00",
+      "source": "yahoo_direct:BZ=F",
+      "candle_date": "2026-12-22"
+    },
+    "Natural Gas": {
+      "name": "Natural Gas",
+      "ticker": "NG=F",
+      "price": 3.57,
+      "previous_close": 3.5,
+      "change_pct": 2.03,
+      "signal": "Up",
+      "retrieved_at": "2026-12-22T20:01:01+07:00",
+      "source": "yahoo_direct:NG=F",
+      "candle_date": "2026-12-22"
+    },
+    "Gold": {
+      "name": "Gold",
+      "ticker": "GC=F",
+      "price": 3596.0,
+      "previous_close": 3635.9,
+      "change_pct": -1.1,
+      "signal": "Down",
+      "retrieved_at": "2026-12-22T20:01:02+07:00",
+      "source": "yahoo_direct:GC=F",
+      "candle_date": "2026-12-22"
+    },
+    "Copper": {
+      "name": "Copper",
+      "ticker": "HG=F",
+      "price": 5.43,
+      "previous_close": 5.42,
+      "change_pct": 0.23,
+      "signal": "Up",
+      "retrieved_at": "2026-12-22T20:01:02+07:00",
+      "source": "yahoo_direct:HG=F",
+      "candle_date": "2026-12-22"
+    },
+    "Coal (Newcastle)": {
+      "name": "Coal (Newcastle)",
+      "ticker": "WEB_SEARCH",
+      "price": 155.4,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-21T23:00:00+07:00 | 0d ago | STANDARD] Harga Komoditas: Batu Bara Naik 1,8 Persen, Timah ...\nHarga batu bara ICE Newcastle untuk kontrak Januari naik 1,87 persen menjadi USD 155,40 per ton. 1,34 persen menjadi MYR 4.553 per ton. Published at 12/22/26 1\nSource: https://apbi-icma.org/media-article/harga-komoditas-batu-bara-naik-1-8-persen-timah-anjlok-1-7-persen\nSource ID: src_d08dd2b768\n\n[2026-12-22T15:00:00+07:00 | 0d ago | STANDARD] Harga Batu Bara Newcastle US$161,05 per Ton\nJAKARTA, JOURNALARTA.COM – Harga batu bara hari ini, Selasa (22/12/2026), bertahan di puncak tiga tahun denga\nSource IDs: src_d08dd2b768, src_23b47067a6, src_7883c05f93",
+      "source_ids": [
+        "src_d08dd2b768",
+        "src_23b47067a6",
+        "src_7883c05f93"
+      ],
+      "parse_confidence": "low",
+      "retrieved_at": "2026-12-22T20:01:07+07:00"
+    },
+    "CPO": {
+      "name": "CPO",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "No fresh results found for today.",
+      "source_ids": [],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-22T20:01:11+07:00"
+    },
+    "Nickel (LME)": {
+      "name": "Nickel (LME)",
+      "ticker": "WEB_SEARCH",
+      "price": null,
+      "change_pct": null,
+      "signal": "Unavailable",
+      "source": "tavily_web",
+      "raw": "[2026-12-22T14:00:00+07:00 | 0d ago | STANDARD] Taiwan's stainless steel market anticipates slight increase in base rate for January 2027\nAlthough overall market demand has yet to show a strong recovery, Taiwan's stainless steel mills have little room to lower prices due to NTD exchange rate\nSource: https://yieh.com/en/News/taiwans-stainless-steel-market-anticipates-slight-increase-in-base-rate-for-january-2027/164005\nSource ID: src_3bf63cedae\n\nSource IDs: src_3bf63cedae",
+      "source_ids": [
+        "src_3bf63cedae"
+      ],
+      "parse_confidence": "none",
+      "retrieved_at": "2026-12-22T20:01:16+07:00"
+    }
+  },
+  "market_regime": "SIDEWAYS_VOLATILE",
+  "data_quality": {
+    "overall_valid": true,
+    "ohlc_valid": true,
+    "flow_verified": false,
+    "flow_reason": "no_matching_date",
+    "fx_reliable": true,
+    "spot_usdidr_change_pct": 0.201,
+    "stored_usdidr_change_pct": 0.06,
+    "rescored_at": "2026-10-15"
+  },
+  "divergence_alert": null,
+  "schema_version": 1,
+  "usdidr_change_pct": 0.06,
+  "rupiah_signal": "Weakened"
+}
