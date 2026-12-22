@@ -74,7 +74,7 @@ export function resolveClientIp(request) {
   return '127.0.0.1';
 }
 
-export function middleware(request) {
+export function proxy(request) {
   const pathname = request.nextUrl?.pathname || '';
   const isApiRoute = pathname.startsWith('/api/');
 
@@ -137,6 +137,8 @@ export function middleware(request) {
   response.headers.set('X-RateLimit-Reset', String(rateLimit.reset));
   return response;
 }
+
+export const middleware = proxy;
 
 export const config = {
   matcher: ['/api/:path*'],

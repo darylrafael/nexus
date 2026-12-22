@@ -1,3 +1,4 @@
+import json
 import time
 from agents.commodity_agent import get_ihsg_data
 from agents.economics_engine import build_economics_context
@@ -10,9 +11,12 @@ from agents.validator import (
 )
 from agents.web_agent import clear_source_registry, get_last_search_trace, get_source_registry, search_multiple, search_web
 from core.calendar import resolve_target_session_wib
+from core.paths import get_memory_dir
+from core.quant_regime import build_quant_regime_context
 from core.time import JAKARTA_TZ
 from data_sources.market_data import (
     fetch_all_commodities,
+    fetch_ihsg_regime_snapshot,
     fetch_usdidr_snapshot,
     format_all_commodities_markdown,
     get_market_calendar_info,
@@ -183,6 +187,23 @@ def _run_market_brief_internal(start: float, target_date: str = None) -> str:
         search_days=search_days,
     )
 
+    try:
+        quant_regime = fetch_ihsg_regime_snapshot(target_date=last_trading_key)
+    except Exception as exc:
+        quant_regime = {"status": "unavailable", "error": str(exc)}
+
+    trailing_stats = None
+    stats_path = get_memory_dir() / "nexus_stats.json"
+    if stats_path.exists():
+        try:
+            trailing_stats = json.loads(stats_path.read_text(encoding="utf-8"))
+        except Exception:
+            trailing_stats = None
+    quant_context_md, conf_ceiling = build_quant_regime_context(
+        quant_regime,
+        trailing_stats=trailing_stats,
+    )
+
     trace_stats = {
         "raw_count": 0,
         "dropped_future": 0,
@@ -311,6 +332,8 @@ def _run_market_brief_internal(start: float, target_date: str = None) -> str:
     context += f"## Foreign Flow ({last_trading_label}):\n{foreign_flow}\n\n"
     context += "=== GROUND TRUTH ECONOMIC LOGIC CONSTRAINTS ===\n"
     context += f"{economics_context}\n\n"
+    context += "=== QUANTITATIVE REGIME & EMPIRICAL CALIBRATION (T-1 CLOSE ONLY) ===\n"
+    context += f"{quant_context_md}\n\n"
     context += f"=== MACROECONOMIC & REGIONAL NEWS ({period_description_id}) ===\n"
     for category, result in raw_news.items():
         context += f"\n## {category}:\n{result}\n"
@@ -352,7 +375,7 @@ STRICT RULES:
 - Do not invent Source IDs. Only cite Source IDs explicitly provided in the DATA section.
 - Foreign flow significance rule: Prioritize Pasar Reguler flow over negotiated/crossing transactions. If net buy is driven by negotiated crossing while pasar reguler is net sell, explicitly warn about crossing divergence. If net regular foreign flow is below Rp1 trillion in either direction, classify it as "Stagnant/Sideways" in your signal. Do NOT call it accumulation or distribution.
 - Market reaction takes precedence over textbook theory. Check actual stock price movements before assigning directions.
-- Confidence Score Guide (Institutional Quant Calibration): The maximum conviction ceiling for directional market index calls is 75% due to systemic risk, liquidity absorption, and macro transmission variance. Never assign 80-100% to directional index calls. 65-75% = strong multi-factor confluence. 50-64% = moderate tilt. Below 50% = low conviction / rangebound.
+- Confidence Score Guide (Institutional Quant Calibration): The maximum conviction ceiling for directional market index calls is {conf_ceiling}% due to empirical calibration, systemic risk, liquidity absorption, and macro transmission variance. Never assign above {conf_ceiling}% to directional index calls. 58-{conf_ceiling}% = strong multi-factor confluence. 50-57% = moderate tilt. Below 50% = low conviction / rangebound.
 
 DATA PROVIDED:
 {context}
@@ -375,7 +398,7 @@ OUTPUT FORMAT (Follow this markdown structure exactly for system parsing):
 ---
 
 ### 3. Commodity Prices: [Actual Prices from Last Session Close]
-- **Summary**: Present precise closing prices and percentage changes for Oil, Coal, CPO, and Nickel.
+- **Summary**: Present precise closing prices and percentage changes for Oil, Gold, Copper, Coal, CPO, and Nickel.
 - **Market Impact**: [Bullish / Bearish / Neutral] | **Confidence**: [X%]
 - **Rationale**: Map these commodity fluctuations directly to IDX sectors.
 - **Affected Stocks**: Cite only stocks found in the data -> Ticker, last session's price change, and reason.
@@ -464,7 +487,7 @@ Categorize sectors dynamically based on available data:
             f"1. Cite ONLY valid Source IDs present in DATA PROVIDED.\n"
             f"2. Mention ONLY tickers present in DATA PROVIDED or Commodity Economics Rules.\n"
             f"3. Ensure directional terms (naik/menguat vs turun/melemah) match exact +/- signs and reference data.\n"
-            f"4. Keep all directional Confidence scores <= 75%.\n"
+            f"4. Keep all directional Confidence scores <= {conf_ceiling}%.\n"
         )
         try:
             repair_resp = llm_chat(

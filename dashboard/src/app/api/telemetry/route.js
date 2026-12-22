@@ -29,7 +29,7 @@ function defaultTaskQuery(session) {
 export async function GET() {
   try {
     const runsDir = getRunsDirectory(false);
-    const telemetryPath = path.join(runsDir, 'global', 'telemetry.json');
+    const telemetryPath = path.join(/*turbopackIgnore: true*/ runsDir, 'global', 'telemetry.json');
 
     if (!fs.existsSync(telemetryPath)) {
       return NextResponse.json({

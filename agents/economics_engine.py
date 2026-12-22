@@ -7,6 +7,8 @@ COMMODITY_LOGIC = {
     "CPO":        {"producers": "palm oil plantation companies",   "consumers": "consumer goods and food manufacturers who use palm oil as raw material"},
     "Nickel":     {"producers": "nickel mining companies",        "consumers": "EV battery and stainless steel manufacturers"},
     "Natural Gas": {"producers": "gas upstream companies",        "consumers": "fertilizer and utility companies"},
+    "Gold":       {"producers": "gold mining companies",          "consumers": "jewelry manufacturers"},
+    "Copper":     {"producers": "copper and base-metal mining companies", "consumers": "cable, electronics, and construction manufacturers"},
 }
 
 SECTOR_LOGIC = {

@@ -118,6 +118,8 @@ COMMODITY_TICKERS = {
     "Crude Oil (WTI)": "CL=F",
     "Brent Crude": "BZ=F",
     "Natural Gas": "NG=F",
+    "Gold": "GC=F",
+    "Copper": "HG=F",
 }
 
 _BROWSER_HEADERS = {
@@ -128,6 +130,78 @@ _BROWSER_HEADERS = {
 
 def _format_date_id(d: datetime | date) -> str:
     return f"{d.day} {INDONESIAN_MONTHS[d.month]} {d.year}"
+
+
+def format_date_indonesian(date_str: str | None) -> str:
+    """Convert ISO YYYY-MM-DD (or None) into Indonesian 'D Bulan YYYY' format for portal queries."""
+    if not date_str:
+        return _format_date_id(jakarta_now())
+    s = str(date_str).strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return _format_date_id(datetime.strptime(s, "%Y-%m-%d").date())
+    return s
+
+
+def _fetch_causal_daily_closes(ticker: str, range_str: str, target_date: str | None = None) -> tuple[list[str], list[float]]:
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=1d&range={range_str}"
+    res = _http_get_with_retry(url, headers=_BROWSER_HEADERS, timeout=10.0)
+    if res.status_code != 200:
+        raise RuntimeError(f"Yahoo chart HTTP {res.status_code} for {ticker}")
+    result = res.json().get("chart", {}).get("result", [])
+    if not result:
+        return [], []
+    d = result[0]
+    timestamps = d.get("timestamp", []) or []
+    closes = (d.get("indicators", {}).get("quote", [{}])[0].get("close", [])) or []
+    dates_out: list[str] = []
+    closes_out: list[float] = []
+    for ts, c in zip(timestamps, closes):
+        if not _is_valid_positive_number(c):
+            continue
+        c_date = datetime.fromtimestamp(ts, tz=JAKARTA_TZ).strftime("%Y-%m-%d")
+        if target_date and c_date > target_date:
+            continue
+        if dates_out and dates_out[-1] == c_date:
+            closes_out[-1] = float(c)
+        else:
+            dates_out.append(c_date)
+            closes_out.append(float(c))
+    return dates_out, closes_out
+
+
+def fetch_ihsg_regime_snapshot(target_date: str | None = None) -> dict[str, Any]:
+    """Fetch strictly causal T-1 daily closes for ^JKSE and USDIDR=X and compute regime features."""
+    from core.quant_regime import compute_quant_regime_features
+
+    try:
+        ihsg_dates, ihsg_closes = _fetch_causal_daily_closes("^JKSE", range_str="3mo", target_date=target_date)
+        if len(ihsg_closes) < 6:
+            return {
+                "status": "insufficient_data",
+                "as_of_date": ihsg_dates[-1] if ihsg_dates else target_date,
+                "sample_size": len(ihsg_closes),
+                "reason": "fewer_than_6_ihsg_closes",
+            }
+        fx_closes: list[float] = []
+        try:
+            _, fx_closes = _fetch_causal_daily_closes("USDIDR=X", range_str="1mo", target_date=target_date)
+        except Exception:
+            fx_closes = []
+        features = compute_quant_regime_features(
+            ihsg_closes=ihsg_closes,
+            usdidr_closes=fx_closes,
+            as_of_date=ihsg_dates[-1],
+        )
+        features["source"] = "yahoo_direct:^JKSE"
+        features["retrieved_at"] = jakarta_now().isoformat(timespec="seconds")
+        return features
+    except Exception as exc:
+        return {
+            "status": "unavailable",
+            "as_of_date": target_date,
+            "error": str(exc),
+            "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
+        }
 
 
 def _format_label_id(d: datetime | date) -> str:
@@ -825,25 +899,56 @@ def fetch_usdidr_snapshot(target_date: str | None = None) -> dict[str, Any]:
 
 
 def fetch_foreign_flow_snapshot(target_date: str | None = None) -> dict[str, Any]:
-    """Fetch IDX foreign flow snapshot via news search and deterministic flow classifier."""
+    """Fetch IDX foreign flow snapshot via Indonesian-date closing-focused query waterfall."""
     from data_sources.news import search_text_with_sources
     from utils.flow import classify_foreign_flow
 
-    date_query = target_date or jakarta_now().strftime("%d %B %Y")
+    target_date_iso = target_date or jakarta_now().strftime("%Y-%m-%d")
+    date_id = format_date_indonesian(target_date)
+    queries = [
+        f'net buy net sell asing IHSG penutupan "{date_id}"',
+        f'investor asing beli bersih jual bersih IHSG "{date_id}" pasar reguler',
+    ]
+
+    all_source_ids: list[str] = []
+    seen_ids: set[str] = set()
+    best_eval: dict[str, Any] | None = None
+    best_raw = ""
+    attempts = 0
+
     try:
-        ff_raw, source_ids = search_text_with_sources(
-            f"asing net buy sell IHSG investor asing {date_query}",
-            days=1,
-            category="foreign_flow",
-            limit_chars=4500,
-        )
-        flow_eval = classify_foreign_flow(ff_raw, target_date_str=date_query, strict=True)
-        flow_eval["status"] = "error" if flow_eval.get("error") else "ok"
-        flow_eval["raw"] = ff_raw[:1500]
-        flow_eval["evidence_ids"] = source_ids
-        flow_eval["retrieved_at"] = jakarta_now().isoformat(timespec="seconds")
-        flow_eval["source"] = "news_search:foreign_flow"
-        return flow_eval
+        for query in queries:
+            attempts += 1
+            ff_raw, source_ids = search_text_with_sources(
+                query,
+                days=2,
+                category="foreign_flow",
+                limit_chars=4500,
+            )
+            for sid in source_ids or []:
+                if sid not in seen_ids:
+                    seen_ids.add(sid)
+                    all_source_ids.append(sid)
+
+            flow_eval = classify_foreign_flow(ff_raw, target_date_str=target_date_iso, strict=True)
+            best_eval = flow_eval
+            best_raw = ff_raw
+            if flow_eval.get("signal") not in (None, "Unknown", "Data error"):
+                break
+
+        result_eval = best_eval or {
+            "signal": "Unknown",
+            "net_trillion": None,
+            "reason": "no_flow_figure_found",
+        }
+        result_eval["status"] = "error" if result_eval.get("error") else "ok"
+        result_eval["raw"] = best_raw[:1500]
+        result_eval["evidence_ids"] = all_source_ids
+        result_eval["query_attempts"] = attempts
+        result_eval["date_query_id"] = date_id
+        result_eval["retrieved_at"] = jakarta_now().isoformat(timespec="seconds")
+        result_eval["source"] = "news_search:foreign_flow"
+        return result_eval
     except Exception as e:
         return {
             "status": "error",
@@ -851,6 +956,8 @@ def fetch_foreign_flow_snapshot(target_date: str | None = None) -> dict[str, Any
             "message": str(e),
             "signal": "Data error",
             "net_trillion": None,
+            "query_attempts": attempts,
+            "date_query_id": date_id,
             "retrieved_at": jakarta_now().isoformat(timespec="seconds"),
             "source": "error",
         }
@@ -866,7 +973,7 @@ def fetch_yfinance_commodity(name: str, ticker: str, target_date: str | None = N
     try:
         range_str = "15d" if target_date else "5d"
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=1d&range={range_str}"
-        res = requests.get(url, headers=_BROWSER_HEADERS, timeout=8)
+        res = _http_get_with_retry(url, headers=_BROWSER_HEADERS, timeout=8.0)
         if res.status_code == 200:
             result = res.json().get("chart", {}).get("result", [])
             if result:
@@ -1227,9 +1334,9 @@ def fetch_all_commodities(
 
     # 2. Fetch web commodities (Coal, CPO, Nickel)
     web_queries = {
-        "Coal (Newcastle)": f"harga batu bara Newcastle spot price {label}",
-        "CPO": f"harga CPO crude palm oil price {label}",
-        "Nickel (LME)": f"harga nikel LME nickel spot price {label}",
+        "Coal (Newcastle)": f"harga batu bara Newcastle USD per ton ICE {label}",
+        "CPO": f"harga CPO Malaysia MYR per ton FCPO Bursa Malaysia {label}",
+        "Nickel (LME)": f"LME nickel price USD per ton {label}",
     }
 
     for name, query in web_queries.items():
@@ -1263,6 +1370,8 @@ def fetch_all_commodities(
         "Crude Oil": yfinance_data.get("Crude Oil (WTI)", {}).get("change_pct"),
         "Brent Crude": yfinance_data.get("Brent Crude", {}).get("change_pct"),
         "Natural Gas": yfinance_data.get("Natural Gas", {}).get("change_pct"),
+        "Gold": yfinance_data.get("Gold", {}).get("change_pct"),
+        "Copper": yfinance_data.get("Copper", {}).get("change_pct"),
         "Coal": web_data.get("Coal (Newcastle)", {}).get("change_pct") if web_data.get("Coal (Newcastle)", {}).get("parse_confidence") == "high" else None,
         "CPO": web_data.get("CPO", {}).get("change_pct") if web_data.get("CPO", {}).get("parse_confidence") == "high" else None,
         "Nickel": web_data.get("Nickel (LME)", {}).get("change_pct") if web_data.get("Nickel (LME)", {}).get("parse_confidence") == "high" else None,

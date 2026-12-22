@@ -257,7 +257,11 @@ export default function ExecutionTelemetryView({ theme, toggleTheme, embedded = 
         <header className="page-header">
           <div>
             <div className="breadcrumb">NEXUS · Execution Telemetry</div>
-            <h1 className="page-title">Execution Telemetry</h1>
+            {embedded ? (
+              <h2 className="page-title">Execution Telemetry</h2>
+            ) : (
+              <h1 className="page-title">Execution Telemetry</h1>
+            )}
           </div>
         </header>
         <div className="eval-pane" style={{ padding: '36px 24px', textAlign: 'center', margin: '40px 0' }}>
@@ -280,7 +284,11 @@ export default function ExecutionTelemetryView({ theme, toggleTheme, embedded = 
       <header className="page-header">
         <div>
           <div className="breadcrumb">NEXUS · Pipeline Telemetry</div>
-          <h1 className="page-title">Agent Health &amp; Execution Log</h1>
+          {embedded ? (
+            <h2 className="page-title">Agent Health &amp; Execution Log</h2>
+          ) : (
+            <h1 className="page-title">Agent Health &amp; Execution Log</h1>
+          )}
         </div>
         <div className="header-actions">
           <div className="market-status-chip">

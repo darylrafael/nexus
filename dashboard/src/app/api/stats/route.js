@@ -308,10 +308,10 @@ export async function GET(request) {
     let holidaysMap = {};
     const holidayCandidates = [
       process.env.NEXUS_HOLIDAYS_PATH,
-      path.join(runsDir, '..', 'data', 'idx_holidays.json'),
-      path.join(runsDir, '..', 'idx_holidays.json'),
+      path.join(/*turbopackIgnore: true*/ runsDir, '..', 'data', 'idx_holidays.json'),
+      path.join(/*turbopackIgnore: true*/ runsDir, '..', 'idx_holidays.json'),
       path.join(process.cwd(), 'data', 'idx_holidays.json'),
-      path.join(process.cwd(), '..', 'data', 'idx_holidays.json'),
+      path.join(/*turbopackIgnore: true*/ process.cwd(), '..', 'data', 'idx_holidays.json'),
     ].filter(Boolean);
     const holidaysPath = holidayCandidates.find(p => fs.existsSync(p));
     if (holidaysPath) {

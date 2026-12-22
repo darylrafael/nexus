@@ -244,3 +244,218 @@ def test_build_runs_index_is_idempotent_when_unchanged(tmp_path):
     assert second["generated_at"] == first["generated_at"]
     assert index_path.read_text(encoding="utf-8") == first_content
     assert index_path.stat().st_mtime_ns == first_mtime
+
+
+# ─── 5. P0: Official 2027 IDX / BEI Holidays ─────────────────────────────────
+
+def test_official_2027_idx_holidays_241_trading_days():
+    from datetime import date, timedelta
+    from core.calendar import get_holiday_reason, is_idx_trading_day, load_idx_holidays
+
+    load_idx_holidays(force_reload=True)
+    cur = date(2027, 1, 1)
+    end = date(2027, 12, 31)
+    trading_days = 0
+    while cur <= end:
+        if is_idx_trading_day(cur):
+            trading_days += 1
+        cur += timedelta(days=1)
+
+    assert trading_days == 241
+    assert is_idx_trading_day("2027-01-01") is False
+    assert "Tahun Baru 2027" in (get_holiday_reason("2027-01-01") or "")
+    assert is_idx_trading_day("2027-12-31") is False
+    assert "Akhir Tahun 2027" in (get_holiday_reason("2027-12-31") or "")
+
+    nye = resolve_target_session_wib(datetime(2026, 12, 31, 19, 0, tzinfo=JAKARTA_TZ))
+    assert nye["target_session_date"] == "2027-01-04"
+    assert nye["rolled_to_next_session"] is True
+
+
+# ─── 6. P1: Quantitative Regime Engine & Walk-Forward Calibration ────────────
+
+def test_quant_regime_features_causality_and_math():
+    from core.quant_regime import compute_quant_regime_features
+
+    insufficient = compute_quant_regime_features([5000.0, 5010.0, 5020.0])
+    assert insufficient["status"] == "insufficient_data"
+
+    # 25 steadily falling closes with a NaN injected mid-series (must be ignored)
+    closes = [6000.0 - i * 25.0 for i in range(25)]
+    closes.insert(10, float("nan"))
+    fx = [16000.0 + i * 20.0 for i in range(10)]
+
+    feat = compute_quant_regime_features(closes, usdidr_closes=fx, as_of_date="2026-12-21")
+    assert feat["status"] == "ok"
+    assert feat["sample_size"] == 25
+    assert feat["regime_label"] == "downtrend"
+    assert feat["persistence_1d_signal"] == "Bearish"
+    assert feat["streak_days"] == -24
+    assert feat["rsi_14"] == 0.0
+    assert feat["overextension_flag"] == "oversold_bounce_risk"
+    assert feat["usdidr_ret_5d_pct"] > 0
+
+
+def test_walk_forward_backtest_is_strictly_causal_and_improves_brier():
+    from core.quant_regime import run_walk_forward_backtest
+
+    # Synthetic overconfident LLM (~85% stated confidence, 40% actual hit rate)
+    pattern = [True, False, False, True, False] * 8  # 40 sessions, 16 hits (40%)
+    sessions = []
+    for i, hit in enumerate(pattern):
+        actual = "Bearish" if i % 2 == 0 else "Bullish"
+        predicted = actual if hit else ("Bullish" if actual == "Bearish" else "Bearish")
+        sessions.append({
+            "date": f"2026-10-{i + 1:02d}" if i < 30 else f"2026-11-{i - 29:02d}",
+            "predicted": predicted,
+            "actual": actual,
+            "actual_change_pct": -0.6 if actual == "Bearish" else 0.5,
+            "confidence": 85.0,
+        })
+
+    base = run_walk_forward_backtest(sessions, min_warmup=10)
+    assert base["oos_sessions"] == 30
+    assert base["calibration_oos"]["calibrated_brier"] < base["calibration_oos"]["raw_brier"]
+    assert base["calibration_oos"]["brier_improvement_pct"] > 20.0
+
+    # Mutate future sessions t >= 20 -> calibrated predictions for t < 20 must NOT change
+    mutated = [dict(s) for s in sessions]
+    for i in range(20, len(mutated)):
+        mutated[i]["predicted"] = mutated[i]["actual"]
+        mutated[i]["confidence"] = 99.0
+    alt = run_walk_forward_backtest(mutated, min_warmup=10)
+    assert base["oos_trace"][:10] == alt["oos_trace"][:10]
+
+
+def test_build_quant_regime_context_tightens_ceiling():
+    from core.quant_regime import build_quant_regime_context
+
+    regime = {
+        "status": "ok",
+        "as_of_date": "2026-12-21",
+        "latest_close": 5191.83,
+        "ret_1d_pct": 0.01,
+        "ret_5d_pct": -1.42,
+        "ret_20d_pct": -4.1,
+        "ma5_vs_ma20_pct": -1.2,
+        "rsi_14": 39.5,
+        "streak_days": 1,
+        "realized_vol_14d_pct": 18.2,
+        "usdidr_ret_5d_pct": 0.45,
+        "regime_label": "downtrend",
+        "persistence_1d_signal": "Neutral",
+        "overextension_flag": "normal",
+    }
+    md_high_brier, ceil_tight = build_quant_regime_context(
+        regime,
+        {"total_sessions": 65, "direction_accuracy_pct": 43.1, "calibration": {"brier_score": 0.3238}},
+    )
+    assert ceil_tight == 65
+    assert "65%" in md_high_brier
+    assert "0.3238" in md_high_brier
+
+    md_good, ceil_normal = build_quant_regime_context(
+        regime,
+        {"total_sessions": 40, "direction_accuracy_pct": 62.5, "calibration": {"brier_score": 0.21}},
+    )
+    assert ceil_normal == 75
+    assert "75%" in md_good
+
+
+# ─── 7. P2: Structured Commodities & Foreign Flow Hardening ──────────────────
+
+def test_format_date_indonesian_and_foreign_flow_waterfall():
+    from data_sources.market_data import fetch_foreign_flow_snapshot, format_date_indonesian
+
+    assert format_date_indonesian("2026-12-21") == "21 Desember 2026"
+    assert format_date_indonesian("21 Desember 2026") == "21 Desember 2026"
+
+    seen_queries = []
+
+    def fake_search(query, days=2, category="foreign_flow", limit_chars=4500):
+        seen_queries.append(query)
+        if len(seen_queries) == 1:
+            return (
+                "[2026-12-21 | 0d ago | TRUSTED] IHSG Sesi I\n"
+                "Pada sesi I 21 Desember 2026 asing catat net buy Rp100 miliar.\n"
+                "Source ID: src_midday",
+                ["src_midday"],
+            )
+        return (
+            "[2026-12-21 | 0d ago | TRUSTED] IHSG Ditutup Menguat\n"
+            "Pada penutupan perdagangan Senin, 21 Desember 2026, investor asing mencatat net buy Rp1,45 triliun di seluruh pasar.\n"
+            "Source ID: src_close",
+            ["src_close"],
+        )
+
+    with patch("data_sources.news.search_text_with_sources", side_effect=fake_search):
+        snap = fetch_foreign_flow_snapshot("2026-12-21")
+
+    assert len(seen_queries) == 2
+    assert "21 Desember 2026" in seen_queries[0]
+    assert "2026-12-21" not in seen_queries[0]
+    assert "pasar reguler" in seen_queries[1]
+    assert snap["query_attempts"] == 2
+    assert snap["date_query_id"] == "21 Desember 2026"
+    assert snap["signal"] == "Accumulation"
+    assert snap["evidence_ids"] == ["src_midday", "src_close"]
+
+
+def test_gold_and_copper_structured_commodities_and_economics():
+    from agents.economics_engine import COMMODITY_LOGIC, build_economics_context
+    from data_sources.market_data import COMMODITY_TICKERS
+
+    assert COMMODITY_TICKERS["Gold"] == "GC=F"
+    assert COMMODITY_TICKERS["Copper"] == "HG=F"
+    assert "Gold" in COMMODITY_LOGIC
+    assert "Copper" in COMMODITY_LOGIC
+
+    with patch("agents.economics_engine.get_affected_stocks", return_value="ANTM, INCO"):
+        ctx = build_economics_context({"Gold": 2.1, "Copper": -1.5})
+    assert "Gold +2.10%" in ctx
+    assert "gold mining companies: BULLISH" in ctx
+    assert "Copper -1.50%" in ctx
+    assert "copper and base-metal mining companies: BEARISH" in ctx
+
+
+# ─── 8. P3: Persistent Monotonic Session IDs in telemetry.json ───────────────
+
+def test_export_telemetry_json_assigns_persistent_monotonic_ids(tmp_path, monkeypatch):
+    import json
+
+    telemetry_path = tmp_path / "global" / "telemetry.json"
+    telemetry_path.parent.mkdir(parents=True, exist_ok=True)
+    telemetry_path.write_text(json.dumps({
+        "stats": {
+            "totalRuns": 10,
+            "successfulRuns": 9,
+            "failedRuns": 1,
+            "successRate": "90.0",
+            "avgDurationMs": 4000,
+            "runsToday": 0,
+        },
+        "agentBreakdown": [
+            {"agent": "market_agent", "total_calls": 10, "avg_duration_ms": 4000.0, "success_rate_pct": 90.0, "error_count": 1}
+        ],
+        "sessions": [
+            {"id": 10, "timestamp": "2026-10-20T07:00:00+07:00", "agent": "market_agent", "model": "llm_client", "success": 1, "error_msg": None, "duration_ms": 4000}
+        ],
+        "exported_at": "2026-10-20T07:00:00+07:00",
+    }), encoding="utf-8")
+
+    ephemeral_db = tmp_path / "ephemeral_p3.db"
+    monkeypatch.setattr(session_mod, "DB_PATH", ephemeral_db)
+    monkeypatch.setattr(session_mod, "_DB_INITIALIZED", False)
+    monkeypatch.setattr(session_mod, "get_memory_dir", lambda: telemetry_path.parent)
+
+    session_mod.log_session(query="daily_brief", agent="market_agent", model="llm_client", result="ok", success=True, duration_ms=5000)
+
+    persisted = json.loads(telemetry_path.read_text(encoding="utf-8"))
+    assert persisted["stats"]["totalRuns"] == 11
+    newest = persisted["sessions"][0]
+    assert newest["id"] == 11
+    assert persisted["sessions"][1]["id"] == 10
+
+    again = session_mod.export_telemetry_json(output_path=telemetry_path)
+    assert again["stats"]["totalRuns"] == 11
+    assert again["sessions"][0]["id"] == 11

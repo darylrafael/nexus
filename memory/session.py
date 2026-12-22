@@ -257,10 +257,18 @@ def export_telemetry_json(output_path: Path = None) -> dict:
                 avg_ms = 0
                 rate = "0.0"
 
-            # Merge sessions sorted newest-first, deduplicated, capped at 50
+            # Merge sessions sorted newest-first, deduplicated, capped at 50, with persistent monotonic IDs
+            base_id = max(ex_total, max((int(s.get("id") or 0) for s in ex_sessions), default=0))
+            ordered_new = sorted(new_sessions, key=lambda s: str(s.get("timestamp") or ""))
+            reindexed_new = []
+            for offset, s in enumerate(ordered_new, start=1):
+                entry = dict(s)
+                entry["id"] = base_id + offset
+                reindexed_new.append(entry)
+
             seen_merge = set()
             merged_sessions = []
-            for s in new_sessions + ex_sessions:
+            for s in reindexed_new + ex_sessions:
                 k = _session_dedup_key(s)
                 if k in seen_merge:
                     continue

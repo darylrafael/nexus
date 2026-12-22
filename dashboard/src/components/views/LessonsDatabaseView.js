@@ -174,7 +174,11 @@ export default function LessonsDatabaseView({ theme, toggleTheme, embedded = fal
       <header className="page-header">
         <div>
           <div className="breadcrumb">NEXUS · Self-Learning Memory</div>
-          <h1 className="page-title">Heuristics &amp; Hygiene Vault</h1>
+          {embedded ? (
+            <h2 className="page-title">Heuristics &amp; Hygiene Vault</h2>
+          ) : (
+            <h1 className="page-title">Heuristics &amp; Hygiene Vault</h1>
+          )}
         </div>
         <div className="header-actions">
           <button

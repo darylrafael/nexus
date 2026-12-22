@@ -4,6 +4,9 @@ const nextConfig = {
   turbopack: {
     root: import.meta.dirname,
   },
+  outputFileTracingIncludes: {
+    '/api/**/*': ['./data/**/*'],
+  },
   async headers() {
     return [
       {

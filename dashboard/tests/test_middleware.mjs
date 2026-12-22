@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { constantTimeEqual, checkRateLimit, middleware, resolveClientIp } from '../src/middleware.js';
+import { constantTimeEqual, checkRateLimit, proxy, middleware, resolveClientIp } from '../src/proxy.js';
 
 test('constantTimeEqual verifies strings in constant time', () => {
   assert.equal(constantTimeEqual('secret123', 'secret123'), true);
@@ -59,8 +59,9 @@ test('middleware checks header and cookie auth and rejects query-string key', as
 
     // 1. No credentials -> 401
     const unauthReq = createReq({});
-    const res1 = middleware(unauthReq);
+    const res1 = proxy(unauthReq);
     assert.equal(res1.status, 401);
+    assert.equal(middleware, proxy);
 
     // 2. Query string key -> rejected with 401 (explicitly not allowed)
     const queryReq = createReq({ search: '?access_key=buy_side_secret_token' });
@@ -96,8 +97,8 @@ test('middleware checks header and cookie auth and rejects query-string key', as
 test('rate limiter demonstrates per-instance in-memory isolation (Phase D5 & SECURITY.md)', async () => {
   // Instance A and Instance B simulate two isolated serverless runtime isolates
   const nonce = Date.now();
-  const modA = await import(`../src/middleware.js?instance=A&t=${nonce}`);
-  const modB = await import(`../src/middleware.js?instance=B&t=${nonce}`);
+  const modA = await import(`../src/proxy.js?instance=A&t=${nonce}`);
+  const modB = await import(`../src/proxy.js?instance=B&t=${nonce}`);
 
   const testIp = '10.200.1.55';
   const max = 2;

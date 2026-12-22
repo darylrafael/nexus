@@ -135,6 +135,5 @@ if (isMain) {
   }
 
   buildRunsIndex(localRuns);
-  if (fs.existsSync(parentRuns)) buildRunsIndex(parentRuns);
   if (fs.existsSync(localDemo)) buildRunsIndex(localDemo);
 }

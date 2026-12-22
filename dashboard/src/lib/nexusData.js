@@ -131,13 +131,13 @@ export function isMockProvenance(...artifacts) {
  * Checks all JSON artifacts in a run directory (<runsDir>/<YYYY-MM-DD>) for mock provenance.
  */
 export function checkRunDirProvenance(runDir) {
-  if (!fs.existsSync(runDir)) return { isMock: false, reasons: [] };
+  if (!fs.existsSync(/*turbopackIgnore: true*/ runDir)) return { isMock: false, reasons: [] };
   const artifacts = [];
   for (const fname of ['evening_actuals.json', 'evening_review.json', 'morning_prediction.json', 'sources.json']) {
-    const fpath = path.join(runDir, fname);
-    if (fs.existsSync(fpath)) {
+    const fpath = path.join(/*turbopackIgnore: true*/ runDir, fname);
+    if (fs.existsSync(/*turbopackIgnore: true*/ fpath)) {
       try {
-        artifacts.push(JSON.parse(fs.readFileSync(fpath, 'utf8')));
+        artifacts.push(JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ fpath, 'utf8')));
       } catch (e) {
         // Ignore parse error here
       }
@@ -158,7 +158,7 @@ export function getRunsDirectory(isDemo = false) {
   const cwd = process.cwd();
 
   if (!isDemo && process.env.NEXUS_RUNS_DIR) {
-    return path.resolve(process.env.NEXUS_RUNS_DIR);
+    return path.resolve(/*turbopackIgnore: true*/ process.env.NEXUS_RUNS_DIR);
   }
 
   if (isDemo) {
@@ -166,22 +166,22 @@ export function getRunsDirectory(isDemo = false) {
       path.join(cwd, 'data', 'demo_runs'),
       path.join(cwd, 'data', 'runs'),
       path.join(cwd, 'demo_data', 'runs'),
-      path.join(cwd, '..', 'demo_data', 'runs')
+      path.join(/*turbopackIgnore: true*/ cwd, '..', 'demo_data', 'runs')
     ];
     for (const dir of candidateDirs) {
-      if (fs.existsSync(dir)) return dir;
+      if (fs.existsSync(/*turbopackIgnore: true*/ dir)) return dir;
     }
     return path.join(cwd, 'data', 'demo_runs');
   }
 
   const candidateDirs = [
     path.join(cwd, 'data', 'runs'),
-    path.join(cwd, '..', 'runs'),
+    path.join(/*turbopackIgnore: true*/ cwd, '..', 'runs'),
     path.join(cwd, 'runs')
   ];
 
   for (const dir of candidateDirs) {
-    if (fs.existsSync(dir)) return dir;
+    if (fs.existsSync(/*turbopackIgnore: true*/ dir)) return dir;
   }
 
   return path.join(cwd, 'data', 'runs');

@@ -5422,12 +5422,9 @@ input:focus-visible,
     flex-wrap: nowrap;
     overflow-x: auto;
     max-width: 100%;
-    padding-right: 26px;
     border-radius: 14px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
   }
   .chapters-tabs::-webkit-scrollbar {
     display: none;
@@ -5503,6 +5500,11 @@ input:focus-visible,
 }
 
 @media (max-width: 540px) {
+  .chapters-tabs {
+    padding-right: 26px;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  }
   .dock-extra {
     display: none;
   }
