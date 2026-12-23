@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-23",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 57,
+  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_net": "Net Sell Rp 238,13 Miliar [-12-21T20:32:51+07:00] (di seluruh pasar, dengan investor asing melanjutkan aksi jual bersih).",
+  "sector_bullish": [
+    "Industri",
+    "Infrastruktur & Properti"
+  ],
+  "sector_bearish": [
+    "Teknologi",
+    "Barang Baku & Kesehatan"
+  ],
+  "sector_neutral": [
+    "Keuangan (Banking)"
+  ],
+  "recommended_tickers": [],
+  "key_risk": "Volatilitas nilai tukar Rupiah di kisaran level Rp18.415–Rp18.446/USD [src_6725c3c1de] pasca kenaikan BI Rate menjadi 6,25% [src_6725c3c1de] serta volume transaksi tipis menjelang libur Natal yang dapat memicu fluktuasi tajam pada pergerakan IHSG.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_1c8c1bdb11",
+    "src_46cd5dd047",
+    "src_6725c3c1de",
+    "src_6926c24533",
+    "src_a43dddebfd",
+    "src_ba4b24a06f"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 42.4,
+  "prediction_status": "ok",
+  "degraded_reasons": [],
+  "target_session_wib": "2026-12-23",
+  "as_of_wib": "2026-12-23T10:42:44+07:00",
+  "source_stats": {
+    "raw_count": 28,
+    "dropped_future": 0,
+    "dropped_stale": 8,
+    "dropped_advertorial": 5,
+    "dropped_syndicated": 0,
+    "kept_count": 15,
+    "market_data_ok": true,
+    "usdidr_ok": true,
+    "commodity_ok_count": 5
+  },
+  "lock_hash": "d0f65e9062f5c345",
+  "locked_at": null,
+  "lock_status": "locked_post_open",
+  "hash_computed_at": "2026-12-23",
+  "created_at": "2026-12-23T10:43:46+07:00",
+  "out_of_sample_verified": false,
+  "lock_note": "Hash computed post-open at 2026-12-23T10:43:46+07:00; not proof of pre-open lock",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
