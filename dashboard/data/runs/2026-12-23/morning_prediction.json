@@ -45,11 +45,11 @@
   },
   "lock_hash": "d0f65e9062f5c345",
   "locked_at": null,
-  "lock_status": "locked_post_open",
-  "hash_computed_at": "2026-12-23",
+  "lock_status": "retroactive",
+  "hash_computed_at": "2026-10-15",
   "created_at": "2026-12-23T10:43:46+07:00",
   "out_of_sample_verified": false,
-  "lock_note": "Hash computed post-open at 2026-12-23T10:43:46+07:00; not proof of pre-open lock",
+  "lock_note": "Hash added retroactively on 2026-10-15; not proof of pre-open lock",
   "lock_hash_version": 2,
   "schema_version": 1
 }
