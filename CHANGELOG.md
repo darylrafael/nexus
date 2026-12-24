@@ -41,7 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 #### Canonical Evaluation Metrics (`scripts/evaluate.py`)
 <!-- METRICS:START -->
-**Canonical Artifact Summary** (Scoring Engine `v2.2.0`, Rescored `2026-12-22`, Verified Runs: **67**, Scored Reviews: **n=66**, Unreviewed Pending: **1**)
+**Canonical Artifact Summary** (Scoring Engine `v2.2.0`, Rescored `2026-12-22`, Verified Runs: **68**, Scored Reviews: **n=66**, Unreviewed Pending: **2**)
 
 ### TABLE 1: HEADLINE DIRECTION TRACK RECORD & UNCERTAINTY
 | Metric | Realized Value | Statistical Note / Wilson 95% CI |
