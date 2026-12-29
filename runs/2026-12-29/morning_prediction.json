@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-29",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": null,
+  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_net": "Investor asing di pasar reguler telah membukukan net sell akumulatif sekitar Rp133 triliun sepanjang tahun 2026 [src_81ccc8b85c, src_7e1ca34578].",
+  "sector_bullish": [
+    "Consumer Goods & Logistics"
+  ],
+  "sector_bearish": [
+    "Energy & Mining (Oil, Gas, Gold, Copper)"
+  ],
+  "sector_neutral": [
+    "Banking"
+  ],
+  "recommended_tickers": [],
+  "key_risk": "Tekanan lanjutan dari aksi jual investor asing di pasar reguler serta volatilitas nilai tukar Rupiah di kisaran Rp18.416 per dolar AS [src_81ccc8b85c] yang dapat membatasi ruang gerak IHSG di atas level support kritis.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_1da5f4e7bd",
+    "src_712d1fb917",
+    "src_7e1ca34578",
+    "src_81ccc8b85c",
+    "src_a5f99064da",
+    "src_fdc51f7e28"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 42.4,
+  "prediction_status": "ok",
+  "degraded_reasons": [],
+  "target_session_wib": "2026-12-29",
+  "as_of_wib": "2026-12-29T12:00:17+07:00",
+  "source_stats": {
+    "raw_count": 42,
+    "dropped_future": 1,
+    "dropped_stale": 25,
+    "dropped_advertorial": 10,
+    "dropped_syndicated": 0,
+    "kept_count": 6,
+    "market_data_ok": true,
+    "usdidr_ok": true,
+    "commodity_ok_count": 6
+  },
+  "lock_hash": "f1c3899128dfc7c4",
+  "locked_at": null,
+  "lock_status": "locked_post_open",
+  "hash_computed_at": "2026-12-29",
+  "created_at": "2026-12-29T12:00:48+07:00",
+  "out_of_sample_verified": false,
+  "lock_note": "Hash computed post-open at 2026-12-29T12:00:48+07:00; not proof of pre-open lock",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
