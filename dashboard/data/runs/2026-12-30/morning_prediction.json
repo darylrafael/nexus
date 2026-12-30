@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-30",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": 60,
+  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_net": "No fresh foreign flow data found for Selasa, 29 Desember 2026.",
+  "sector_bullish": [
+    "Mining / Base Metals"
+  ],
+  "sector_bearish": [
+    "Transport / Non-Primary Consumer Goods"
+  ],
+  "sector_neutral": [
+    "Basic Industry / Petrochemical"
+  ],
+  "recommended_tickers": [
+    "BRPT",
+    "DOID",
+    "TOBA"
+  ],
+  "key_risk": "Potensi eskalasi konflik geopolitik lanjutan antara AS dan Kuba serta depresiasi lanjutan Rupiah terhadap Dolar AS yang dapat memicu capital outflow lebih dalam dari pasar reguler.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_107bea3fce",
+    "src_1cc82fd912",
+    "src_35a4823516",
+    "src_41bd756e01",
+    "src_4d741af3b3",
+    "src_4fd1ddf6de",
+    "src_94febb3312",
+    "src_96d0f0da34",
+    "src_d799a307bd",
+    "src_ee20d78708"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 42.4,
+  "prediction_status": "ok",
+  "degraded_reasons": [],
+  "target_session_wib": "2026-12-30",
+  "as_of_wib": "2026-12-30T10:49:04+07:00",
+  "source_stats": {
+    "raw_count": 42,
+    "dropped_future": 0,
+    "dropped_stale": 22,
+    "dropped_advertorial": 9,
+    "dropped_syndicated": 1,
+    "kept_count": 10,
+    "market_data_ok": true,
+    "usdidr_ok": true,
+    "commodity_ok_count": 5
+  },
+  "lock_hash": "db68fad4630cd501",
+  "locked_at": null,
+  "lock_status": "locked_post_open",
+  "hash_computed_at": "2026-12-30",
+  "created_at": "2026-12-30T10:49:19+07:00",
+  "out_of_sample_verified": false,
+  "lock_note": "Hash computed post-open at 2026-12-30T10:49:19+07:00; not proof of pre-open lock",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
