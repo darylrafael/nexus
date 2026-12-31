@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-31",
+  "ihsg_signal": "Bearish",
+  "ihsg_confidence": null,
+  "foreign_flow_signal": "Stagnant",
+  "foreign_flow_net": "Net Buy Rp982,61 miliar (Seluruh pasar), Net Buy Rp929,75 miliar (Pasar reguler).",
+  "sector_bullish": [
+    "Properti",
+    "Energi"
+  ],
+  "sector_bearish": [
+    "Teknologi",
+    "Pertambangan Logam"
+  ],
+  "sector_neutral": [
+    "Perbankan"
+  ],
+  "recommended_tickers": [
+    "BBCA",
+    "BBRI",
+    "BMRI",
+    "INDY",
+    "ADRO",
+    "BRMS",
+    "DEWA",
+    "PTBA"
+  ],
+  "key_risk": "Tekanan lanjutan dari depresiasi rupiah yang menembus level Rp18.482/USD serta ketidakpastian kebijakan moneter global yang dapat memicu kembali aksi jual investor asing di pasar reguler.",
+  "commodities_predicted": {},
+  "evidence_ids": [
+    "src_0ce81db523",
+    "src_1739e9639f",
+    "src_1d4777890e",
+    "src_1e19617c0b",
+    "src_325dcb4962",
+    "src_4b250abf4b",
+    "src_6212c735f9",
+    "src_6fa210fe4e",
+    "src_70a0d75a80",
+    "src_72f423b6eb",
+    "src_7ad27178ae",
+    "src_7e8783186d",
+    "src_91ce68a5cc",
+    "src_acfb5024fa",
+    "src_bb4497ceb0",
+    "src_d3c449976b",
+    "src_edf70407b5"
+  ],
+  "raw_ihsg_signal": "Bearish",
+  "calibrated_confidence": 42.4,
+  "prediction_status": "ok",
+  "degraded_reasons": [],
+  "target_session_wib": "2026-12-31",
+  "as_of_wib": "2026-12-31T10:56:00+07:00",
+  "source_stats": {
+    "raw_count": 42,
+    "dropped_future": 0,
+    "dropped_stale": 10,
+    "dropped_advertorial": 3,
+    "dropped_syndicated": 0,
+    "kept_count": 29,
+    "market_data_ok": true,
+    "usdidr_ok": true,
+    "commodity_ok_count": 1
+  },
+  "lock_hash": "470f17962e0ef460",
+  "locked_at": null,
+  "lock_status": "locked_post_open",
+  "hash_computed_at": "2026-12-31",
+  "created_at": "2026-12-31T10:56:10+07:00",
+  "out_of_sample_verified": false,
+  "lock_note": "Hash computed post-open at 2026-12-31T10:56:10+07:00; not proof of pre-open lock",
+  "lock_hash_version": 2,
+  "schema_version": 1
+}
